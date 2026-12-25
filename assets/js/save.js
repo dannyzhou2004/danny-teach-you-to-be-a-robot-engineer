@@ -16,6 +16,7 @@
     [/^log$/, v => { const e = x => int(x?.n, 1, 1e6) && int(x.ok, 0, x.n) ? { n: x.n, ok: x.ok, w: pick(x.w, /^\d$/, num(1, 1e6)) } : undefined; return { q: pick(v?.q, QK, e), g: pick(v?.g, QK, e), u: pick(v?.u, QK, x => x ? 1 : undefined) }; }],
     [/^mock\.[a-z0-9][a-z0-9_-]{0,30}\.\d$/, v => { if (!v || typeof v.left !== 'number' || !(v.left >= 0 && v.left <= 36000)) return; return { left: v.left, done: v.done ? 1 : 0, sc: pick(v.sc, /^\d{1,2}\.\d$/, num(0, 100)), at: T(v.at) }; }],
     [/^now$/, v => /^[a-z0-9][a-z0-9_-]{0,30}$/.test(v?.c) && int(v.ch, 1, 99) ? { c: v.c, ch: v.ch, t: T(v.t) } : undefined],
+    [/^plan$/, v => { const m = pick(v?.m, /^[a-z]{2,8}\.[WS]\.[A-Z0-9]{4,12}$/, l => Array.isArray(l) && l.length === 3 && l.every(x => Array.isArray(x) && x.length <= 30 && x.every(c => /^[A-Z]{2,4}\d{3,9}$/.test(c))) ? l.map(x => [...x]) : undefined); return { d: /^[a-z]{2,8}$/.test(v?.d) ? v.d : null, de: v?.de ? 1 : 0, m }; }],
     [/^level$/, one(['easy', 'phys'])], [/^look$/, one(['doc', 'toy'])], [/^qlang$/, one(['q', 'en', 'de'])], [/^start$/, one(['W', 'S'])], [/^robLine$/, v => /^[a-z0-9]{1,12}$/.test(v) ? v : undefined], [/^hard$/, one([true, false])], [/^speed$/, one([.25, .5, 1, 2])], [/^toured$/, one([1])]
   ];
   const clean = d => { const r = {}; for (const [k, v] of Object.entries(obj(d))) { const x = RULE.find(([re]) => re.test(k)); if (!x) continue; const y = x[1](v); if (y !== undefined) r[k] = y; } return r; };
@@ -28,6 +29,7 @@
       'srs': (x, y) => uni(x, y, (p, q) => { const t = z => z.due - GAP[z.b] * DAY; return t(q) > t(p) || (t(q) === t(p) && q.b < p.b) ? q : p; }),
       'log': (x, y) => { const more = (p, q) => q.n > p.n ? q : p; return { q: uni(x.q, y.q, more), g: uni(x.g, y.g, more), u: { ...x.u, ...y.u } }; },
       'mock.': (x, y) => x.done !== y.done ? (x.done ? x : y) : y.at > x.at ? y : x,
+      'plan': (x, y) => newer ? { d: y.d || x.d, de: y.de, m: { ...x.m, ...y.m } } : { d: x.d || y.d, de: x.de, m: { ...y.m, ...x.m } },
       'now': (x, y) => newer ? y : x };
     return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => { if (!(k in b)) return [k, a[k]]; if (!(k in a)) return [k, b[k]]; const f = M[Object.keys(M).find(p => p.endsWith('.') ? k.startsWith(p) : k === p)]; return [k, f ? f(a[k], b[k]) : a[k]]; }));
   }

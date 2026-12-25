@@ -88,5 +88,19 @@ RCI.gloss([
   { k: ['全变差'], t: '全变差（TV）', en: 'total variation', de: 'totale Variation', d: '惩罚 \\(\\int|\\nabla u|\\)。对每个差距减去固定值，小噪声归零，大边缘保留。' },
   { k: ['TSDF', '截断带符号距离'], t: 'TSDF（截断带符号距离）', en: 'truncated signed distance function', de: 'Truncated Signed Distance Function (TSDF)', d: '每个体素存到表面的距离，外面为正，里面为负，太远就截断。多张深度图取加权平均，零线就是表面。' },
   { k: ['NeRF', '辐射场'], t: 'NeRF（神经辐射场）', en: 'neural radiance field', de: 'Neural Radiance Field (NeRF)', d: '把场景表示成“每个位置有多浓、什么颜色”的函数，用体渲染出图，用光度误差拟合照片。' },
-  { k: ['高斯泼溅'], t: '高斯泼溅', en: '3D Gaussian splatting', de: '3D Gaussian Splatting', d: '用很多彩色半透明的高斯椭球表示场景，投影成椭圆后按远近混合，可以实时出图。' }
+  { k: ['高斯泼溅'], t: '高斯泼溅', en: '3D Gaussian splatting', de: '3D Gaussian Splatting', d: '用很多彩色半透明的高斯椭球表示场景，投影成椭圆后按远近混合，可以实时出图。' },
+  { k: ['COLMAP'], t: 'COLMAP', en: 'COLMAP', de: 'COLMAP', d: '常用的开源运动恢复结构与多视图立体软件。' },
+  { k: ['IMU', '惯性测量单元'], t: '惯性测量单元（IMU）', en: 'inertial measurement unit', de: 'inertiale Messeinheit (IMU)', d: '陀螺仪加加速度计，频率高，有零偏和噪声。' },
+  { k: ['零偏'], t: '零偏', en: 'bias', de: 'Bias', d: '传感器读数里缓慢变化的固定偏差。' },
+  { k: ['视觉惯性里程计'], t: '视觉惯性里程计', en: 'visual-inertial odometry', de: 'visuell-inertiale Odometrie', d: '把相机和 IMU 放进同一个估计问题，求运动轨迹。' },
+  { k: ['因子图'], t: '因子图', en: 'factor graph', de: 'Faktorgraph', d: '变量节点和因子节点组成的图，每个因子是一项残差。' },
+  { k: ['边缘化'], t: '边缘化', en: 'marginalization', de: 'Marginalisierung', d: '把旧变量从问题里消去，信息以先验形式留在相关变量上。' },
+  { k: ['光度一致性'], t: '光度一致性', en: 'photoconsistency', de: 'Fotokonsistenz', d: '一个三维点投到各张图上颜色是否一致。' },
+  { k: ['收缩偏差'], t: '收缩偏差', en: 'shrinking bias', de: 'Schrumpfungs-Bias', d: '最小曲面类能量偏爱面积小的解，最优甚至是空集。' },
+  { k: ['单位四元数', '四元数'], t: '单位四元数', en: 'unit quaternion', de: 'Einheitsquaternion', d: '用长度为 1 的 4 个数表示旋转，q 和 −q 是同一个旋转。' },
+  { k: ['万向节锁', '万向锁'], t: '万向节锁', en: 'gimbal lock', de: 'Gimbal Lock', d: '欧拉角在某个俯仰角处两根轴重合，丢掉一个方向。' },
+  { k: ['变量投影'], t: '变量投影', en: 'variable projection', de: 'Variable Projection', d: '能闭式求解的变量随时解到最优，只对其余变量迭代。' },
+  { k: ['Sinkhorn'], t: 'Sinkhorn 迭代', en: 'Sinkhorn iteration', de: 'Sinkhorn-Iteration', d: '轮流归一化矩阵的行和列，求近似的一对一分配。' },
+  { k: ['密度场'], t: '密度场', en: 'density field', de: 'Dichtefeld', d: '给空间每个点一个占据密度的函数。' },
+  { k: ['事件相机'], t: '事件相机', en: 'event camera', de: 'Ereigniskamera', d: '各像素异步报告亮度变化，不输出图像帧。' }
 ]);

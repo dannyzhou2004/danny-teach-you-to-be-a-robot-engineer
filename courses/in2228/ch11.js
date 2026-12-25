@@ -156,12 +156,39 @@
         q: '几何、最小二乘、李代数、Schur 补，合起来是什么样？',
         body: $`8 台相机绕房子一圈，32 个点，每张图都看得见：未知数 \(6\cdot8+3\cdot32-7=137\)，方程 512 条。初值故意加了明显的误差。每轮做：<ol><li>算所有残差和雅可比（第 8 步）</li><li>（可选）Huber 权重</li><li>累加 \(\mathbf U,\mathbf V,\mathbf W\)，加阻尼</li><li>Schur 补解相机，代回求点</li><li>\(g\leftarrow e^{\hat{\boldsymbol\xi}}g\)，\(\mathbf X\leftarrow\mathbf X+\Delta\)；变好就接受</li></ol>灰色是真实位置，彩色是估计。它仍是<b>局部</b>优化：初值太离谱会掉进错误的谷底，所以要先有八点算法、三角化和 RANSAC。<br>打开下面的“5% 配错”，看平方代价怎么被带偏，再换 Huber 对比。`,
         bodyS: '一开始房子歪歪扭扭，相机东倒西歪。每转一圈，所有相机和所有点<b>一起</b>挪一点，几圈之后严丝合缝，和灰色重合。<br>打开"5% 配错"，看平方代价怎么被带偏；再换 Huber，它又回来了。',
-        one: '好初值 + LM + Schur + 鲁棒代价 = 光束法平差。', next: '特征点只用了图像的一小部分。能不能把每个像素都用上？下一章：直接法。',
+        one: '好初值 + LM + Schur + 鲁棒代价 = 光束法平差。', next: '有些未知数能直接解出来，还要不要让它参与迭代？',
         scene: '3d', cam: { target: [0, 0, .6], r: 9.4, th: -1.0, ph: .55 },
         knobs: [{ type: 'chips', k: 'o', label: '观测', opts: [[0, '全部正确'], [1, '5% 配错']], val: 0 }, { type: 'chips', k: 'h', label: '代价', opts: [[0, '平方'], [1, 'Huber']], val: 0 }, { k: 'it', label: '第几轮', min: 0, max: 9, step: 1, val: 0 }, { type: 'chips', k: 'au', label: '播放', opts: [[1, '自动'], [0, '手动']], val: 1 }],
         build(w, s) { w.ground({ size: 11, step: 1 }); const R = s.R = RING(s.o, s.h), o = { d: .45, w: .55, h: .4 }; R.T.forEach(T => w.camera3(T, Object.assign({ c: 'gray' }, o))); R.E.forEach(([i, j]) => w.line([R.X[i], R.X[j]], { c: 'gray', op: .5 })); s.c = R.S[0].T.map(T => w.camera3(T, Object.assign({ c: 'blue' }, o))); s.w = R.E.map(([i, j]) => w.line([R.X[i], R.X[j]], { c: 'pink', r: .02 })); s.p = w.points(R.X, { r: .045, c: 'pink' }); },
         tick(w, s, t) { const R = s.R = RING(s.o, s.h), f = s.locked ? 0 : s.au ? clamp(t * 1.1 - .8, 0, 9) : s.it, a = Math.floor(f), b = Math.min(9, a + 1), u = seg(f - a, 0, 1), key = s.o + '|' + s.h + '|' + f.toFixed(3); s.f = Math.round(f); if (key === s.key) return; s.key = key; const A = R.S[a], B = R.S[b], X = A.X.map((P, i) => lerp(P, B.X[i], u)); s.c.forEach((c, i) => { const M = LA.rt(u < .5 ? LA.R(A.T[i]) : LA.R(B.T[i]), lerp(LA.t(A.T[i]), LA.t(B.T[i]), u)); c.set(M); }); s.p.set(X); R.E.forEach(([i, j], q) => s.w[q].set([X[i], X[j]])); },
         info: s => { if (!s.R || s.f == null || s.locked) return ''; const q = s.R.S[s.f]; return `第 ${s.f} 轮：重投影误差中位数 <b class="${q.med < 1.5 ? 'ok' : 'no'}">${fmt(q.med, 1)}</b> 像素<br>点的误差 <b>${fmt(q.ex * 100, 1)}</b> cm，相机位置误差 <b>${fmt(q.et * 100, 1)}</b> cm（真实尺度对齐后）`; }
+      },
+      {
+        sec: 'E 补充', title: '补充：能一步解出的变量，别让它迭代',
+        q: '有些未知数一旦别的定下来，就能一步算出最优值。迭代时还需要带着它们吗？',
+        why: ['平差里初值很差时，相机和点一起迭代很容易走进死胡同。', '变量投影是大规模、无初值平差的一个重要工具，也和 Schur 补常被放在一起问。', '日常：调合影站位时，每换一个机位，身高自然排好，不用和机位一起试｜工业现场：拟合传感器衰减曲线，幅值能直接解出，只需搜索衰减率'],
+        body: $`代价写成 \(E(\mathbf a,\mathbf b)\)，其中固定 \(\mathbf a\) 时，\(\mathbf b\) 是线性最小二乘，有闭式解 \(\mathbf b^{*}(\mathbf a)\)。<b>变量投影</b>（variable projection）把它代回去，只对 \(\mathbf a\) 迭代：\[\min_{\mathbf a}E\big(\mathbf a,\ \mathbf b^{*}(\mathbf a)\big)\]平差里，固定相机后每个点可以单独求解；在仿射、射影相机模型下这一步是线性的。和 <b>Schur 补</b>的区别：Schur 补是在某一步线性化的方程里消掉点；变量投影是在原来的非线性问题里，每一步都把点重新解到最优。画面用曲线 \(y=c\,e^{-kt}\) 演示：\(c\) 可一步解出，只迭代 \(k\)。`,
+        bodyS: '两个旋钮一起拧，一个拧错，另一个跟着补偿，容易越拧越偏。<br>如果其中一个有"自动挡"，每次都能自己跳到最好的位置，你就只需要管<b>另一个</b>。',
+        mis: '以为变量投影和 Schur 补是同一件事。两者都能把点从大方程里拿掉，但走出来的迭代路径不同。',
+        one: '能闭式解的变量随时解到最优，迭代只在剩下的变量上走。', next: '特征点只用了图像的一小部分。能不能把每个像素都用上？下一章：直接法。',
+        note: '演示用两个变量，是为了能画出整张代价图。这里的高斯–牛顿不加阻尼，实际会用 LM。',
+        scene: '2d', view: { x: [0, 1], y: [0, 1], free: true },
+        knobs: [{ k: 'k0', label: '起点 k', min: .05, max: 2.2, step: .05, val: 1.8 }, { k: 'c0', label: '起点 c', min: .5, max: 6, step: .25, val: 1 }],
+        draw(g, s) {
+          const T = [0, .5, 1, 2, 3, 4], Y = [4.05, 2.95, 2.25, 1.38, .82, .55], e = k => T.map(t => Math.exp(-k * t)), cOf = k => dot(Y, e(k)) / dot(e(k), e(k)), cost = (c, k) => sum(T.map((t, i) => (Y[i] - c * Math.exp(-k * t)) ** 2)), key = s.k0 + '|' + s.c0;
+          if (s.key !== key) {
+            s.key = key; const J = [], V = []; let c = s.c0, k = s.k0; J.push([k, c]); for (let i = 0; i < 8; i++) { const E = e(k), r = Y.map((y, j) => y - c * E[j]), A = E.map((v, j) => [-v, c * T[j] * v]), d = LA.lstsq(A, r.map(x => -x)); if (!d) break; c += d[0]; k += d[1]; if (!isFinite(c + k)) break; J.push([k, c]); if (Math.abs(k) > 6 || Math.abs(c) > 40) break; }
+            let q = s.k0; V.push([q, s.c0], [q, cOf(q)]); for (let i = 0; i < 8; i++) { const res = x => Y.map((y, j) => y - cOf(x) * Math.exp(-x * T[j])), r = res(q), h = 1e-5, D = res(q + h).map((v, j) => (v - res(q - h)[j]) / (2 * h)); q -= dot(D, r) / dot(D, D); V.push([q, cOf(q)]); }
+            s.R = { J, V, jc: cost(J[J.length - 1][1], J[J.length - 1][0]), vc: cost(V[V.length - 1][1], V[V.length - 1][0]), jn: J.length - 1 };
+          }
+          const R = s.R, p = g.panel(.02, .03, .98, .97, { title: '代价地图：横轴 k，纵轴 c', x: [0, 2.4], y: [0, 6.5], free: true, pad: { l: 34, r: 8, t: 28, b: 30 } });
+          L.heat(p, s, 'c', 'a', (k, c) => Math.log(cost(c, k) + .02), { cm: 'blue', n: 56, m: 44 });
+          p.axes({ xl: '', yl: '', xt: [0, .5, 1, 1.5, 2], yt: [0, 2, 4, 6] });
+          const path = (P, c, dash) => p.clip(() => { p.path(P, { c, w: 2.8, dash }); P.forEach(q => p.dot(...q, { r: 3.5, c })); });
+          path(R.J, 'red'); path(R.V, 'green'); p.dot(s.k0, s.c0, { r: 7, c: 'ink' }); p.text(s.k0, s.c0, '起点', { dy: 16, fs: 13 });
+          p.text(1.75, 6, '红：k、c 一起迭代', { c: 'red', bold: 1, fs: 13 }); p.text(1.75, 5.45, '绿：c 每步直接解出', { c: 'green', bold: 1, fs: 13 });
+        },
+        info: s => s.R ? `一起迭代：走了 ${s.R.jn} 步，代价 <b class="${s.R.jc < .05 ? 'ok' : 'no'}">${s.R.jc < 1e4 ? fmt(s.R.jc, 3) : '很大'}</b>${Math.abs(s.R.J[s.R.jn][0]) > 6 || Math.abs(s.R.J[s.R.jn][1]) > 40 ? '（跑飞了）' : ''}<br>变量投影：代价 <b class="${s.R.vc < .05 ? 'ok' : 'no'}">${fmt(s.R.vc, 3)}</b>` : ''
       }
     ],
     quiz: [

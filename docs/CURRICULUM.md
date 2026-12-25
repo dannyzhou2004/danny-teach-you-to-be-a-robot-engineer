@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|
 | A | IN2067 | 机器人学（Robotics），二选一 | 6 | 3+2 | 冬 | 笔试 90–150 分钟 |
 | A | ED160028 | 机器人动力学（Roboterdynamik / Robot Dynamics），二选一 | 6 | 4 | 夏 | 笔试 90 分钟 |
-| B | IN2228 | 计算机视觉 II：多视图几何（Computer Vision II: Multiple View Geometry） | 8 | 4+2 | 夏 | 笔试 120–180 分钟 |
+| B | IN2228 | 计算机视觉 II：三维视觉（Computer Vision II: Multiple View Geometry (3D Computer Vision)） | 8 | 4+2 | 夏 | 笔试 120–180 分钟 |
 | C | IN2406 | 人工智能基础（Fundamentals of Artificial Intelligence） | 6 | 3+2 | 冬 | 笔试 90–150 分钟 |
 | C | IN2064 | 机器学习（Machine Learning） | 8 | 4+2 | 冬 | 笔试 120–180 分钟 |
 | D | IN2107 | 硕士研讨课（Master-Seminar） | 5 | 2 | 冬 / 夏 | 论文 + 报告 |
@@ -156,9 +156,9 @@
 
 官方条目之外：官方先修要求写着"技术力学基础：相对运动学、动量定理与角动量定理"。这门课把这些从头讲一遍，所以旋转矩阵、雅可比、惯性张量都有单独的步骤，不要求学过别的机器人课。
 
-## IN2228 计算机视觉 II：多视图几何
+## IN2228 计算机视觉 II：三维视觉
 
-14 章。来源：[TUMonline 模块描述 IN2228；章节对照 TUM 计算机视觉组公开课程页（2025 夏季学期）](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=608655)
+16 章。来源：[TUMonline 模块描述 IN2228；章节和练习题目对照 TUM 计算机视觉组课程页 3D Computer Vision（2026 夏季学期）](https://cvg.cit.tum.de/teaching/ss2026/3dcv)
 
 | 官方条目 | 中文 | 章 |
 |---|---|---|
@@ -176,21 +176,25 @@
 | bundle adjustment | 光束法平差 | 11 |
 | reconstruction of dense geometry | 稠密几何重建 | 13 |
 | implemented in Matlab | Matlab 实现 | 8、11、14 |
-| Chapter 01: Mathematical Background - Linear Algebra | 课程页第 1 章：数学基础——线性代数 | 1、2 |
-| Chapter 02: Representing a Moving Scene | 课程页第 2 章：运动场景的表示 | 3 |
-| Chapter 03: Perspective Projection | 课程页第 3 章：透视投影（含标定） | 4、5 |
-| Chapter 04: Estimating Point Correspondence | 课程页第 4 章：对应点估计 | 6 |
-| Chapter 5: Reconstruction from Two Views: Linear Algorithms | 课程页第 5 章：两视图重建的线性算法 | 7、8、9 |
-| Chapter 6: Reconstruction from Multiple Views | 课程页第 6 章：多视图重建 | 10 |
-| Chapter 7: Bundle Adjustment & Nonlinear Optimization | 课程页第 7 章：光束法平差与非线性优化 | 11 |
-| Chapter 8: Direct Approaches to Visual SLAM | 课程页第 8 章：直接法视觉 SLAM | 12 |
-| Chapter 9: Variational Multi-view Reconstruction | 课程页第 9 章：变分多视图重建 | 13 |
-| Chapter 10: Recent Developments in Multi-view Reconstruction | 课程页第 10 章：多视图重建的最新进展 | 14 |
-| Exercise: Coimages of Points and Lines, and Rank Constraints | 习题主题：点线的余像与秩约束 | 4、10 |
-| Exercise: Robust Odometry Estimation | 习题主题：鲁棒里程计 | 12 |
-| Exercise: Power Bundle Adjustment and Dense Tracking | 习题主题：幂级数光束法平差与稠密跟踪 | 11、12 |
+| Chapter 01: Mathematical Background - Linear Algebra | 讲义第 1 章：数学基础——线性代数 | 1、2 |
+| Chapter 02: Representing a Moving Scene | 讲义第 2 章：运动场景的表示 | 3 |
+| Chapter 03: Perspective Projection | 讲义第 3 章：透视投影（含标定） | 4、5 |
+| Chapter 04: Estimating Point Correspondence | 讲义第 4 章：对应点估计 | 6 |
+| Chapter 05: Reconstruction from Two Views - Linear Algorithms | 讲义第 5 章：两视图重建的线性算法 | 7、8、9 |
+| Chapter 06: Bundle Adjustment & Nonlinear Optimization | 讲义第 6 章：光束法平差与非线性优化 | 11 |
+| Chapter 07: Direct Methods for Visual SLAM | 讲义第 7 章：直接法视觉 SLAM | 12 |
+| Chapter 08: 3D Computer Vision in Practice | 讲义第 8 章：实践中的三维视觉 | 13、15 |
+| Chapter 09: Recent Developments in 3D Computer Vision | 讲义第 9 章：三维视觉的新进展 | 14、16 |
+| Exercise 1: Groups, Vector Spaces, Inner Products, SVD | 练习 1：群、向量空间、内积、SVD | 1、2 |
+| Exercise 2: Representing a Moving Scene | 练习 2：运动场景的表示 | 3 |
+| Exercise 3: Perspective Projection | 练习 3：透视投影 | 4、5 |
+| Exercise 4: Estimating Point Correspondence | 练习 4：对应点估计 | 6 |
+| Exercise 5: Reconstruction from Two Views - Linear Algorithms | 练习 5：两视图重建的线性算法 | 7、8、9 |
+| Exercise 6: Reconstruction from Multiple Views | 练习 6：多视图重建 | 10 |
+| Exercise 7: Bundle Adjustment & Nonlinear Optimization | 练习 7：光束法平差与非线性优化 | 11 |
+| Exercise 8: Photometric Optimization | 练习 8：光度优化 | 12 |
 
-官方条目之外：相机标定的棋盘平面法、RANSAC、符号距离融合没有单独列在官方条目里：前两者是标定和对应点估计在实际里绕不开的一步，后者是稠密重建最常用的融合方式，所以各占一两步。第 14 章的学习方法只作概览。
+官方条目之外：相机标定的棋盘平面法、RANSAC、符号距离融合没有单独列在官方条目里：前两者是标定和对应点估计在实际里绕不开的一步，后者是稠密重建最常用的融合方式，所以各占一两步。2026 版讲义不再单独设"多视图重建"和"变分多视图重建"两章，但模块描述仍写着多视图矩阵、秩约束和稠密几何，练习 6 也还在考，所以第 10、13 章保留。第 14、16 章的学习方法只作概览。
 
 ## IN2107 硕士研讨课
 

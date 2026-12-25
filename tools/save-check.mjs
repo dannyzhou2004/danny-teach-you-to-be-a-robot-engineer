@@ -14,9 +14,11 @@ export function saveCheck() {
   say(same(merge(M, B), M) && same(merge(A, A), A), '同一份存档读两次，结果变了'); say(same(merge({}, clean(JSON.parse(J(A)))), A), '空机器读完和原来不一样'); say(stat(M).steps === 6 && stat(M).quiz === 2 && stat(M).mocks === 1, '统计不对');
   const E = clean({ 'prog.x1': { 1: { seen: ['<img>', -1, 1.5, 7], n: '<b>', at: '"', quiz: 'x' }, __proto__x: 1 }, 'last.x1': '<i>', srs: { 'x1/1/0': { b: 'a', due: 1 }, '<x>/1/1': { b: 1, due: 1 } }, now: { c: '"><script>', ch: 1, t: 1 }, evil: 1, undo: { d: 1 }, level: 'constructor', log: 5, 'mock.x1.0': { left: 'x' } });
   say(same(E, { 'prog.x1': { 1: { seen: [7] } }, srs: {}, log: { q: {}, g: {}, u: {} } }), '坏数据没有洗干净：' + J(E)); for (const v of [null, 5, 'x', [], [1]]) say(same(clean(v), {}), '怪输入没有洗成空：' + J(v));
+  { const L = [['IN2064'], ['IN2228'], ['IN2106']], N = [['IN2064', 'IN2346'], ['IN2228'], ['IN2106']], p = (x, t) => clean({ plan: x, now: { c: 'x1', ch: 1, t } }), a = p({ d: 'see', de: 0, m: { 'see.W.IN2067': L } }, 1), b = p({ d: 'hand', de: 1, m: { 'see.W.IN2067': N, 'hand.W.IN2067': L } }, 2), n = merge(a, b).plan, o = merge(b, a).plan;
+    say(n.d === 'hand' && same(n.m['see.W.IN2067'], N) && o.d === 'hand' && same(o.m['see.W.IN2067'], N) && n.m['hand.W.IN2067'], '自己改过的走法没有以新的那边为准'); say(same(p({ d: '<b>', de: 9, m: { 'see.W.IN2067': [['<img>'], [], []], 'x': L } }, 1).plan, { d: null, de: 1, m: {} }), '坏的走法没有洗干净'); }
   /* 引擎里新加了要存的东西，存档也要认得 */
-  const KNOWN = clean({ hard: true, level: 'easy', log: {}, look: 'doc', qlang: 'q', speed: 1, srs: {}, toured: 1, start: 'W', robLine: 'in2067', now: { c: 'x', ch: 1, t: 1 } }), SKIP = ['mapView', 'saved', 'undo'];
-  for (const f of ['app', 'home', 'map', 'exam', 'review']) { const p = path.join(ROOT, `assets/js/${f}.js`); if (fs.existsSync(p)) for (const [, k] of fs.readFileSync(p, 'utf8').matchAll(/\bset\('([A-Za-z]+)',/g)) if (!(k in KNOWN) && !SKIP.includes(k)) bad.push(`${f}.js 存了 "${k}"，存档不认得，换机器会丢`); }
+  const KNOWN = clean({ hard: true, level: 'easy', log: {}, look: 'doc', qlang: 'q', speed: 1, srs: {}, toured: 1, start: 'W', robLine: 'in2067', plan: {}, now: { c: 'x', ch: 1, t: 1 } }), SKIP = ['mapView', 'saved', 'undo'];
+  for (const f of ['app', 'home', 'map', 'exam', 'review', 'paths']) { const p = path.join(ROOT, `assets/js/${f}.js`); if (fs.existsSync(p)) for (const [, k] of fs.readFileSync(p, 'utf8').matchAll(/\bset\('([A-Za-z]+)',/g)) if (!(k in KNOWN) && !SKIP.includes(k)) bad.push(`${f}.js 存了 "${k}"，存档不认得，换机器会丢`); }
   return bad;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) { const b = saveCheck(); b.forEach(x => console.log('✗ ' + x)); console.log(b.length ? `${b.length} 处不对` : '存档：合并和清洗都对'); process.exit(b.length ? 1 : 0); }

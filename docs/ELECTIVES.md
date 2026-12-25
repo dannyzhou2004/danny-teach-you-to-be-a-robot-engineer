@@ -6,25 +6,26 @@
 
 - 学分要求：G、H、I 三区合计至少 41 学分，每区至少 5；J 区至少 6。
 - G、H、I 三区是全的，只去掉了学分认定用的占位条目。J 区官方有 431 个模块，多为语言课和软技能课，这里只列贴近本专业的，全部见 [ELECTIVES-J.md](ELECTIVES-J.md)。
-- 中文名是我们的译名；“建议先做”是我们的意见，不是官方推荐。
+- 中文名是我们的译名；“先看这几门”是我们的意见，不是官方推荐。
+- 开课学期和授课语言见首页的选修卡片；想按方向看，打开 [paths.html](../paths.html)。
 
-## 建议先做
+## 先看这几门
 
 | 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |
 |---|---|---|---|---|---|
-| IN2355 | 机器人三维视觉 | Robotic 3D Vision | 5 | G | 建议先做：把多视图几何直接用到机器人上 |
-| MW0084 | 装配、搬运与工业机器人 | Montage, Handhabung und Industrieroboter | 5 | H | 建议先做：机器人学里的机械臂，放到工厂里用 |
-| EI7210 | 人形机器人系统 | Humanoid Robotic Systems | 6 | I | 建议先做：人形机器人，把几门必修用在一起 |
-| CIT3330000 | 移动机器人入门 | Introduction to Mobile Robotics | 6 | I | 建议先做：必修主要讲机械臂，这门补上会走的机器人 |
-| IN2138 | 机器人运动规划 | Robot Motion Planning | 5 | I | 建议先做：机器人学之后最自然的下一门：怎么绕开障碍 |
-| CIT4330014 | 机器人控制：从最优控制到强化学习 | Control for Robotics: from Optimal Control to Reinforcement Learning | 6 | I | 建议先做：把控制和强化学习接在一起 |
-| MW0538 | 现代控制方法 1 | Moderne Methoden der Regelungstechnik 1 | 5 | I | 建议先做：学完 PID 之后，再往上走一门控制 |
-| IN2375 | 计算机视觉 III：检测、分割与跟踪 | Computer Vision III: Detection, Segmentation, and Tracking | 6 | G | 建议先做：让机器人认出东西、跟住东西，补上必修没有的识别部分 |
-| IN2346 | 深度学习入门 | Introduction to Deep Learning | 6 | G | 建议先做：接着机器学习里的神经网络往下讲 |
-| ED150017 | 自动驾驶车辆基础 | Grundlagen Autonomer Fahrzeuge | 5 | H | 建议先做：把对象从机械臂换成车，H 区里和必修接得最紧 |
-| ED150039 | 自动驾驶车辆：运动规划与决策 | Autonomous Vehicles: Motion Planning & Decision Making | 5 | H | 建议先做：接着运动学和决策两门课，讲车怎么选路 |
-| IN2060 | 实时系统 | Echtzeitsysteme | 6 | G、I | 建议先做：机器人程序为什么必须按时算完 |
-| IN9036 | 论文写作指导 | Master Your Thesis! | 4 | J | 建议先做：写论文那学期正好用得上 |
+| IN2355 | 机器人三维视觉 | Robotic 3D Vision | 5 | G | 把多视图几何直接用到机器人上 |
+| MW0084 | 装配、搬运与工业机器人 | Montage, Handhabung und Industrieroboter | 5 | H | 机器人学里的机械臂，放到工厂里用 |
+| EI7210 | 人形机器人系统 | Humanoid Robotic Systems | 6 | I | 人形机器人，把几门必修用在一起 |
+| CIT3330000 | 移动机器人入门 | Introduction to Mobile Robotics | 6 | I | 必修主要讲机械臂，这门补上会走的机器人 |
+| IN2138 | 机器人运动规划 | Robot Motion Planning | 5 | I | 机器人学之后最自然的下一门：怎么绕开障碍 |
+| CIT4330014 | 机器人控制：从最优控制到强化学习 | Control for Robotics: from Optimal Control to Reinforcement Learning | 6 | I | 把控制和强化学习接在一起 |
+| MW0538 | 现代控制方法 1 | Moderne Methoden der Regelungstechnik 1 | 5 | I | 学完 PID 之后，再往上走一门控制 |
+| IN2375 | 计算机视觉 III：检测、分割与跟踪 | Computer Vision III: Detection, Segmentation, and Tracking | 6 | G | 让机器人认出东西、跟住东西，补上必修没有的识别部分 |
+| IN2346 | 深度学习入门 | Introduction to Deep Learning | 6 | G | 接着机器学习里的神经网络往下讲 |
+| ED150017 | 自动驾驶车辆基础 | Grundlagen Autonomer Fahrzeuge | 5 | H | 把对象从机械臂换成车，H 区里和必修接得最紧 |
+| ED150039 | 自动驾驶车辆：运动规划与决策 | Autonomous Vehicles: Motion Planning & Decision Making | 5 | H | 接着运动学和决策两门课，讲车怎么选路 |
+| IN2060 | 实时系统 | Echtzeitsysteme | 6 | G、I | 机器人程序为什么必须按时算完 |
+| IN9036 | 论文写作指导 | Master Your Thesis! | 4 | J | 写论文那学期正好用得上 |
 
 ## G · 计算（Computation，至少 5 学分）
 
@@ -34,7 +35,7 @@
 |---|---|---|---|---|---|
 | CIT433058 | 多机器人探索中的机器学习 | Machine Learning for Multi-Robot Exploration | 3 | G |  |
 | IN2068 | 基于传感器的机器人操作与行走 | Sensorgeführte Robotische Manipulation und Lokomotion | 3 | G、H |  |
-| IN2355 | 机器人三维视觉 | Robotic 3D Vision | 5 | G | 建议先做：把多视图几何直接用到机器人上 |
+| IN2355 | 机器人三维视觉 | Robotic 3D Vision | 5 | G | 把多视图几何直接用到机器人上 |
 
 ### 视觉与三维
 
@@ -45,7 +46,7 @@
 | IN2018 | 增强现实 | Augmented Reality | 6 | G |  |
 | IN2124 | 成像与可视化的基础数学方法 | Basic Mathematical Methods for Imaging and Visualization | 5 | G |  |
 | IN2246 | 计算机视觉 I：变分方法 | Computer Vision I: Variational Methods | 8 | G |  |
-| IN2375 | 计算机视觉 III：检测、分割与跟踪 | Computer Vision III: Detection, Segmentation, and Tracking | 6 | G | 建议先做：让机器人认出东西、跟住东西，补上必修没有的识别部分 |
+| IN2375 | 计算机视觉 III：检测、分割与跟踪 | Computer Vision III: Detection, Segmentation, and Tracking | 6 | G | 让机器人认出东西、跟住东西，补上必修没有的识别部分 |
 | IN2133 | 计算机视觉基础 | Grundlagen von Computer Vision | 4 | G |  |
 | IN2369 | 工业图像处理 | Industrielle Bildverarbeitung | 6 | G |  |
 | IN2245 | 计算机视觉中的组合优化 | Kombinatorische Optimierung in Computer Vision | 8 | G |  |
@@ -60,7 +61,7 @@
 
 | 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |
 |---|---|---|---|---|---|
-| IN2346 | 深度学习入门 | Introduction to Deep Learning | 6 | G | 建议先做：接着机器学习里的神经网络往下讲 |
+| IN2346 | 深度学习入门 | Introduction to Deep Learning | 6 | G | 接着机器学习里的神经网络往下讲 |
 | CIT433027 | 面向机器人的高级深度学习 | Advanced Deep Learning for Robotics | 8 | G |  |
 | CIT323007 | 数据科学实践入门 | A Practical Introduction to Data Science | 6 | G |  |
 | CIT4230003 | 高级机器学习：深度生成模型 | Advanced Machine Learning: Deep Generative Models | 3 | G |  |
@@ -86,7 +87,7 @@
 
 | 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |
 |---|---|---|---|---|---|
-| IN2060 | 实时系统 | Echtzeitsysteme | 6 | G、I | 建议先做：机器人程序为什么必须按时算完 |
+| IN2060 | 实时系统 | Echtzeitsysteme | 6 | G、I | 机器人程序为什么必须按时算完 |
 | IN2010 | 建模与仿真 | Modelling and Simulation | 8 | G |  |
 | IN2076 | 高级计算机体系结构 | Advanced Computer Architecture | 6 | G |  |
 | IN2189 | 计算机体系结构与网络 | Computer Architecture and Networks | 5 | G |  |
@@ -133,7 +134,7 @@
 | 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |
 |---|---|---|---|---|---|
 | IN2169 | 指导研究 | Guided Research | 10 | G |  |
-| IN3150 | 人工智能与机器人专题 | Ausgewählte Themen aus dem Bereich Künstliche Intelligenz und Robotik | – | G |  |
+| IN3150 | 人工智能与机器人专题 | Ausgewählte Themen aus dem Bereich Künstliche Intelligenz und Robotik | 5 | G |  |
 
 ## H · 机械（Mechanics，至少 5 学分）
 
@@ -143,7 +144,7 @@
 |---|---|---|---|---|---|
 | MW1860 | 在轨动力学与机器人 | On-Orbit Dynamics and Robotics | 3 | H |  |
 | WZ1339 | 农业机器人与自动化 | Robotics and Automation in Agriculture | 3 | H、I |  |
-| MW0084 | 装配、搬运与工业机器人 | Montage, Handhabung und Industrieroboter | 5 | H | 建议先做：机器人学里的机械臂，放到工厂里用 |
+| MW0084 | 装配、搬运与工业机器人 | Montage, Handhabung und Industrieroboter | 5 | H | 机器人学里的机械臂，放到工厂里用 |
 
 ### 控制
 
@@ -155,8 +156,8 @@
 
 | 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |
 |---|---|---|---|---|---|
-| ED150017 | 自动驾驶车辆基础 | Grundlagen Autonomer Fahrzeuge | 5 | H | 建议先做：把对象从机械臂换成车，H 区里和必修接得最紧 |
-| ED150039 | 自动驾驶车辆：运动规划与决策 | Autonomous Vehicles: Motion Planning & Decision Making | 5 | H | 建议先做：接着运动学和决策两门课，讲车怎么选路 |
+| ED150017 | 自动驾驶车辆基础 | Grundlagen Autonomer Fahrzeuge | 5 | H | 把对象从机械臂换成车，H 区里和必修接得最紧 |
+| ED150039 | 自动驾驶车辆：运动规划与决策 | Autonomous Vehicles: Motion Planning & Decision Making | 5 | H | 接着运动学和决策两门课，讲车怎么选路 |
 | ED150018 | 实用自动驾驶车辆的开发与设计 | Entwicklung und Design nützlicher autonomer Fahrzeuge | 3 | H |  |
 | MW2352 | 汽车驾驶辅助系统 | Fahrerassistenzsysteme im Kraftfahrzeug | 5 | H | 只在规章附件里，在线目录没有 |
 | MW1911 | 车辆工程基础 | Grundlagen der Fahrzeugtechnik | 5 | H |  |
@@ -210,10 +211,10 @@
 | LRG6301 | ROS 入门 | Einführung in ROS (Robot Operating System) | 3 | I |  |
 | EI7623 | 机器人系统的高级感知 | Fortgeschrittene Konzepte der Wahrnehmung für Robotersysteme | 3 | I |  |
 | IN2371 | 以人为中心的机器人学基础 | Fundamentals of Human-Centered Robotics | 6 | I |  |
-| EI7210 | 人形机器人系统 | Humanoid Robotic Systems | 6 | I | 建议先做：人形机器人，把几门必修用在一起 |
+| EI7210 | 人形机器人系统 | Humanoid Robotic Systems | 6 | I | 人形机器人，把几门必修用在一起 |
 | EI7231 | 人形机器人传感器与执行器 | Humanoid Sensors and Actuators | 6 | I |  |
 | CIT433039 | 有嗅觉的智能机器人 | Intelligent Robots with a Sense of Smell | 7 | I |  |
-| CIT3330000 | 移动机器人入门 | Introduction to Mobile Robotics | 6 | I | 建议先做：必修主要讲机械臂，这门补上会走的机器人 |
+| CIT3330000 | 移动机器人入门 | Introduction to Mobile Robotics | 6 | I | 必修主要讲机械臂，这门补上会走的机器人 |
 | IN2404 | 移动机器人 | Mobile Robotics | 5 | I | 只在规章附件里，在线目录没有 |
 | CIT4330000 | 软体机器人入门 | Introduction to Soft Robotics | 6 | I |  |
 | ED110071 | 研讨课：机器人学中的 AI 与机器学习趋势 | Master Seminar - Artificial Intelligence und Machine Learning Trends in der Robotik | 3 | I |  |
@@ -221,7 +222,7 @@
 | EI7408 | 基于多传感器的机器人动态操作 | Multi-Sensory Based Robot Dynamic Manipulation | 6 | I |  |
 | IN2308 | 人机交互机器人的编程与控制 | Programmierung und Regelung für Mensch-Roboterinteraktion | 5 | I |  |
 | IN2373 | 现代轻型机器人的控制 | Regelung moderner Leichtbauroboter | 3 | I |  |
-| IN2138 | 机器人运动规划 | Robot Motion Planning | 5 | I | 建议先做：机器人学之后最自然的下一门：怎么绕开障碍 |
+| IN2138 | 机器人运动规划 | Robot Motion Planning | 5 | I | 机器人学之后最自然的下一门：怎么绕开障碍 |
 | CIT433059 | 空间人机交互 | Spatial Human-Robot Interaction | 6 | I |  |
 
 ### 控制
@@ -229,12 +230,12 @@
 | 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |
 |---|---|---|---|---|---|
 | MW1420 | 高级控制 | Advanced Control | 5 | I |  |
-| CIT4330014 | 机器人控制：从最优控制到强化学习 | Control for Robotics: from Optimal Control to Reinforcement Learning | 6 | I | 建议先做：把控制和强化学习接在一起 |
+| CIT4330014 | 机器人控制：从最优控制到强化学习 | Control for Robotics: from Optimal Control to Reinforcement Learning | 6 | I | 把控制和强化学习接在一起 |
 | IN2383 | 信息物理系统的形式化方法 | Formale Methoden für Cyber-Physical Systems | 5 | I |  |
 | IN2305 | 信息物理系统 | Cyber-Physical Systems | 6 | I |  |
 | CIT433060 | 模型预测控制 | Model Predictive Control | 3 | I |  |
 | MW0573 | 现代控制方法 | Moderne Methoden der Regelungstechnik | 4 | I |  |
-| MW0538 | 现代控制方法 1 | Moderne Methoden der Regelungstechnik 1 | 5 | I | 建议先做：学完 PID 之后，再往上走一门控制 |
+| MW0538 | 现代控制方法 1 | Moderne Methoden der Regelungstechnik 1 | 5 | I | 学完 PID 之后，再往上走一门控制 |
 | MW0539 | 现代控制方法 2 | Moderne Methoden der Regelungstechnik 2 | 5 | I |  |
 | MW1808 | 非线性控制 | Nonlinear Control | 5 | I |  |
 | EI70140 | 最优控制与决策 | Optimal Control and Decision Making | 5 | I |  |
@@ -307,7 +308,7 @@
 
 | 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |
 |---|---|---|---|---|---|
-| IN9036 | 论文写作指导 | Master Your Thesis! | 4 | J | 建议先做：写论文那学期正好用得上 |
+| IN9036 | 论文写作指导 | Master Your Thesis! | 4 | J | 写论文那学期正好用得上 |
 | CLA10412 | 技术写作 | Technical Writing (Engineer Your Text!) | 1 | J |  |
 | SZ0453 | 英语：科学报告与写作 C2 | Englisch - Scientific Presentation and Writing C2 | 3 | J |  |
 | SZ0406 | 英语：撰写研究论文 C2 | Englisch - Writing Academic Research Papers C2 | 3 | J |  |

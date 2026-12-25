@@ -22,7 +22,7 @@ window.CATALOG = {
     { id: 'in2064', code: 'IN2064', area: 'C', t: '机器学习', en: 'Machine Learning', ects: 8, sws: '4+2', sem: 'W', exam: '笔试 120–180 分钟', lang: '英', color: '#b36a00', status: 'ready', art: 'fit', d: '从数据里学规律：概率、回归、分类、SVM、高斯过程、神经网络、EM 和降维。', li: ['拖数据点，看模型当场重新训练', '推导一步不跳，矩阵求导用到时再讲'] },
     { id: 'in2067', code: 'IN2067', area: 'A', t: '机器人学', en: 'Robotics', ects: 6, sws: '3+2', sem: 'W', exam: '笔试 90–150 分钟', lang: '英', color: '#1f5fe0', status: 'ready', art: 'arm', either: 1, d: '把一台机械臂变成数学模型：坐标系、DH、正逆运动学、动力学，最后用 PID 控制位置和力。', li: ['3D 机械臂随手转，公式里的每个量都指得出来', 'Craig 约定，贴合官方教材'] },
     { id: 'ed160028', code: 'ED160028', area: 'A', t: '机器人动力学', en: 'Roboterdynamik / Robot Dynamics', ects: 6, sws: '4', sem: 'S', exam: '笔试 90 分钟', lang: '德 / 英', color: '#b3263f', status: 'ready', art: 'gear', either: 1, d: '机械学院的版本，更偏多体动力学：Jourdain 原理、驱动、冗余、轨迹规划和工作空间控制。', li: ['可拆看的机器人实物部件', '术语给全德文，课堂德英双语'] },
-    { id: 'in2228', code: 'IN2228', area: 'B', t: '计算机视觉 II：多视图几何', en: 'Computer Vision II: Multiple View Geometry', ects: 8, sws: '4+2', sem: 'S', exam: '笔试 120–180 分钟', lang: '英', color: '#0f8f6b', status: 'ready', art: 'cam', d: '从几张照片算出相机怎么动、世界长什么样：对极几何、八点算法、光束法平差、稠密重建。', li: ['3D 相机和光线都是真投影算出来的', '线性代数从秩和 SVD 重新讲起'] },
+    { id: 'in2228', code: 'IN2228', area: 'B', t: '计算机视觉 II：三维视觉', en: 'Computer Vision II: Multiple View Geometry (3D Computer Vision)', ects: 8, sws: '4+2', sem: 'S', exam: '笔试 120–180 分钟', lang: '英', color: '#0f8f6b', status: 'ready', art: 'cam', d: '从几张照片算出相机怎么动、世界长什么样：对极几何、八点算法、光束法平差、稠密重建。', li: ['3D 相机和光线都是真投影算出来的', '线性代数从秩和 SVD 重新讲起'] },
     { id: 'in2107', code: 'IN2107', area: 'D', t: '硕士研讨课', en: 'Master-Seminar', ects: 5, sws: '2', sem: 'WS', exam: '论文 + 报告', lang: '德 / 英', color: '#0b7285', status: 'ready', art: 'paper', d: '读论文、找文献、写 7–14 页综述、上台讲并接受提问，每一步拆开练。', li: ['引用网络、检索式、对比矩阵都能动手', '题目由各教席给，这里教通用能力'] },
     { id: 'in2106', code: 'IN2106', area: 'E', t: '硕士实践课', en: 'Master-Praktikum', ects: 10, sws: '6', sem: 'WS', exam: '项目作业', lang: '德 / 英', color: '#c2410c', status: 'ready', art: 'proj', d: '一学期做出一个能跑的机器人项目：规划、Git、ROS 2、仿真、联调、测试和演示。', li: ['迷你项目可注入故障，练排查', '官方要求每人交 10–20 页，每组最多 5 人；课题由各组定'] },
     { id: 'in2320', code: 'IN2320', area: 'F', t: '硕士论文', en: 'Master’s Thesis', ects: 30, sws: '', sem: 'WS', exam: '论文', lang: '德 / 英', status: 'planned', d: '最后一学期的独立研究。写作和选题方法先看研讨课。' }
@@ -36,7 +36,7 @@ window.CATALOG = {
 
 /* —— 选修清单（默认全部灰色）——
    来源：TUMonline 在线课程树 2026/27 学年（2024 版规章，2026-12-23 查），加上规章附件 1 里有而在线树没有的 4 门。
-   每行：[编号, 区, 学分, 中文名（我们的译名）, 官方名, 标记, 建议先做的理由（主编意见，非官方）]
+   每行：[编号, 区, 学分, 中文名（我们的译名）, 官方名, 标记, 一句话说它有什么用（我们写的，非官方）]
    区：G 计算 / H 机械 / I 系统与控制 / J 跨专业；两个字母 = 两区都列了，学分只能算一次
    标记：a = 规章附件 1 里有；x = 附件 1 里有，但在线树里没有
    G、H、I 三区是全的（只去掉了学分认定用的占位条目）；J 区在线有 431 个模块，这里只挑了贴近本专业的 */
@@ -218,7 +218,7 @@ window.CATALOG.electives = {
   "研究与项目": [
     ['IN2169', 'G', 10, '指导研究', 'Guided Research', 'a'],
     ['IN2257', 'I', 10, '附加硕士实践课', 'Zusätzliches Master-Praktikum', 'a'],
-    ['IN3150', 'G', 0, '人工智能与机器人专题', 'Ausgewählte Themen aus dem Bereich Künstliche Intelligenz und Robotik'],
+    ['IN3150', 'G', 5, '人工智能与机器人专题', 'Ausgewählte Themen aus dem Bereich Künstliche Intelligenz und Robotik'],
     ['CIT433025', 'I', 5, '6G 通信技术的创业机会（讲座系列）', 'Entrepreneurial Opportunities in 6G Communication Network Technologies (Lecture Series)']
   ],
   "写作与论文": [

@@ -148,7 +148,7 @@
       if (WACC[n]) return `<mover accent="true">${arg()}${mo(WACC[n], ' stretchy="true"')}</mover>`;
       if (n === 'underline') return `<munder accentunder="true">${arg()}${mo('_', ' stretchy="true"')}</munder>`;
       if (VAR[n]) return styled(argRaw(), VAR[n]);
-      if (n === 'mathrm' || n === 'mathit' || n === 'rm') { const r = argRaw(); return row(r.map(x => typeof x === 'string' && x[0] !== '\\' ? x : x.num || (GREEK[x.slice(1)] || GREEKU[x.slice(1)] || (x.slice(1) in SP ? ' ' : (fail('mathrm 里不支持 ' + x), '')))).join('').split(' ').map(s => mi(s, ' mathvariant="normal"'))); }
+      if (n === 'mathrm' || n === 'mathit' || n === 'rm') { const r = argRaw(); return row(r.map(x => typeof x === 'string' && x[0] !== '\\' ? x : x.num || (GREEK[x.slice(1)] || GREEKU[x.slice(1)] || (x.slice(1) in SP ? ' ' : (fail('mathrm 里不支持 ' + x), '')))).join('').split(' ').map(s => { const p = s.match(/^([^^]+)\^\{?(-?\d+)\}?$/), u = t => mi(t, ' mathvariant="normal"'); return p ? `<msup>${u(p[1])}<mn>${p[2].replace('-', '−')}</mn></msup>` : u(s); })); }
       switch (n) {
         case 'frac': case 'dfrac': case 'tfrac': case 'cfrac': { const a = arg(), b = arg(); return n === 'dfrac' ? `<mstyle displaystyle="true"><mfrac>${a}${b}</mfrac></mstyle>` : `<mfrac>${a}${b}</mfrac>`; }
         case 'binom': { const a = arg(), b = arg(); return `<mrow>${mo('(', ' stretchy="true"')}<mfrac linethickness="0">${a}${b}</mfrac>${mo(')', ' stretchy="true"')}</mrow>`; }

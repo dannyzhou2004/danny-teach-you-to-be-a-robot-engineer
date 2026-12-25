@@ -136,13 +136,42 @@
         g: { q: '相机沿一条直街往前走，每一步都只靠前面重建出来的点来定位。走得越远，位置误差会？', o: ['一直差不多大', '越来越大', '越来越小，因为点变多了'], a: 1, why: '新相机靠旧的点定位，新的点又靠新相机三角化。每一步的小误差都传给下一步，这叫漂移。' },
         body: $`<b>增量式重建</b>（incremental structure from motion）：<ol><li>选一对基线够大、匹配够多的图，八点算法 + 三角化</li><li>新来一张图：用"已知三维点 ↔ 像点"求位姿（<b>PnP</b> 问题，第 5 章的标定思路，但内参已知，最少 3 点）</li><li>用新位姿三角化更多的点</li><li>定期把所有位姿和点<b>一起</b>优化（光束法平差，第 11 章）</li></ol>画面是真跑的：灰色是真实位置，橙色是只做 1–3 步的估计。误差逐步累积，叫<b>漂移</b>。回到走过的地方认出来，就能一次性消掉，这叫闭环（第 12 章）。`,
         bodyS: '闭着眼沿街走，每步都以为自己笔直向前，其实每步歪一点点，走到街尾已经<b>偏出去好几米</b>。<br>橙色相机一台接一台放上去，看它们和灰色的真实位置越拉越开。把噪声调大，偏得更快。',
-        one: '新图靠旧点定位，新点靠新图三角化，误差一路累积。', next: '能不能把所有相机和所有点放在一起，一次调到最好？下一章：光束法平差。',
+        one: '新图靠旧点定位，新点靠新图三角化，误差一路累积。', next: '单个点的线性解法和中点法，给的是同一个点吗？',
         note: '漂移的具体大小取决于随机噪声，这里固定了一组随机数，方便对比。',
         scene: '3d', cam: { target: [0, 1.6, .9], r: 8.2, th: -1.45, ph: .75 },
         knobs: [{ type: 'chips', k: 'sg', label: '像点噪声', opts: [[0, '无'], [.002, '1 像素'], [.004, '2 像素']], val: .004 }],
         build(w, s) { w.ground({ size: 11, step: 1 }); const o = { d: .32, w: .4, h: .3, axes: false }; s.R = STREET(s.sg); s.a = s.R.T.map(T => w.camera3(T, Object.assign({ c: 'gray' }, o))); s.b = s.R.E.map(T => w.camera3(T, Object.assign({ c: 'orange' }, o))); s.l0 = w.line(s.R.T.map(T => LA.t(T)), { c: 'gray', r: .012 }); s.l1 = w.line(s.R.E.map(T => LA.t(T)), { c: 'orange', r: .02 }); s.p = w.points(range(80, () => ZERO), { r: .035, c: 'pink' }); s.er = w.line([ZERO, [0, 0, 1]], { c: 'red', r: .02 }); },
         tick(w, s, t) { s.R = STREET(s.sg); const n = s.locked ? 2 : clamp(2 + Math.floor(t * 1.4), 2, 10); s.n = n; const key = s.sg + '|' + n; if (s.key === key) return; s.key = key; s.b.forEach((c, i) => { hide(c, i < n); c.set(s.R.E[i]); }); s.l1.set(s.R.E.slice(0, n).map(T => LA.t(T))); s.p.set(range(80, j => s.R.Z[j] && s.R.born[j] <= n ? s.R.Z[j] : [0, 0, -50])); const a = LA.t(s.R.T[n - 1]), b = LA.t(s.R.E[n - 1]); hide(s.er, norm(sub(a, b)) > .02); s.er.set([a, add(b, [0, 0, 1e-4])]); },
         info: s => s.R && !s.locked ? `已放入 ${s.n} / 10 台，最新一台离真实位置 <b class="${s.R.er[s.n - 1] < .05 ? 'ok' : 'no'}">${fmt(s.R.er[s.n - 1], 3)}</b>（每步走 0.6）` : ''
+      },
+      {
+        sec: 'E 补充', title: '补充：三条视线不交于一点，取哪个',
+        q: '有噪声时几条视线错开了。线性解法、中点法、最小重投影误差，给出的是同一个点吗？',
+        why: ['练习和考题常要求推导线性三角化和中点法，并说出它们和几何最优差在哪。', '知道各自偏向哪台相机，就知道什么时候能直接用线性解。', '日常：三个人各指一个方向找走失的风筝，离得远的人手一抖，差出去更多｜工业现场：固定相机加机械臂上的相机，远近悬殊，直接平均会被远处那台带偏'],
+        body: $`<b>线性解（DLT）</b>：\(\hat{\mathbf x}_i\Pi_i\mathbf X=\mathbf 0\) 有 3 行，因为 \(\mathbf x_i^{\top}\hat{\mathbf x}_i=\mathbf 0\)，只有 2 行独立。\(N\) 张图叠成 \(2N\times4\) 的 \(\mathbf A\)，取最小奇异值的右奇异向量。它最小化的是代数误差，残差大约是"深度 × 像素误差"。<br><b>中点法</b>（两条视线 \(\mathbf C_i+t_i\mathbf d_i\)）：让 \(\|\mathbf r_1(t_1)-\mathbf r_2(t_2)\|^2\) 最小，对 \(t_1,t_2\) 求导得 2×2 方程组，取最近两点的中点。它量的是空间距离。<br><b>几何最优</b>：最小化 \(\sum_i\|\mathbf x_i-\pi(\Pi_i\mathbf X)\|^2\)，需要迭代，常用线性解当初值。`,
+        bodyS: '找一个"离三根指线都近"的点。<b>按米量</b>：远处的人手抖一点就差很多米，他的意见反而占了上风。<br><b>按照片上的像素量</b>：每个人都按自己看到的偏差算账，才公平。',
+        hard: $`<b>只转头时怎么求 \(\mathbf R\)</b>（此时没有三角化可做）。矩阵法：\(\hat{\mathbf x}_2\mathbf R\mathbf x_1=\mathbf 0\) 对 9 个元素是线性的，每对点 2 条独立方程，定到一个倍数需要 4 对，再用 SVD 投回 \(SO(3)\)。四元数法：把 \(\mathbf x\) 归一化成单位向量，写成纯四元数 \(p\)，\(p_2=q\,p_1q^{*}\Rightarrow p_2q-qp_1=0\)，对 \(q\) 线性，每对点秩为 2，2 对不共线的点就够。<br><b>射影歧义怎么消掉</b>：任意可逆 \(\mathbf H\) 给出同样的照片（15 个自由度）；知道 \(\mathbf K\) 后剩相似变换（7）；再知道一个真实长度，只剩世界坐标系的选法（6）。`,
+        one: '线性解和中点法让远相机分量偏重；像素上最优的点要迭代求。', next: '能不能把所有相机和所有点放在一起，一次调到最好？下一章：光束法平差。',
+        note: '画面是二维俯视图，每张"照片"只有一条线，像素误差是归一化坐标里的一个数。',
+        scene: '2d', view: { x: [-5, 5], y: [-.8, 7.4] },
+        knobs: [{ k: 'd', label: '相机 3 的距离', min: 2, max: 7, step: .25, val: 6 }, { k: 'e', label: '像素误差（放大）', min: 0, max: 1, step: .05, val: .7 }],
+        draw(g, s) {
+          const X = [0, 3], k = s.d + '|' + s.e;
+          if (s.key !== k) {
+            s.key = k; const { solve, mean } = LA, C = [[-1.6, 1.6], [1.5, .9], [X[0] + .6 * s.d, X[1] + .55 * s.d]], err = [.05, -.04, .06].map(v => v * s.e);
+            const cams = C.map((c, i) => { const f = scale(sub(X, c), 1 / norm(sub(X, c))), r = [f[1], -f[0]], u = err[i]; return { c, f, r, u, d: unit(add(f, scale(r, u))) }; });
+            const proj = (m, P) => { const q = sub(P, m.c); return dot(q, m.r) / dot(q, m.f); };
+            const A = cams.map(m => { const P1 = [m.r[0], m.r[1], -dot(m.r, m.c)], P3 = [m.f[0], m.f[1], -dot(m.f, m.c)]; return add(scale(P3, m.u), P1, -1); }), v = LA.nullvec(A), lin = [v[0] / v[2], v[1] / v[2]];
+            const H = [[0, 0], [0, 0]], b = [0, 0]; cams.forEach(m => { const n = [-m.d[1], m.d[0]]; for (let a = 0; a < 2; a++) { b[a] += n[a] * dot(n, m.c); for (let c = 0; c < 2; c++) H[a][c] += n[a] * n[c]; } }); const mid = solve(H, b);
+            let P = lin.slice(); for (let it = 0; it < 12; it++) { const N = [[0, 0], [0, 0]], h = [0, 0]; cams.forEach(m => { const q = sub(P, m.c), z = dot(q, m.f), e = dot(q, m.r) / z - m.u, J = [0, 1].map(a => (m.r[a] - m.f[a] * dot(q, m.r) / z) / z); for (let a = 0; a < 2; a++) { h[a] += J[a] * e; for (let c = 0; c < 2; c++) N[a][c] += J[a] * J[c]; } }); P = add(P, solve(N, h), -1); }
+            const rms = Q => Math.sqrt(mean(cams.map(m => (proj(m, Q) - m.u) ** 2)));
+            s.R = { cams, pts: [['线性解', lin, 'orange'], ['中点法', mid, 'purple'], ['重投影最优', P, 'green']].map(([n, p, c]) => ({ n, p, c, rms: rms(p) })) };
+          }
+          const R = s.R; R.cams.forEach((m, i) => { const c = ['blue', 'blue', 'red'][i]; g.clip(() => g.line(...m.c, ...add(m.c, scale(m.d, 12)), { c, w: 1.8, a: .8 })); g.dot(...m.c, { r: 7, c, label: '相机 ' + (i + 1), dy: 18 }); });
+          g.cross(...X, { c: 'ink', r: 6 }); g.text(...X, '真实点', { dx: -38, dy: -14, fs: 13 });
+          const z = g.panel(.01, .02, .36, .42, { title: '放大看', x: [-.42, .42], y: [2.58, 3.42] }); R.cams.forEach((m, i) => z.clip(() => z.line(...add(m.c, scale(m.d, .1)), ...add(m.c, scale(m.d, 12)), { c: ['blue', 'blue', 'red'][i], w: 1.5, a: .7 }))); z.cross(...X, { c: 'ink', r: 5 }); R.pts.forEach(q => z.dot(...q.p, { r: 6, c: q.c }));
+        },
+        info: s => s.R ? s.R.pts.map(q => `<b>${q.n}</b>（${{ orange: '橙', purple: '紫', green: '绿' }[q.c]}点）重投影均方根 <b>${fmt(q.rms, 4)}</b>`).join('<br>') : ''
       }
     ],
     quiz: [

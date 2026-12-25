@@ -1,8 +1,8 @@
 RCI.course({
-  id: 'in2228', code: 'IN2228', title: '计算机视觉 II：多视图几何（3D 计算机视觉）', en: 'Computer Vision II: Multiple View Geometry (3D Computer Vision)', color: '#0f8f6b', version: 1,
-  intro: '给你几张照片，要算出两件事：相机当时在哪里，照片里的东西在三维空间长什么样。从矩阵的秩讲起，走到对极几何、八点算法、光束法平差，最后到视觉 SLAM 和稠密重建。',
-  exam: '笔试 120 分钟，夏季学期，8 ECTS，英文授课。考核对"由多张图像重建三维几何与相机运动"的理解，包含核心概念的数学证明和关于 Matlab 实现的问题。2025 夏季学期的考试说明：不许带小抄和计算器，可带一本纸质词典；不要求写代码，会考读伪代码；讲义第 9、10 章（本课第 13、14 章）不考。以当年公告为准',
-  source: { name: 'TUMonline 模块描述 IN2228；章节对照 TUM 计算机视觉组公开课程页（2025 夏季学期）', url: 'https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=608655' },
+  id: 'in2228', code: 'IN2228', title: '计算机视觉 II：三维视觉（多视图几何）', en: 'Computer Vision II: Multiple View Geometry (3D Computer Vision)', color: '#0f8f6b', version: 1,
+  intro: '给你几张照片，要算出两件事：相机当时在哪里，照片里的东西在三维空间长什么样。从矩阵的秩讲起，走到对极几何、八点算法、光束法平差和视觉 SLAM，最后是稠密重建、工程里的整套系统和学习方法。',
+  exam: '笔试两小时，夏季学期，8 ECTS，英文授课。2026 夏季学期第 9 讲的考试说明：不许带小抄和计算器；不公布旧题，没有模拟考；考小推导和证明、算法的理解和应用、判断说法对错；不考写代码；要看练习题。没有写哪几章不考。（2025 夏季学期曾说明讲义第 9、10 章不考，那是 2025 年的说法。）以当年公告为准',
+  source: { name: 'TUMonline 模块描述 IN2228；章节和练习题目对照 TUM 计算机视觉组课程页 3D Computer Vision（2026 夏季学期）', url: 'https://cvg.cit.tum.de/teaching/ss2026/3dcv' },
   books: {
     m: { a: 'Y. Ma, S. Soatto, J. Košecká, S. S. Sastry', t: 'An Invitation to 3-D Vision', e: 'Springer，2004', url: 'https://link.springer.com/book/10.1007/978-0-387-21779-6' },
     h: { a: 'R. Hartley, A. Zisserman', t: 'Multiple View Geometry in Computer Vision', e: '第 2 版，Cambridge University Press', url: 'https://www.robots.ox.ac.uk/~vgg/hzbook/' },
@@ -22,7 +22,9 @@ RCI.course({
     { title: '光束法平差与非线性优化', en: 'Bundle Adjustment and Nonlinear Optimization' },
     { title: '直接法视觉 SLAM', en: 'Direct Approaches to Visual SLAM' },
     { title: '稠密几何与变分法', en: 'Dense Geometry and Variational Reconstruction' },
-    { title: '新进展与全课综合', en: 'Recent Developments and Wrap-up' }
+    { title: '新进展与全课综合', en: 'Recent Developments and Wrap-up' },
+    { title: '实践中的三维视觉', en: '3D Computer Vision in Practice' },
+    { title: '学习、动态场景与事件相机', en: 'Recent Developments II: Learning, Dynamic Scenes, Event Cameras' }
   ],
   syllabus: [
     { off: 'review of the main concepts of linear algebra: matrix rank', zh: '线性代数复习：向量空间、秩、核与像', ch: [1] },
@@ -39,21 +41,25 @@ RCI.course({
     { off: 'bundle adjustment', zh: '光束法平差', ch: [11] },
     { off: 'reconstruction of dense geometry', zh: '稠密几何重建', ch: [13] },
     { off: 'implemented in Matlab', zh: 'Matlab 实现', ch: [8, 11, 14] },
-    { off: 'Chapter 01: Mathematical Background - Linear Algebra', zh: '课程页第 1 章：数学基础——线性代数', ch: [1, 2] },
-    { off: 'Chapter 02: Representing a Moving Scene', zh: '课程页第 2 章：运动场景的表示', ch: [3] },
-    { off: 'Chapter 03: Perspective Projection', zh: '课程页第 3 章：透视投影（含标定）', ch: [4, 5] },
-    { off: 'Chapter 04: Estimating Point Correspondence', zh: '课程页第 4 章：对应点估计', ch: [6] },
-    { off: 'Chapter 5: Reconstruction from Two Views: Linear Algorithms', zh: '课程页第 5 章：两视图重建的线性算法', ch: [7, 8, 9] },
-    { off: 'Chapter 6: Reconstruction from Multiple Views', zh: '课程页第 6 章：多视图重建', ch: [10] },
-    { off: 'Chapter 7: Bundle Adjustment & Nonlinear Optimization', zh: '课程页第 7 章：光束法平差与非线性优化', ch: [11] },
-    { off: 'Chapter 8: Direct Approaches to Visual SLAM', zh: '课程页第 8 章：直接法视觉 SLAM', ch: [12] },
-    { off: 'Chapter 9: Variational Multi-view Reconstruction', zh: '课程页第 9 章：变分多视图重建', ch: [13] },
-    { off: 'Chapter 10: Recent Developments in Multi-view Reconstruction', zh: '课程页第 10 章：多视图重建的最新进展', ch: [14] },
-    { off: 'Exercise: Coimages of Points and Lines, and Rank Constraints', zh: '习题主题：点线的余像与秩约束', ch: [4, 10] },
-    { off: 'Exercise: Robust Odometry Estimation', zh: '习题主题：鲁棒里程计', ch: [12] },
-    { off: 'Exercise: Power Bundle Adjustment and Dense Tracking', zh: '习题主题：幂级数光束法平差与稠密跟踪', ch: [11, 12] }
+    { off: 'Chapter 01: Mathematical Background - Linear Algebra', zh: '讲义第 1 章：数学基础——线性代数', ch: [1, 2] },
+    { off: 'Chapter 02: Representing a Moving Scene', zh: '讲义第 2 章：运动场景的表示', ch: [3] },
+    { off: 'Chapter 03: Perspective Projection', zh: '讲义第 3 章：透视投影（含标定）', ch: [4, 5] },
+    { off: 'Chapter 04: Estimating Point Correspondence', zh: '讲义第 4 章：对应点估计', ch: [6] },
+    { off: 'Chapter 05: Reconstruction from Two Views - Linear Algorithms', zh: '讲义第 5 章：两视图重建的线性算法', ch: [7, 8, 9] },
+    { off: 'Chapter 06: Bundle Adjustment & Nonlinear Optimization', zh: '讲义第 6 章：光束法平差与非线性优化', ch: [11] },
+    { off: 'Chapter 07: Direct Methods for Visual SLAM', zh: '讲义第 7 章：直接法视觉 SLAM', ch: [12] },
+    { off: 'Chapter 08: 3D Computer Vision in Practice', zh: '讲义第 8 章：实践中的三维视觉', ch: [13, 15] },
+    { off: 'Chapter 09: Recent Developments in 3D Computer Vision', zh: '讲义第 9 章：三维视觉的新进展', ch: [14, 16] },
+    { off: 'Exercise 1: Groups, Vector Spaces, Inner Products, SVD', zh: '练习 1：群、向量空间、内积、SVD', ch: [1, 2] },
+    { off: 'Exercise 2: Representing a Moving Scene', zh: '练习 2：运动场景的表示', ch: [3] },
+    { off: 'Exercise 3: Perspective Projection', zh: '练习 3：透视投影', ch: [4, 5] },
+    { off: 'Exercise 4: Estimating Point Correspondence', zh: '练习 4：对应点估计', ch: [6] },
+    { off: 'Exercise 5: Reconstruction from Two Views - Linear Algorithms', zh: '练习 5：两视图重建的线性算法', ch: [7, 8, 9] },
+    { off: 'Exercise 6: Reconstruction from Multiple Views', zh: '练习 6：多视图重建', ch: [10] },
+    { off: 'Exercise 7: Bundle Adjustment & Nonlinear Optimization', zh: '练习 7：光束法平差与非线性优化', ch: [11] },
+    { off: 'Exercise 8: Photometric Optimization', zh: '练习 8：光度优化', ch: [12] }
   ],
-  beyond: '相机标定的棋盘平面法、RANSAC、符号距离融合没有单独列在官方条目里：前两者是标定和对应点估计在实际里绕不开的一步，后者是稠密重建最常用的融合方式，所以各占一两步。第 14 章的学习方法只作概览。'
+  beyond: '相机标定的棋盘平面法、RANSAC、符号距离融合没有单独列在官方条目里：前两者是标定和对应点估计在实际里绕不开的一步，后者是稠密重建最常用的融合方式，所以各占一两步。2026 版讲义不再单独设"多视图重建"和"变分多视图重建"两章，但模块描述仍写着多视图矩阵、秩约束和稠密几何，练习 6 也还在考，所以第 10、13 章保留。第 14、16 章的学习方法只作概览。'
 });
 
 /* ===== 本课共用函数。约定：相机坐标 x 右、y 下、z 朝前；g=(R,T) 把世界（或第 1 个相机）坐标变到相机坐标；

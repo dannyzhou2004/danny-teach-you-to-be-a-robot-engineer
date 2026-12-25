@@ -153,13 +153,28 @@
         q: '有一部分对应点是错的，怎么把它们揪出来？',
         body: $`<b>RANSAC</b>（随机抽样一致）反复做：①随机抽<b>刚好够</b>确定模型的点（直线 2 个）；②算出模型；③数有多少点离它够近（<b>内点</b>）。留下内点最多的模型，最后用它的全部内点再做一次最小二乘。<br>外点比例 \(\varepsilon\)、每次抽 \(s\) 个，想以概率 \(p\) 至少抽到一次"全是好点"，次数为\[N=\frac{\log(1-p)}{\log\big(1-(1-\varepsilon)^s\big)}\]\(s\) 越大，次数涨得越快，所以模型需要的点越少越好。`,
         bodyS: '一群人里混着骗子。每次随便挑两个人，按他们的说法画一条路线，再问其他人：<b>同意的举手</b>。<br>挑到骗子时，几乎没人举手；挑到两个老实人时，所有老实人都会举手。试很多次，举手最多的那条就是真的。',
-        one: '抽最少的点 → 建模型 → 数内点 → 留最好的。', next: '对应点有了。它们之间有没有一条必须满足的几何规律？下一章：对极几何。',
+        one: '抽最少的点 → 建模型 → 数内点 → 留最好的。', next: '现在的重建系统常用学出来的匹配器。它换掉了哪一步？',
         ex: { q: $`外点占 50%，要求成功概率 99%。八点算法（\(s=8\)）要抽多少次？换成 \(s=5\) 呢？`, s: [$`\(s=8\)：\(0.5^8=0.0039\)，\(N=\ln0.01/\ln(1-0.0039)=1176.6\)`, $`\(s=5\)：\(0.5^5=0.03125\)，\(N=145.05\)`], a: '约 1177 次；用 5 个点只要 146 次' },
         scene: '2d', view: { x: [0, 10], y: [0, 7] },
         knobs: [{ k: 'e', label: '外点比例', min: 0, max: .7, step: .05, val: .45, fmt: v => Math.round(v * 100) + '%' }, { type: 'button', label: '重新开始', on: s => { s.key = ''; } }],
         init(s) { s.mk = () => { const k = String(s.e); if (s.key === k) return; s.key = k; const r = LA.rng(Math.floor(s.e * 100) + 5), n = 60; s.r = r; s.P = range(n, i => { const x = .6 + r() * 8.8; return i < n * s.e ? [x, .5 + r() * 6] : [x, 1.3 + .45 * x + r.n(0, .13)]; }); s.best = null; s.N = 0; s.last = -1; s.ls = lstsq(s.P.map(p => [p[0], 1]), s.P.map(p => p[1])); }; },
         draw(g, s, t) { s.mk(); const T = .32, k = Math.floor(t * 1.8); if (k !== s.last && s.N < 40) { s.last = k; const i = s.r.int(60), j = (i + 1 + s.r.int(59)) % 60, a = s.P[i], b = s.P[j], m = (b[1] - a[1]) / (b[0] - a[0] || 1e-6), c = a[1] - m * a[0], D = Math.hypot(m, 1), I = s.P.map(p => Math.abs(m * p[0] - p[1] + c) / D < T); s.cur = { i, j, m, c, I, n: I.filter(Boolean).length }; s.N++; if (!s.best || s.cur.n > s.best.n) s.best = s.cur; } const c = s.cur || s.best, done = s.N >= 40, z = s.locked ? null : done ? s.best : c; g.rect(.2, .2, 9.6, 6.6, { c: 'line', fill: 'panel', r: 10 }); g.clip(() => { if (!s.locked) g.line(0, s.ls[1], 10, 10 * s.ls[0] + s.ls[1], { c: 'red', dash: true, w: 2 }); if (z) { const h = T * Math.hypot(z.m, 1); g.poly([[0, z.c - h], [10, 10 * z.m + z.c - h], [10, 10 * z.m + z.c + h], [0, z.c + h]], { fill: 'green', fa: .13, c: null }); g.line(0, z.c, 10, 10 * z.m + z.c, { c: 'green', w: 3 }); } }); s.P.forEach((p, i) => g.dot(...p, { r: z && (i === z.i || i === z.j) ? 9 : 4.5, c: z && (i === z.i || i === z.j) ? 'gold' : z && z.I[i] ? 'green' : 'gray' })); if (!s.locked) g.text(.45, 6.5, '红虚线：全部点的最小二乘　绿：本次抽样的模型', { align: 'left', fs: 13, bold: 1, bg: false }); },
         info: s => { if (!s.cur) return ''; const N = s.e > 0 ? Math.ceil(Math.log(.01) / Math.log(1 - (1 - s.e) ** 2)) : 1; return `已抽 ${s.N} 次，本次内点 ${s.cur.n}，最多 <b>${s.best.n}</b> / 60<br>理论上抽 2 个点只需约 ${N} 次就有 99% 把握`; }
+      },
+      {
+        sec: 'E 补充', title: '补充：学到的匹配器在做什么',
+        q: '手工设计的"名片"在弱纹理、重复花纹上常认错人。换成网络来学，学的是哪一部分？',
+        why: ['SIFT 一类手工描述子，遇到大视角变化、夜景、白墙就不够用。', '现在的重建流程常用学到的特征和匹配器，要知道它和前面几步怎么接。', '日常：单看一块拼图认不准位置，整幅一起拼就清楚了｜工业现场：仓库里货架长得一样，逐点找最像的会大量配错'],
+        g: { q: '图 1 的两个点都觉得图 2 的同一个点最像。把匹配当成整体分配来解，会怎样？', o: ['两个点都配给它，分数各记一半', '一个点让出来，改配它的次选', '两个点都判为配不上，直接丢掉'], a: 1, why: '整体分配要求每个点最多配一个对象。行和列反复归一化以后，抢手的那一列被压低，分数本来就接近次选的那个点改投次选。' },
+        body: $`学习方法常分两层：<ul><li><b>检测与描述</b>：网络直接输出关键点和描述子（如 SuperPoint）</li><li><b>匹配</b>：网络先让两张图的点互相"看一看"周围是谁，给出打分矩阵 \(\mathbf S\)，再解一个分配问题（如 SuperGlue）</li></ul>分配常用 <b>Sinkhorn</b> 迭代：\(\mathbf P=e^{\mathbf S/\tau}\)，轮流把每行、每列除以自己的和。也有不做关键点、直接稠密匹配的方法（如 LoFTR）。输出仍是点对，后面照样接 RANSAC 和对极几何。`,
+        bodyS: '相亲大会上，每个人只顾挑自己最中意的，热门人选会被好几个人同时挑中。<br>主持人换个办法：挑的人多，就把这个人的分数整体打低一些。轮几次以后，大家自然<b>错开</b>了。',
+        note: '画面里的打分矩阵是用几个随机向量造的，没有跑真的网络；Sinkhorn 迭代是真算的。真实方法还给"配不上"的点留一行一列。',
+        one: '网络负责打分，分配这一步保证一个点只配一个。', next: '对应点有了。它们之间有没有一条必须满足的几何规律？下一章：对极几何。',
+        scene: '2d', view: { x: [0, 10], y: [0, 7] },
+        knobs: [{ k: 'k', label: 'Sinkhorn 迭代', min: 0, max: 30, step: 1, val: 0 }],
+        init(s) { const S = [[.90, .30, .20, .10, .15], [.86, .80, .25, .20, .10], [.20, .30, .85, .35, .25], [.15, .20, .30, .75, .60], [.10, .15, .25, .70, .72]]; s.S = S; },
+        draw(g, s) { const k = s.locked ? 0 : s.k; let P = s.S.map(r => r.map(v => Math.exp(v / .1))); for (let i = 0; i < k; i++) { P = P.map(r => { const a = sum(r); return r.map(v => v / a); }); const c = P[0].map((_, j) => sum(P.map(r => r[j]))); P = P.map(r => r.map((v, j) => v / c[j])); } const best = P.map(r => r.indexOf(Math.max(...r))), shown = P.map(r => { const a = sum(r); return r.map(v => v / a); }); s.best = best; const cw = g.narrow ? 1.45 : 1.05, x0 = 5 - 2.5 * cw, y0 = 5.6, ch = .9; g.text(5, 6.5, k ? '分配矩阵 P（每行按比例）' : '打分（每行按比例）', { bold: 1 }); for (let j = 0; j < 5; j++) g.text(x0 + (j + .5) * cw, y0 + .3, '②' + 'abcde'[j], { c: 'orange', bold: 1, fs: 13 }); shown.forEach((r, i) => { g.text(x0 - .45, y0 - (i + .5) * ch, '①' + (i + 1), { c: 'blue', bold: 1, fs: 13 }); r.forEach((v, j) => { const x = x0 + j * cw, y = y0 - (i + 1) * ch, sel = best[i] === j, clash = sel && best.filter(b => b === j).length > 1; g.rect(x + .03, y + .03, cw - .06, ch - .06, { fill: clash && !s.locked ? 'red' : 'blue', fa: .06 + .7 * v, c: sel && !s.locked ? (clash ? 'red' : 'green') : 'line', w: sel && !s.locked ? 3 : 1, r: 4 }); g.text(x + cw / 2, y + ch / 2, fmt(v, 2), { fs: 13, bg: false }); }); }); },
+        info: s => { if (!s.best || s.locked) return ''; const d = 5 - new Set(s.best).size; return `每行选最大的：${s.best.map((j, i) => (i + 1) + '→' + 'abcde'[j]).join('　')}<br><b class="${d ? 'no' : 'ok'}">${d ? d + ' 个点和别人抢同一个对象' : '一对一，没有冲突'}</b>`; }
       }
     ],
     quiz: [

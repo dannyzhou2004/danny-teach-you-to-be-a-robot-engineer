@@ -3,7 +3,7 @@
   const $ = String.raw, L = LIB_in2228, { mul, add, sub, scale, norm, det, dot, cross, unit, fmt, seg, clamp, range, lerp, rad, rotx, roty, rotz, rt, pt, invT, I, hat, expSO3, logSO3, expSE3, axisAngle, T: tr } = LA, PI = Math.PI;
   /* 一栋小房子（组），用 .set(4×4) 摆放 */
   const houseG = (w, c = 'blue', s = .5, op = 1) => { const G = w.group(), h = L.house([0, 0, 0], s); h.E.forEach(([i, j]) => w.cyl(h.P[i], h.P[j], .018, { c, in: G, op })); [[4, 5, 9, 8], [7, 6, 9, 8]].forEach(f => w.poly(f.map(i => h.P[i]), { c: 'orange', op: .45 * op, in: G })); G.h = h; return G; };
-  const Z = a => rt(a, [0, 0, 0]);
+  const Z = a => rt(a, [0, 0, 0]), ZERO3 = [0, 0, 0];
 
   RCI.chapter(3, {
     title: '运动的场景', en: 'Representing a Moving Scene',
@@ -157,12 +157,28 @@
         q: '弯曲的旋转集合，为什么能用直直的 3 个数来代表？',
         body: $`旋转集合是"弯"的（两个旋转相加不是旋转），李代数是它在单位元处的<b>切空间</b>，是"直"的，可以随便加减。画面用平面旋转演示：竖线是代数，圆是群，指数映射把竖线<b>卷</b>到圆上。<table><tr><th></th><th>旋转</th><th>刚体运动</th></tr><tr><td>群</td><td>\(SO(3)\)，3×3</td><td>\(SE(3)\)，4×4</td></tr><tr><td>代数</td><td>\(\hat{\mathbf w}\in so(3)\)，3 个数</td><td>\(\hat{\boldsymbol\xi}\in se(3)\)，6 个数</td></tr><tr><td>速度</td><td>\(\dot{\mathbf R}=\hat{\mathbf w}\mathbf R\)</td><td>\(\dot g=\hat{\mathbf V}g\)</td></tr><tr><td>exp / log</td><td>Rodrigues / 求迹</td><td>螺旋线 / 先 log R 再解 v</td></tr></table>`,
         bodyS: '地球是圆的，但你家小区的地图是平的，在附近走走完全够用。<br>李代数就是贴在"单位旋转"那一点上的<b>平面地图</b>：在地图上随便加减，再用指数映射贴回球面。走太远（超过 180°）会绕回来，同一个地方对应地图上的好几个点。',
-        one: '李代数 = 群在单位元处的切空间；exp 卷上去，log 展开来。', next: '相机怎么动已经会写了。相机怎么把三维点变成照片？下一章：透视投影。',
+        one: '李代数 = 群在单位元处的切空间；exp 卷上去，log 展开来。', next: '记旋转还有两种常见写法：欧拉角和四元数。它们各有什么脾气？',
         note: '也可以用三个欧拉角或四元数代表旋转。欧拉角有万向锁；四元数用 4 个数加一条单位长度约束。这门课推导和优化时用 3 个数的李代数。',
         scene: '2d', view: { x: [-2.6, 3.4], y: [-3.4, 3.4] },
         knobs: [{ k: 'w', label: '代数里的数 w', min: -3.4, max: 3.4, step: .05, val: 1.6 }],
         draw(g, s, t) { const k = seg(t, .4, 1.8), w = s.w; g.circle(0, 0, 1, { c: 'blue', w: 4 }); g.line(1, -3.3, 1, 3.3, { c: 'orange', w: 4 }); [-PI, PI].forEach(v => { g.dot(1, v, { r: 4, c: 'gray' }); g.text(1, v, v > 0 ? 'π' : '−π', { c: 'mut', dx: 18 }); }); const n = 30; range(n, i => { const u = w * (i + 1) / n * k; if (i % 5 === 4) g.line(1, u, Math.cos(u), Math.sin(u), { c: 'line', w: 1.2 }); }); g.line(1, 0, 1, w * k, { c: 'red', w: 6 }); g.arc(0, 0, 1, 0, w * k, { c: 'red', w: 6 }); g.dot(1, 0, { r: 6, label: '单位元', dx: -34, dy: 0 }); g.dot(1, w * k, { r: 8, c: 'orange', label: 'w', dx: 20, dy: 0 }); g.dot(Math.cos(w * k), Math.sin(w * k), { r: 8, c: 'blue' }); g.arrow(0, 0, Math.cos(w * k), Math.sin(w * k), { c: 'blue', w: 2.5 }); g.text(-1.55, -1.35, '群 SO(2)：弯的', { c: 'blue', bold: 1 }); g.text(1.15, -2.5, '代数 so(2)：直的', { c: 'orange', bold: 1, align: 'left' }); g.text(2.2, w * k / 2, 'exp 卷过去\nlog 展开来', { c: 'mut', bold: 1, fs: 13 }); },
         info: s => $`\(\exp\begin{bmatrix}0&${fmt(-s.w)}\\${fmt(s.w)}&0\end{bmatrix}=`.replace(/−/g, '-') + LA.tex(LA.rot2(s.w)) + $`\)${Math.abs(s.w) > PI ? '　<span class="no">超过 π，圆上的位置重复了</span>' : ''}`
+      },
+      {
+        sec: 'E 补充', title: '补充：用三个角记姿态，会遇到什么',
+        q: '旋转只有 3 个自由度。直接用 3 个角来记，会出什么问题？',
+        why: ['无人机、手机和机器人的日志里，姿态常用欧拉角或四元数给出，要能读也要能换算。', '知道欧拉角在哪里失灵，写优化和插值时就不会选错表示。', '日常：在南极点上，"往东走一米"没有意义｜工业现场：机械臂控制器遇到某些手腕姿态会减速或报错，根源类似'],
+        g: { q: '用"偏航、俯仰、横滚"三个角记姿态。俯仰转到 90° 时，会发生什么？', o: ['数值变大，但三个方向照样能转', '有两个角转的是同一根轴，少了一个方向', '旋转矩阵不再正交，需要重新归一化'], a: 1, why: '俯仰 90° 时横滚轴被抬到竖直方向，和偏航轴重合。改偏航和改横滚效果相同（差个符号），另一个方向没有角能负责。旋转矩阵本身完全正常。' },
+        body: $`<b>欧拉角</b>把旋转拆成三次绕轴转动：\(\mathbf R=\mathbf R_z(\psi)\mathbf R_y(\theta)\mathbf R_x(\phi)\)。角速度和角的变化率差一个 3×3 矩阵，它的行列式是 \(\cos\theta\)：\(\theta=\pm90^\circ\) 时不可逆，叫<b>万向节锁</b>。<br><b>单位四元数</b> \(q=(\cos\tfrac\alpha2,\ \mathbf n\sin\tfrac\alpha2)\)：绕单位轴 \(\mathbf n\) 转 \(\alpha\)。旋转一个点是 \(q\,p\,q^{*}\)，连续旋转是四元数相乘。4 个数加 1 条约束 \(\|q\|=1\)，没有奇异位置；代价是 \(q\) 和 \(-q\) 表示同一个旋转。`,
+        bodyS: '三个圆环一个套一个，每个环管一种转动。把中间的环立到 90°，里外两个环就<b>转到了同一个平面</b>：三个旋钮只剩两种效果。<br>四元数换个记法：直接记"绕哪根轴、转多少"，任何姿态都记得下。',
+        hard: $`\[\boldsymbol\omega=\underbrace{[\,\mathbf e_z,\ \ \mathbf R_z\mathbf e_y,\ \ \mathbf R_z\mathbf R_y\mathbf e_x\,]}_{\mathbf B}\begin{bmatrix}\dot\psi\\\dot\theta\\\dot\phi\end{bmatrix}\]\(\mathbf B\) 的三列就是画面里三根轴。\(\theta=90^\circ\) 时第三列等于 \(-\mathbf e_z\)，与第一列共线，\(\mathrm{rank}\,\mathbf B=2\)。接近 90° 时，要绕缺失方向转动，需要的角速率按 \(1/\cos\theta\) 放大。`,
+        mis: '以为万向节锁是旋转本身的毛病。出问题的只是"用三个角当坐标"这种记法；换成旋转矩阵或四元数，同一个姿态一切正常。',
+        one: '三个欧拉角在俯仰 ±90° 处丢一个方向，四元数没有这种点。', next: '相机怎么动已经会写了。相机怎么把三维点变成照片？下一章：透视投影。',
+        scene: '3d', cam: { target: [0, 0, .2], r: 5.2, th: -1.0, ph: .4 },
+        knobs: [{ k: 'y', label: '偏航 ψ', min: -90, max: 90, step: 1, val: 30, fmt: v => v + '°' }, { k: 'p', label: '俯仰 θ', min: -90, max: 90, step: 1, val: 20, fmt: v => v + '°' }, { k: 'r', label: '横滚 φ', min: -90, max: 90, step: 1, val: 0, fmt: v => v + '°' }],
+        build(w, s) { w.ground({ size: 5, step: .5, z: -1.1 }); const G = w.group(), h = L.house([0, 0, -.35], .55); h.E.forEach(([i, j]) => w.cyl(h.P[i], h.P[j], .016, { c: 'ink', in: G })); s.G = G; s.A = [['blue', '偏航轴'], ['green', '俯仰轴'], ['orange', '横滚轴']].map(([c, n], i) => ({ a: w.arrow(ZERO3, [1, 0, 0], { c, r: .024 }), l: w.label('e' + i, n, ZERO3, c === 'orange' ? 'gold' : c), len: [1.55, 1.3, 1.75][i] })); },
+        tick(w, s) { const p = s.locked ? 20 : s.p, Z = rotz(rad(s.y)), Y = mul(Z, roty(rad(p))), R = mul(Y, rotx(rad(s.r))); s.G.set(rt(R, ZERO3)); const ax = [[0, 0, 1], mul(Z, [0, 1, 0]), mul(Y, [1, 0, 0])]; s.A.forEach((o, i) => { const e = scale(ax[i], o.len); o.a.set(ZERO3, e); o.l.at(add(e, [0, 0, i === 2 && Math.abs(p) > 80 ? -.14 : .14])); }); s.R = R; s.B = tr(ax); s.sv = LA.svd(s.B).S; },
+        info: s => { if (!s.sv || s.locked) return ''; const w = logSO3(s.R), a = norm(w), n = a > 1e-9 ? scale(w, 1 / a) : [0, 0, 1], q = [Math.cos(a / 2), ...scale(n, Math.sin(a / 2))], m = s.sv[2]; return `三根轴拼成的矩阵，最小奇异值 <b class="${m < .05 ? 'no' : 'ok'}">${fmt(m, 3)}</b>${m < 1e-6 ? '：三根轴只张成一个平面' : ''}<br>同一个姿态的四元数 (${q.map(v => fmt(v, 2)).join(', ')})，长度 ${fmt(norm(q), 3)}`; }
       }
     ],
     quiz: [

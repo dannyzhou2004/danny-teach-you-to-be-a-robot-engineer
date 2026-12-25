@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如果你想往这个方向 · RCI 可视化教程</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/paths.css">
+</head>
+<body>
+<main class="wrap pw">
+  <div class="np"><a class="back" href="index.html">↩ 课程总览</a></div>
+  <h1>如果你想往<em>这个方向</em></h1>
+  <p class="lede">选修有 47 学分要自己定。先想清楚想让机器人做什么，再看有哪些课通向那里。每个方向摆出一种走得通的排法，<b>哪门都能换</b>，学分和先后顺序会当场核对。</p>
+  <section class="np" aria-label="选一个方向"><div class="pds" id="pdirs"></div></section>
+  <div id="pbody" hidden>
+    <section class="pabout" id="pabout" aria-live="off"></section>
+    <section class="sec">
+      <div class="shead"><h2>一种走法</h2><div class="pctl np"><div class="pill" id="pst" role="group" aria-label="入学学期"><button type="button" data-s="W">冬季入学</button><button type="button" data-s="S">夏季入学</button></div><div class="pill" id="pde" role="group" aria-label="德语授课的课"><button type="button" data-g="0">只上英语课</button><button type="button" data-g="1">德语课也行</button></div></div></div>
+      <p class="pmsg np" id="pmsg" role="status"></p>
+      <div class="pgrid" id="pgrid"></div>
+      <div class="row np"><button type="button" class="go sub" id="pprint">打印这张表</button><button type="button" class="go sub" id="preset" hidden>回到开始的走法</button></div>
+    </section>
+    <section class="sec"><div class="shead"><h2>对得上规章吗</h2><p>边改边算。</p></div><div class="psum" id="psum"></div></section>
+  </div>
+  <section class="sec pnote">
+    <h2>先知道这几件事</h2>
+    <ul>
+      <li>方向是我们分的，不是官方分的。官方只规定学分和分区，重点由你自己定。</li>
+      <li>第 2 学期结束前，A、B、C 区至少过一门考试；第 3、4、5、6 学期结束时，累计至少要有 30、60、90、120 学分。来源：<a href="https://www.tum.de/fileadmin/user_upload_87/gi32rab/Robotics_Cognition_Intelligence_MA_Neufassung_30012024.pdf">专业规章 § 38</a> 和学校总则 APSO § 10（2026 年 12 月 10 日版）。</li>
+      <li>开课学期、语言和先修取自 TUMonline 各课的官方页，查于 <span id="pdate"></span>。每学期会变，报名前点「官方页」再看一眼。有的课人数有限，要抢。</li>
+      <li>这里不查上课时间撞不撞。排具体课表用官方的 <a href="https://studyplanner.co.cit.tum.de/">StudyPlanner</a>（测试版），拿不准就问专业的学习顾问。</li>
+    </ul>
+  </section>
+</main>
+<dialog class="pdlg" id="pdlg" aria-labelledby="pft"><div class="pdi"><div class="pdh"><h2 id="pft"></h2><button type="button" class="go sub" data-x>关闭</button></div><p id="pfs"></p><label>找课<input id="pfq" type="search" autocomplete="off" placeholder="编号、课名或方向，例如 控制"></label><small id="pfn" role="status"></small><ul id="pfl"></ul></div></dialog>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/elective-facts.js"></script>
+<script src="assets/js/map-data.js"></script>
+<script src="assets/js/paths-data.js"></script>
+<script src="assets/js/paths.js"></script>
+</body>
+</html>

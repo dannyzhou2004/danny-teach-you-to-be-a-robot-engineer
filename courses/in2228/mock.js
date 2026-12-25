@@ -2,8 +2,8 @@
 (function () {
   const R = String.raw, PRE = '<pre style="white-space:pre-wrap;margin:.5em 0">';
   RCI.mock({
-    title: '模拟考 A', min: 120, pts: 120,
-    aids: '2025 夏季学期的考试说明是：不许带小抄和计算器，可带一本纸质的英语–母语词典。以当年公告为准',
+    title: '模拟考 A', min: 120, pts: 128,
+    aids: '2026 夏季学期第 9 讲的考试说明：不许带小抄和计算器；考小推导和证明、算法的理解和应用、判断说法对错；不考写代码。官方不发模拟考，这一套是自编的。以当年公告为准',
     probs: [
       { t: '线性代数基础', te: 'Linear algebra basics', ch: [1, 2], parts: [
         { pts: 4,
@@ -99,13 +99,22 @@
         { pts: 3, q: R`直接法里，相机坐标点 \((1,1,4)\)，像点处梯度 \(\nabla I=(40,-20)\)（归一化坐标）。求亮度残差对平移 \(\mathbf T\) 的 1×3 雅可比（在 \(\mathbf T=\mathbf 0\)），并说明为什么一个像素定不出 \(\mathbf T\)。`, en: R`In a direct method, a point has camera coordinates \((1,1,4)\) and the image gradient at its projection is \(\nabla I=(40,-20)\) (normalized coordinates). Compute the 1×3 Jacobian of the intensity residual with respect to the translation \(\mathbf T\) (at \(\mathbf T=\mathbf 0\)), and explain why one pixel cannot determine \(\mathbf T\).`,
           s: [R`链式法则：\(\mathbf J=\nabla I^{\top}\,\partial\pi/\partial\mathbf X\)，因为 \(\mathbf X'=\mathbf X+\mathbf T\)。`, R`\(\partial\pi/\partial\mathbf X=\begin{bmatrix}1/4&0&-1/16\\0&1/4&-1/16\end{bmatrix}\)`, R`一个像素只给一个标量方程，3 个未知数至少要 3 个独立的行。`], a: R`\(\mathbf J=(10,\,-5,\,-1.25)\)` }
       ] },
-      { t: '稠密重建与新进展（2025 年考试不考这部分）', te: 'Dense reconstruction and recent developments', ch: [13, 14], parts: [
+      { t: '稠密重建与新进展', te: 'Dense reconstruction and recent developments', ch: [13, 14], parts: [
         { pts: 4, q: R`能量 \(E[u]=\int\tfrac12c(x)(u-f)^2+\tfrac\lambda2u'^2\,dx\)，\(c(x)\ge0\)。写出欧拉–拉格朗日方程；在 \(c=0\) 的一段区间上解是什么样？`, en: R`Consider \(E[u]=\int\tfrac12c(x)(u-f)^2+\tfrac\lambda2u'^2\,dx\) with \(c(x)\ge0\). State the Euler–Lagrange equation. What does the solution look like on an interval where \(c=0\)?`,
           s: [R`\(\partial\mathcal L/\partial u=c(u-f)\)，\(\partial\mathcal L/\partial u'=\lambda u'\)。`, R`\(\partial_u\mathcal L-\frac{d}{dx}\partial_{u'}\mathcal L=0\)：\(c(u-f)-\lambda u''=0\)。`, R`\(c=0\) 时 \(u''=0\)（\(\lambda>0\)），两端之间直线插值，这就是补洞。`], a: R`\(c(u-f)-\lambda u''=0\)；缺数据处是直线` },
         { pts: 3, q: '下面是上题（c = 1）离散后的一轮迭代。v 是多少？若把 v(i) 全改成 u(i)（原地更新），u 是多少？' + PRE + 'f = [0 0 6 0 0]; u = f; v = u; lam = 1;\nfor i = 2:4\n  v(i) = (f(i) + lam*(u(i-1)+u(i+1))) / (1 + 2*lam);\nend</pre>', en: 'This is one iteration of the discretized problem above (c = 1). What is v? If every v(i) is replaced by u(i) (in-place update), what is u?' + PRE + 'f = [0 0 6 0 0]; u = f; v = u; lam = 1;\nfor i = 2:4\n  v(i) = (f(i) + lam*(u(i-1)+u(i+1))) / (1 + 2*lam);\nend</pre>',
           s: [R`第一种只读旧值（Jacobi）：三个内点都是 \(6/3=2\)。`, R`第二种用刚更新的值（Gauss–Seidel）：\(u_2=2\)，\(u_3=(6+2+0)/3=8/3\)，\(u_4=(8/3)/3=8/9\)。常丢分：原地更新时还用旧的邻居。`], a: R`v = [0 2 2 2 0]；原地：[0, 2, 8/3, 8/9, 0]` },
         { pts: 2, q: '判断并说明：(1) 基本版 NeRF 训练前要知道每张照片的相机位姿。(2) 单目网络给出的相对深度可以直接当米制尺寸用。', en: 'True or false? Explain: (1) The basic NeRF method needs the camera pose of every image before training. (2) The relative depth predicted by a monocular network can be used directly as metric size.',
           s: ['(1) 正确：射线要由位姿和内参确定，位姿通常先用由运动恢复结构算出。', '(2) 错误：相对深度差一个未知尺度（有时还有偏移），要用已知长度、稀疏三维点或别的传感器拟合。'], a: '(1) 对 (2) 错' }
+      ] },
+      { t: '工程系统与学习方法', te: 'Practical systems and learning', ch: [15, 16], parts: [
+        { pts: 4, q: R`标量状态 \(x_1,x_2,x_3\)，\(\mathbf H=\begin{bmatrix}2&-1&-1\\-1&2&0\\-1&0&2\end{bmatrix}\)，\(\mathbf b=(2,0,0)^{\top}\)。边缘化 \(x_1\)，写出 \(\mathbf H'\)、\(\mathbf b'\) 并解出 \(x_2,x_3\)。`, en: R`Scalar states \(x_1,x_2,x_3\) with \(\mathbf H=\begin{bmatrix}2&-1&-1\\-1&2&0\\-1&0&2\end{bmatrix}\), \(\mathbf b=(2,0,0)^{\top}\). Marginalize \(x_1\), give \(\mathbf H'\), \(\mathbf b'\) and solve for \(x_2,x_3\).`,
+          s: [R`\(\mathbf H'=\mathbf H_{kk}-\mathbf H_{km}H_{mm}^{-1}\mathbf H_{mk}=\begin{bmatrix}1.5&-0.5\\-0.5&1.5\end{bmatrix}\)。为什么用 Schur 补：消掉 \(x_1\) 而不丢它带的信息。`, R`\(\mathbf b'=\mathbf b_k-\mathbf H_{km}H_{mm}^{-1}b_m=(1,1)\)。常丢分：忘了右端项也要更新。`, R`解 \(\mathbf H'\mathbf x=\mathbf b'\)：两个方程对称，\(x_2=x_3=1\)。`],
+          a: R`\(\mathbf H'=\begin{bmatrix}1.5&-0.5\\-0.5&1.5\end{bmatrix},\ \mathbf b'=(1,1)^{\top},\ x_2=x_3=1\)` },
+        { pts: 2, q: R`损失 \(r^2/\sigma^2+\log\sigma^2\)，\(r\ne0\) 固定。证明它在 \(\sigma^2=r^2\) 处最小。`, en: R`For fixed \(r\ne0\) show that \(r^2/\sigma^2+\log\sigma^2\) is minimized at \(\sigma^2=r^2\).`,
+          s: [R`令 \(v=\sigma^2>0\)，\(f(v)=r^2/v+\log v\)，\(f'(v)=(v-r^2)/v^2\)。`, R`\(v<r^2\) 时导数为负，\(v>r^2\) 时为正，所以 \(v=r^2\) 是全局最小。常丢分：只令导数为零，不说明是最小。`], a: R`\(\sigma^2=r^2\)` },
+        { pts: 2, q: '判断并说明："单目相机加 IMU 做匀速直线运动，积累足够长的数据就能定出尺度。"', en: 'True or false, with reason: "A monocular camera with an IMU moving at constant velocity can determine the scale if the data are long enough."',
+          s: [R`尺度方程 \(s\,\ddot{\mathbf z}=\mathbf a\)。`, R`匀速时两边都为 0（去掉重力和噪声后），任何 \(s\) 都满足；数据再长也不增加信息。常丢分：认为积分加速度能得到速度，忽略了未知的初速度。`], a: '错误' }
       ] }
     ]
   });

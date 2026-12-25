@@ -24,7 +24,7 @@
 | IN2064 | 机器学习 | 8 | 冬 | `courses/in2064` |
 | IN2067 | 机器人学（与 ED160028 二选一） | 6 | 冬 | `courses/in2067` |
 | ED160028 | 机器人动力学（与 IN2067 二选一） | 6 | 夏 | `courses/ed160028` |
-| IN2228 | 计算机视觉 II：多视图几何 | 8 | 夏 | `courses/in2228` |
+| IN2228 | 计算机视觉 II：三维视觉（多视图几何） | 8 | 夏 | `courses/in2228` |
 | IN2107 | 硕士研讨课 | 5 | 冬 / 夏 | `courses/in2107` |
 | IN2106 | 硕士实践课 | 10 | 冬 / 夏 | `courses/in2106` |
 
@@ -49,6 +49,7 @@
 
 ```
 index.html  review.html  exam.html   首页、今日复习、考前页
+paths.html                           如果你想往这个方向：选修怎么排，边改边核对学分
 courses/<id>/                每门课：course.js 目录与课标、gloss.js 术语、chNN.js 章节
 assets/js/catalog.js         全站课程目录
 assets/js/{app,g2,g3,la,tex} 播放器、2D 画布、3D 画布、线性代数、公式
