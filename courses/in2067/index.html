@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCI 必修课 · 可视化教程</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/css/app.css">
+<link rel="icon" href="../../assets/favicon.svg">
+</head>
+<body data-skin="doc">
+<div id="stage3" hidden></div>
+<div id="stage2"></div>
+<header class="top" id="top">
+  <a class="home" href="../../index.html">↩ 课程总览</a>
+  <span class="code" id="code"></span>
+  <select class="chsel" id="chSel" aria-label="选择章节"></select>
+  <nav class="lvl" id="lvl" aria-label="难度"><button type="button" data-l="easy">软核</button><button type="button" data-l="phys">硬核</button></nav>
+  <div class="secs" id="secs"></div>
+  <div class="tb">
+    <button class="btn" id="bMap" type="button">地图与课标</button>
+    <button class="btn" id="bQuiz" type="button">小测验</button>
+    <button class="btn" id="bDrill" type="button">考题演练</button>
+    <button class="btn" id="bGloss" type="button">术语表</button>
+    <button class="btn" id="bHard" type="button" aria-pressed="false" title="在卡片里显示逐步推导">推导</button>
+    <button class="btn" id="bLbl" type="button" aria-pressed="true">标签</button>
+    <button class="btn" id="bSkin" type="button">换成浅色</button>
+    <button class="btn" id="bTour" type="button">新手指南</button>
+  </div>
+</header>
+<div id="spd" role="group" aria-label="动画速度和暂停"><b>速度</b><button type="button" id="pause">⏸ 暂停</button><button type="button" data-v="0.25">0.25×</button><button type="button" data-v="0.5">0.5×</button><button type="button" data-v="1">1×</button><button type="button" data-v="2">2×</button></div>
+<section id="card" aria-live="polite">
+  <div class="k"><span id="cSec"></span><span id="cStep"></span></div>
+  <div class="prog" aria-hidden="true"><i id="cProg"></i></div>
+  <h2 id="cTitle"></h2>
+  <dl class="why" id="cWhy"></dl>
+  <p class="q" id="cQ"></p>
+  <div id="cIntro"></div>
+  <div class="guess" id="cGuess"></div>
+  <div class="txt" id="cTxt"></div>
+  <div class="hardtxt" id="cHard"></div>
+  <div class="knobs" id="cKnobs"></div>
+  <div class="info" id="cInfo"></div>
+  <div class="one" id="cOne"></div>
+  <p class="nxt" id="cNext"></p>
+  <details id="dEx"><summary class="e">例题：手算一遍</summary><div id="cEx"></div></details>
+  <details id="dMis"><summary class="m">初学者常见误解</summary><div id="cMis"></div></details>
+  <details id="dNote"><summary class="s">这一步简化了什么</summary><div id="cNote"></div></details>
+  <div class="endrow" id="cEnd" hidden></div>
+  <div class="nav">
+    <button class="btn" id="bPrev" type="button">上一步</button>
+    <button class="btn" id="bReplay" type="button">重播</button>
+    <button class="btn pri" id="bNext" type="button">下一步</button>
+    <span class="hint"><kbd>←</kbd> <kbd>→</kbd></span>
+  </div>
+</section>
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/tex.js"></script>
+<script src="../../assets/js/la.js"></script>
+<script src="../../assets/js/g2.js"></script>
+<script src="../../assets/js/g3.js"></script>
+<script src="../../assets/js/app.js"></script>
+<script src="course.js"></script>
+<script src="gloss.js"></script>
+<script>RCI.boot();</script>
+</body>
+</html>

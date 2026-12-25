@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148" width="160" height="148">
+  <defs>
+    <pattern id="haz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#f3c73b"/>
+      <rect width="8" height="16" fill="#2c2a25"/>
+    </pattern>
+  </defs>
+  <!-- yellow diamond construction sign -->
+  <g transform="rotate(45 80 60)">
+    <rect x="36" y="16" width="88" height="88" rx="11" fill="#f5c63d" stroke="#2c2a25" stroke-width="5"/>
+    <rect x="45" y="25" width="70" height="70" rx="6" fill="none" stroke="#2c2a25" stroke-width="1.6" opacity=".42"/>
+  </g>
+  <!-- dump truck facing right, tipper bed raised at the rear (left) -->
+  <g fill="#2c2a25">
+    <path d="M37 50 L45 39 L93 60 L90 76 L43 66 Z"/>
+    <circle cx="49" cy="36" r="4.2"/>
+    <circle cx="57" cy="39" r="3.2"/>
+    <circle cx="41" cy="43" r="3"/>
+    <circle cx="35" cy="58" r="3.2"/>
+    <circle cx="29" cy="68" r="2.6"/>
+    <rect x="48" y="73" width="64" height="9" rx="3"/>
+    <path d="M94 66 L111 66 L122 78 L122 89 L94 89 Z"/>
+  </g>
+  <path d="M100 70 L109 70 L115 78 L100 78 Z" fill="#f5c63d"/>
+  <path d="M48 46 L88 62" stroke="#f5c63d" stroke-width="2" opacity=".7" fill="none"/>
+  <circle cx="61" cy="89" r="9" fill="#2c2a25"/>
+  <circle cx="61" cy="89" r="3.4" fill="#f5c63d"/>
+  <circle cx="109" cy="89" r="9" fill="#2c2a25"/>
+  <circle cx="109" cy="89" r="3.4" fill="#f5c63d"/>
+  <!-- traffic cone -->
+  <path d="M30 118 L38 95 L46 118 Z" fill="#ef8c27" stroke="#2c2a25" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M33.8 108 L42.2 108 L41 103.4 L35 103.4 Z" fill="#fff7e8"/>
+  <!-- striped barrier -->
+  <rect x="32" y="122" width="96" height="12" rx="4" fill="url(#haz)" stroke="#2c2a25" stroke-width="2.5"/>
+  <rect x="30" y="134" width="4" height="6" rx="1.5" fill="#2c2a25"/>
+  <rect x="126" y="134" width="4" height="6" rx="1.5" fill="#2c2a25"/>
+</svg>

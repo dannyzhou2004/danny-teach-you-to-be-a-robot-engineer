@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+/* 由 catalog.js 和各课 course.js 生成 docs/CURRICULUM.md（课标对照）。改了 syllabus 之后跑一次。 */
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), D = {}, g = { RCI: { course: c => { D[c.id] = c; } }, R: String.raw, console }; g.window = g; vm.createContext(g);
+vm.runInContext(rd('assets/js/la.js'), g); vm.runInContext(rd('assets/js/catalog.js'), g); const K = g.CATALOG;
+K.courses.filter(c => c.status === 'ready').forEach(c => { try { vm.runInContext(rd(`courses/${c.id}/course.js`), g); } catch (e) { console.error(`${c.id}: ${e.message}`); } });
+const SEM = { W: '冬', S: '夏', WS: '冬 / 夏' }, strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\|/g, '\\|');
+let o = `# 课标对照\n\n本文件由 \`node tools/curriculum.mjs\` 生成，不要手改。\n\n依据：[${K.source.name}](${K.source.url})，适用于 2024 夏季学期起入学的学生；各课内容取自 TUMonline 模块描述。选课和考试以官方最新公告为准。\n\n## 必修部分（43 学分 + 论文 30 学分）\n\n| 区 | 编号 | 课程 | 学分 | SWS | 学期 | 考核 |\n|---|---|---|---|---|---|---|\n`;
+K.courses.filter(c => 'ABCDEF'.includes(c.area)).sort((a, b) => a.area.localeCompare(b.area)).forEach(c => { o += `| ${c.area} | ${c.code} | ${c.t}（${c.en}）${c.either ? '，二选一' : ''} | ${c.ects} | ${c.sws || '–'} | ${SEM[c.sem]} | ${c.exam} |\n`; });
+o += `\n选修 47 学分：G、H、I 三区合计至少 41 学分且每区至少 5；J 区至少 6。第 2 学期结束前，A、B、C 区至少通过一门考试。\n`;
+K.courses.filter(c => D[c.id]).forEach(c => { const d = D[c.id]; o += `\n## ${c.code} ${c.t}\n\n${d.chapters.length} 章。来源：[${d.source.name}](${d.source.url})\n\n| 官方条目 | 中文 | 章 |\n|---|---|---|\n` + d.syllabus.map(x => `| ${strip(x.off)} | ${strip(x.zh)} | ${x.ch.join('、')} |`).join('\n') + '\n' + (d.beyond ? `\n官方条目之外：${strip(d.beyond)}\n` : ''); });
+fs.writeFileSync(path.join(ROOT, 'docs/CURRICULUM.md'), o);
+{ const E = K.courses.filter(c => c.areas), cell = c => `| ${c.code} | ${c.t} | ${strip(c.en)} | ${c.ects || '–'} | ${c.areas.split('').join('、')} | ${[c.status === 'ready' ? '**已做**' : '', c.why ? '建议先做：' + c.why : '', c.mark === 'x' ? '只在规章附件里，在线目录没有' : ''].filter(Boolean).join('；')} |`, head = '| 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |\n|---|---|---|---|---|---|\n';
+  let e = `# 选修课清单\n\n本文件由 \`node tools/curriculum.mjs\` 生成，不要手改；数据在 \`assets/js/catalog.js\`。\n\n共 ${E.length} 门，已做 ${E.filter(c => c.status === 'ready').length} 门，其余在首页显示为灰色。来源：[${K.electivesSource.name}](${K.electivesSource.url})（2026-12-23 查）和[规章附件 1](${K.source.url})。目录每学期会变，选课前以官方为准。\n\n- 学分要求：G、H、I 三区合计至少 41 学分，每区至少 5；J 区至少 6。\n- G、H、I 三区是全的，只去掉了学分认定用的占位条目。J 区官方有 ${K.electivesSource.totalJ} 个模块，多为语言课和软技能课，这里只列贴近本专业的，全部见 [ELECTIVES-J.md](ELECTIVES-J.md)。\n- 中文名是我们的译名；“建议先做”是我们的意见，不是官方推荐。\n\n## 建议先做\n\n${head}${E.filter(c => c.why).map(cell).join('\n')}\n`;
+  for (const a of 'GHIJ') { const l = E.filter(c => c.area === a); e += `\n## ${a} · ${K.areas[a].t}（${K.areas[a].de}，${K.areas[a].need}）\n`; for (const t of new Set(l.map(c => c.topic))) e += `\n### ${t}\n\n${head}${l.filter(c => c.topic === t).map(cell).join('\n')}\n`; }
+  fs.writeFileSync(path.join(ROOT, 'docs/ELECTIVES.md'), e); console.log('已生成 docs/ELECTIVES.md，选修 ' + E.length + ' 门'); } console.log('已生成 docs/CURRICULUM.md，课程 ' + Object.keys(D).join(' '));

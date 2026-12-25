@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>自动走查</title></head><body><script>
+/* 由 tools/walk.mjs 打开。把每一章放进 iframe，像学生一样：猜题、拖滑块到两端、点按钮、拖圆点、重播、下一步；看有没有报错、undefined、NaN。 */
+const Q = new URLSearchParams(location.search), LIST = Q.get('list').split(',').map(x => { const i = x.lastIndexOf('.'); return [x.slice(0, i), +x.slice(i + 1)]; }), PAR = +Q.get('par') || 4, R = [], S = ms => new Promise(r => setTimeout(r, ms));
+async function walk(id, ch) {
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;left:0;top:0;width:1200px;height:760px;opacity:.01'; f.src = `../courses/${id}/index.html?step=1#ch${ch}`; document.body.appendChild(f);
+  const errs = [], o = { id, ch, n: 0, steps: 0, guesses: 0, knobs: 0, drags: 0, noHandle: [], errs }, t0 = Date.now();
+  try {
+    let w, d; const up = () => { w = f.contentWindow; d = f.contentDocument; return w?.RCI?.errors && d?.getElementById('cStep')?.textContent.trim(); }; while (!up() && Date.now() - t0 < 40000) await S(20); if (!up()) throw new Error('40 秒还没加载出来，多半是电脑太忙，单独重跑这一章');
+    w.addEventListener('error', e => errs.push('js: ' + e.message)); w.requestAnimationFrame = cb => w.setTimeout(() => cb(w.performance.now()), 16); w.Element.prototype.setPointerCapture = () => { };
+    o.n = parseInt((d.getElementById('cStep').textContent.match(/\/\s*(\d+)/) || [])[1] || 0); let last = '';
+    const bad = tag => { const m = d.body.innerText.match(/.{0,24}(undefined|NaN|\[object).{0,24}/); if (m) errs.push(tag + ' 出现坏文字：' + m[0]); if (w.RCI.errors.length) { errs.push(tag + '：' + w.RCI.errors.join('|')); w.RCI.errors.length = 0; } };
+    const poke = () => { for (const r of [...d.querySelectorAll('#cKnobs input[type=range]')].slice(0, 6)) { const v0 = r.value; for (const v of [r.min, r.max, v0]) { r.value = v; r.dispatchEvent(new w.Event('input', { bubbles: true })); } o.knobs++; } for (const b of [...d.querySelectorAll('#cKnobs button')].slice(0, 10)) if (b.isConnected) { b.click(); o.knobs++; } };
+    const pe = (el, t, x, y) => el.dispatchEvent(new w.PointerEvent(t, { clientX: x, clientY: y, pointerId: 7, bubbles: true, cancelable: true }));
+    const drag = async tag => {
+      const A = d.getElementById('stage2'), B = d.getElementById('stage3'), c2 = A && !A.hidden && (A.querySelector('canvas') || A), c3 = B && (B.querySelector('canvas') || B);
+      if (c2) {
+        const hs = []; for (let y = 40; y < 750 && hs.length < 4; y += 14) for (let x = 290; x < 1195; x += 14) { pe(c2, 'pointermove', x, y); if (c2.style.cursor === 'grab') { if (!hs.some(h => Math.hypot(h[0] - x, h[1] - y) < 34)) hs.push([x, y]); if (hs.length >= 4) break; } }
+        if (!hs.length && /[拖甩]/.test(d.querySelector('#cKnobs .dragtip')?.textContent || '')) o.noHandle.push(tag);
+        for (const [x, y] of hs) { pe(c2, 'pointermove', x, y); pe(c2, 'pointerdown', x, y); for (const [a, b] of [[60, -50], [-160, 90], [900, 700], [-900, -700], [0, 0]]) { pe(c2, 'pointermove', x + a, y + b); await S(18); } pe(c2, 'pointerup', x, y); o.drags++; }
+        for (const [x, y] of [[500, 300], [760, 420], [960, 200]]) { pe(c2, 'pointerdown', x, y); pe(c2, 'pointerup', x, y); }
+      } else if (c3) { pe(c3, 'pointerdown', 700, 400); pe(c3, 'pointermove', 820, 330); pe(c3, 'pointermove', 500, 600); pe(c3, 'pointerup', 500, 600); }
+    };
+    for (let i = 0; i < o.n + 3; i++) {
+      const st = d.getElementById('cStep').textContent; if (st === last && i) break; last = st; o.steps++;
+      /* 宽屏上一步分几幕：先翻到选择或讲解那一幕 */ const B = () => d.body.dataset.beat || 'main'; for (let k = 0; k < 3 && /intro|why/.test(B()); k++) { bad(st + ' ' + B()); d.getElementById('bNext').click(); }
+      const g = [...d.querySelectorAll('#cGuess button')].filter(b => !b.disabled); const seen = what => { const b = d.getElementById('cGuess').getBoundingClientRect().bottom, t = d.querySelector('.nav').getBoundingClientRect().top; if (b > t + 2) errs.push(`${st} ${what}被挡住 ${Math.round(b - t)}px`); };
+      if (g.length) { seen('猜题选项'); g[0].click(); seen('猜完的对错'); bad(st + ' 后果'); if (B() === 'told') d.getElementById('bNext').click(); o.guesses++; } if (B() !== 'main') errs.push(st + ' 没走到讲解，停在 ' + B());
+      poke(); bad(st + ' 刚进入'); await S(120); await drag(st); await S(60); bad(st + ' 拖动后'); poke(); await S(90); bad(st + ' 播放中'); d.getElementById('bReplay').click(); await S(40);
+      const nx = d.getElementById('bNext'); if (nx.dataset.end) break; nx.click();
+    }
+    d.getElementById('bQuiz').click(); await S(60); d.querySelectorAll('.modal .qz').forEach(z => z.querySelector('[data-o]')?.click()); bad('小测验'); d.querySelector('.modal .x')?.click();
+  } catch (e) { errs.push('走查中断：' + e); }
+  if (o.steps < o.n) errs.push(`只走到第 ${o.steps} / ${o.n} 步`); o.s = Math.round((Date.now() - t0) / 1000); R.push(o); f.remove();
+}
+localStorage.setItem((document.documentElement.dataset.site || 'rci') + '.toured', '1');
+(async () => { const q = LIST.slice(); await Promise.all(Array.from({ length: PAR }, async () => { while (q.length) await walk(...q.shift()); })); await fetch('/__done', { method: 'POST', body: JSON.stringify(R) }); })();
+</script></body></html>

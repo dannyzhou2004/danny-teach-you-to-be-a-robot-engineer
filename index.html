@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机器人工程师入门 · RCI 可视化教程</title>
+<meta name="description" content="面向 TUM 硕士 Robotics, Cognition, Intelligence（RCI）新生的中文可视化教程：按官方课标讲完全部必修课，卡片点击、分步讲解、可拖动的 2D / 3D 画面。">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/map.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+  <header>
+    <p class="kicker sm">Danny teach you to be a robot engineer · RCI</p>
+    <h1><span class="sm">把公式<em>动起来</em>看。</span><span class="lg">造一台<em>机器人</em></span></h1>
+    <p class="lede lg">TUM 硕士 <b>Robotics, Cognition, Intelligence</b> 全部必修课，七门 85 章。每学一章，它就多会一样本事。从零讲起，每一步都能动手。</p>
+    <p class="lede sm">给慕尼黑工业大学硕士 <b>Robotics, Cognition, Intelligence</b> 新生的必修课教程。按官方课标一条一条讲，从第一个坐标系开始，不假设你学过。<b>每一步都能亲手拖一拖、点一点。</b></p>
+  </header>
+  <div class="mview" id="mview" role="group" aria-label="地图样子"><button type="button" data-view="3d">立体</button><button type="button" data-view="2d">平面</button></div>
+  <button class="mback" id="mback" type="button" hidden>← 返回</button>
+  <div id="map" aria-label="知识地图"></div>
+  <div class="mhint"><div class="mzoom" id="mzoom"><button type="button" data-z="-1" aria-label="放大">＋</button><button type="button" data-z="1" aria-label="缩小">－</button><button type="button" data-z="0">看整台</button></div><span>拖动旋转，滚轮放大，点部位进去</span><a href="#today">往下：复习、选课、课标 ↓</a></div>
+  </div>
+
+  <section class="today" id="today" aria-label="今日复习">
+    <div class="num" id="dueN">0</div>
+    <div><b id="dueT">今日复习</b><span id="dueD"></span></div>
+    <a class="go" id="dueGo" href="review.html"><span>开始复习</span><span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="sec" id="path">
+    <div class="shead"><h2>先学哪门</h2><div class="pill" id="start" role="group" aria-label="入学学期"><button type="button" data-s="W">冬季入学</button><button type="button" data-s="S">夏季入学</button></div></div>
+    <div class="path" id="pathG"></div>
+    <p style="margin:12px 0 0;font-size:14px;color:var(--mut)">这是按开课学期排的建议，不是官方课表。规章要求：第 2 学期结束前，A、B、C 区至少通过一门考试。</p>
+  </section>
+
+  <section class="sec" id="must">
+    <div class="shead"><h2>必修课</h2><p>IN2067 和 ED160028 二选一：想要冬季、偏算法选前者；想要夏季、偏力学选后者。</p></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="sec" id="elective">
+    <div class="shead"><h2>选修课</h2><p>灰色 = 还没做，先列着，需要哪门再做哪门。</p></div>
+    <p class="elp">共 <b id="elN"></b> 门。G、H、I 三区合计至少 41 学分，J 区至少 6 学分。G、H、I 按<a id="elSrc" href="#">官方在线目录</a>列全；J 区官方有 <span id="elJ"></span> 个模块，多为语言课和软技能课，这里只列贴近本专业的。中文名是我们的译名，“建议先做”是我们的意见。</p>
+    <label class="elf"><span>找选修课</span><input id="elq" type="search" placeholder="编号、课名或方向，例如 IN2138、控制" autocomplete="off"><small id="eln" role="status"></small></label>
+    <div id="areas"></div>
+  </section>
+
+  <section class="sec" id="syllabus">
+    <div class="shead"><h2>课标对照</h2><p>官方每一条讲在哪一章，点章号直接去。</p></div>
+    <div id="syl"></div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="shead"><h2>为什么这样设计</h2><p>学习方法按实证研究来，不靠感觉。</p></div>
+    <div class="box">
+      <dl class="how">
+        <div><dt>做题比重读有效</dt><dd>每章有小测验和考题演练，凭记忆答，马上看解析。<small><a href="https://www.pubmed.gov/26173288/">Dunlosky 等 2013</a> 比较 10 种方法，只有自测和分散复习被评为"高效用"，重读和划线是"低"。<a href="https://rex.libraries.wsu.edu/esploro/outputs/journalArticle/Rethinking-the-Use-of-Tests-A/99900601154801842">Adesope 等 2017</a> 汇总 272 个效应量，结论同向。</small></dd></div>
+        <div><dt>隔几天再做一次</dt><dd>答过的题按 1、3、7、16、35、80 天回到"今日复习"，答错就从头排。<small><a href="https://pubmed.ncbi.nlm.nih.gov/19076480/">Cepeda 等 2008</a>：最佳间隔随要记住的时间变长。这组天数是按这个规律取的，并非论文给的定值。</small></dd></div>
+        <div><dt>先猜，再看答案</dt><dd>关键步骤先让你选一个，再放画面和解释。猜错没关系。<small><a href="https://link.springer.com/article/10.1007/s10648-025-10075-7">2025 年元分析</a>：对猜过的内容帮助明显（g≈0.66），有反馈更好；对没猜过的内容帮助很小。</small></dd></div>
+        <div><dt>先看例题，再自己算</dt><dd>完整例题 → 分步提示的考题 → 不给提示的测验，帮助逐级撤掉。<small><a href="https://link.springer.com/content/pdf/10.1007/s10648-023-09745-1.pdf">Barbieri 等 2023</a>：数学例题 g≈0.48，只放正确做法更好。"逐级撤掉"这一步没查到够硬的汇总数据，是设计选择。</small></dd></div>
+        <div><dt>难度可以换</dt><dd>软核讲直觉，硬核讲公式和推导，随时切换。<small><a href="https://www.pedocs.de/frontdoor.php?la=en&amp;source_opus=34113">Tetzlaff 等 2025</a>（60 项研究）：新手最需要帮助，熟手则不一定。</small></dd></div>
+        <div><dt>不同题混着练</dt><dd>今日复习把各门课、各章的题打乱，练"先认出是哪类题"。<small><a href="https://ies.ed.gov/ncee/wwc/Study/88770">Rohrer 等 2020</a>：787 名七年级学生的随机试验，数学混合练习 61% 对 38%。汇总研究里数学的结果并不一致。</small></dd></div>
+      </dl>
+      <p style="margin:16px 0 0;font-size:14px;color:var(--mut)">这些数字来自论文摘要或检索到的概述，没有逐篇核对全文；多数研究的对象是中学生或本科生，效果大小搬到硕士自学场景会有出入。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>学生自制教程，与慕尼黑工业大学没有隶属关系，也未经其审核。课标依据：<a id="src" href="#">FPSO</a> 与 TUMonline 模块描述。考试形式、日期和内容以官方公告为准。</p>
+    <p>所有进度只存在你这台设备的浏览器里，不上传。</p>
+    <p>© 2026 <a href="https://github.com/dannyzhou2004">dannyzhou2004</a>，按 <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans">CC BY-NC-ND 4.0</a> 发布：可以学习和转发原版，要署名，不能商用，不能发布修改版。</p>
+  </footer>
+</main>
+<script src="assets/js/la.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/map-data.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

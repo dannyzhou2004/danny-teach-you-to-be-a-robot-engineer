@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日复习 · RCI 可视化教程</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+<main class="wrap rv">
+  <a class="back" href="index.html">↩ 课程总览</a>
+  <h1>今日复习</h1>
+  <p class="lede" id="lead"></p>
+  <div id="box" aria-live="polite"></div>
+  <section class="rec" aria-label="学习记录">
+    <h2>学习记录</h2>
+    <p>进度、错题和"没看懂"的标记只存在这个浏览器里。换电脑或清缓存前，先导出一份。</p>
+    <div class="row"><button class="go sub" type="button" id="recOut">导出</button><label class="go sub">导入<input type="file" id="recIn" accept=".json,application/json"></label></div>
+    <p id="recMsg" role="status"></p>
+  </section>
+</main>
+<script src="assets/js/tex.js"></script>
+<script src="assets/js/la.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/review.js"></script>
+</body>
+</html>
