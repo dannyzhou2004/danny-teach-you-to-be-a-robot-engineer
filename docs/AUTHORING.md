@@ -54,10 +54,22 @@ RCI.chapter(3, {
     build(w, s) {}, tick(w, s, t, dt) {}
   } ],
   quiz:   [ { q, o:[4 个], a, e } ],            // 每章 5–6 题
-  drills: [ { q, s:[步骤], a } ],               // 每章 2–4 题
-  summary:[ { t, d, f:'TeX 不带定界符' } ]      // 4–6 格，串起全章
+  drills: [ { q, en, de, s:[步骤], a } ],       // 每章 2–4 题；en 英文题面必写，de 德文可省，条件和数字与中文一致
+  summary:[ { t, d, f:'TeX 不带定界符' } ],     // 4–6 格，串起全章；也是考前公式表的内容
+  read:   [ { b:'书的键', s:'第几章第几节', t:'去读什么' } ]   // 1–2 条；书登记在 course.js 的 books
 });
 ```
+
+`course.js` 的 `books: { 键: { a:'作者', t:'书名', e:'版本', url, free:true } }`。**章节号查到目录才写**，查不到就写"按索引查某词"。
+
+**模拟考** `courses/<id>/mock.js`（只有笔试课有），在 `exam.html?c=<id>#mock` 里用。总分约等于分钟数，每一章都要考到，数字用脚本重算，不声称是真题：
+
+```js
+RCI.mock({ title, min: 90, pts: 90, aids: '允许带什么', probs: [ { t, te, ch:[2,3], d:'共用题干', den:'英文题干',
+  parts: [ { pts:4, q, en, s:[步骤], a } ] } ] });
+```
+
+**改了标题、结论或术语，最后跑一次 `node tools/search-index.mjs`**，不然搜索找到的还是旧内容；`prepublish` 会查。
 
 **默认深色**（`data-skin="doc"`，和首页一套；「更多」里能换成浅色，选择会记住）。颜色一律用颜色名，不写死十六进制；写在色块上的字，深色下看不清时画图工具会自动换字色。两种皮肤都要看一眼图。
 

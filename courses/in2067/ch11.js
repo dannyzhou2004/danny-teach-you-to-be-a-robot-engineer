@@ -242,10 +242,10 @@
       { q: R`数字控制，\(k_d=40\)。采样周期取 60 ms 会怎样？`, o: ['照样很稳', '只是略慢', '会失稳', '稳态误差大'], a: 2, e: R`边界是 \(2/k_d=50\) ms。60 ms 时每拍的速度修正都过头，\(|1-k_dT_s|=1.4>1\)，振荡放大。` }
     ],
     drills: [
-      { q: R`关节：\(2\ddot q+3\dot q+8q=\tau\)，调节到 0：\(\tau=-k_pq-k_d\dot q\)。要求闭环特征根 \(-4\pm4j\)。求增益、\(\omega_n\) 和 \(\zeta\)。`, s: [R`闭环：\(2s^2+(3+k_d)s+(8+k_p)=0\)`, R`期望：\((s+4)^2+16=s^2+8s+32\)，乘 2：\(2s^2+16s+64\)`, R`逐项对应`], a: R`\(k_d=13,\ k_p=56\)；\(\omega_n=\sqrt{32}=5.66\) rad/s，\(\zeta=8/(2\times5.66)=0.71\)` },
-      { q: R`单位质量，PID：\(k_d=12,\ k_p=50\)。① 用 Routh 判据求 \(k_i\) 的范围；② 在边界上振荡频率多少？③ 其余那个根在哪？`, s: [R`\(s^3+12s^2+50s+k_i\)：\(12\times50>k_i>0\)`, R`边界 \(k_i=600\)，\(s=\pm j\sqrt{50}\)`, R`根之和 \(=-12\)`], a: R`① \(0<k_i<600\)；② \(7.07\) rad/s（约 1.1 Hz）；③ \(-12\)` },
-      { q: R`摆臂 \(I=0.48\)，\(mgr=11.77\)，摩擦 \(b=0.25\)。写出跟踪 \(q_d(t)\) 的计算力矩控制律，要求 \(\omega_n=15\) rad/s、临界阻尼；若有 2 N·m 的未知恒定扰动，稳态误差多大？`, s: [R`\(\tau=0.48\,u+0.25\dot q+11.77\cos q\)，\(u=\ddot q_d+30\dot e+225e\)`, R`有扰动时 \(0.48(\ddot e+30\dot e+225e)=2\)（取使误差为正的方向）`, R`稳态：\(e=2/(0.48\times225)\)`], a: R`\(e_{ss}=0.0185\) rad \(=1.06^\circ\)` },
-      { q: R`一位同学只给 2R 臂用 \(\boldsymbol\tau=\mathbf K_p\mathbf e-\mathbf K_d\dot{\mathbf q}\)，没有重力补偿。① 静止时满足什么方程？② 误差大小由什么决定？③ 不改增益，写出两种改法。`, s: [R`静止时 \(\dot{\mathbf q}=\ddot{\mathbf q}=\mathbf 0\)，动力学方程剩 \(\mathbf K_p\mathbf e=\mathbf G(\mathbf q)\)`, R`每个关节 \(e_i=G_i/k_{pi}\)：肩的负载大，误差也大`], a: R`① \(\mathbf K_p\mathbf e=\mathbf G(\mathbf q)\)；② 重力矩与增益之比；③ 加 \(\mathbf G(\mathbf q)\) 补偿（要模型），或加小的积分项（不要模型，须满足稳定条件并抗饱和）` }
+      { en: R`Joint: \(2\ddot q+3\dot q+8q=\tau\), regulated to 0 with \(\tau=-k_pq-k_d\dot q\). The closed-loop characteristic roots are required to be \(-4\pm4j\). Compute the gains, \(\omega_n\) and \(\zeta\).`, q: R`关节：\(2\ddot q+3\dot q+8q=\tau\)，调节到 0：\(\tau=-k_pq-k_d\dot q\)。要求闭环特征根 \(-4\pm4j\)。求增益、\(\omega_n\) 和 \(\zeta\)。`, s: [R`闭环：\(2s^2+(3+k_d)s+(8+k_p)=0\)`, R`期望：\((s+4)^2+16=s^2+8s+32\)，乘 2：\(2s^2+16s+64\)`, R`逐项对应`], a: R`\(k_d=13,\ k_p=56\)；\(\omega_n=\sqrt{32}=5.66\) rad/s，\(\zeta=8/(2\times5.66)=0.71\)` },
+      { en: R`Unit mass with PID control: \(k_d=12,\ k_p=50\). (a) Use the Routh criterion to find the range of \(k_i\). (b) What is the oscillation frequency at the boundary? (c) Where is the remaining root?`, q: R`单位质量，PID：\(k_d=12,\ k_p=50\)。① 用 Routh 判据求 \(k_i\) 的范围；② 在边界上振荡频率多少？③ 其余那个根在哪？`, s: [R`\(s^3+12s^2+50s+k_i\)：\(12\times50>k_i>0\)`, R`边界 \(k_i=600\)，\(s=\pm j\sqrt{50}\)`, R`根之和 \(=-12\)`], a: R`① \(0<k_i<600\)；② \(7.07\) rad/s（约 1.1 Hz）；③ \(-12\)` },
+      { en: R`Swinging arm with \(I=0.48\), \(mgr=11.77\) and friction \(b=0.25\). Write down the computed-torque control law for tracking \(q_d(t)\) with \(\omega_n=15\) rad/s and critical damping. If there is an unknown constant disturbance of 2 N·m, how large is the steady-state error?`, q: R`摆臂 \(I=0.48\)，\(mgr=11.77\)，摩擦 \(b=0.25\)。写出跟踪 \(q_d(t)\) 的计算力矩控制律，要求 \(\omega_n=15\) rad/s、临界阻尼；若有 2 N·m 的未知恒定扰动，稳态误差多大？`, s: [R`\(\tau=0.48\,u+0.25\dot q+11.77\cos q\)，\(u=\ddot q_d+30\dot e+225e\)`, R`有扰动时 \(0.48(\ddot e+30\dot e+225e)=2\)（取使误差为正的方向）`, R`稳态：\(e=2/(0.48\times225)\)`], a: R`\(e_{ss}=0.0185\) rad \(=1.06^\circ\)` },
+      { en: R`A fellow student controls a 2R arm with only \(\boldsymbol\tau=\mathbf K_p\mathbf e-\mathbf K_d\dot{\mathbf q}\), without gravity compensation. (a) Which equation holds at rest? (b) What determines the size of the error? (c) State two modifications that do not change the gains.`, q: R`一位同学只给 2R 臂用 \(\boldsymbol\tau=\mathbf K_p\mathbf e-\mathbf K_d\dot{\mathbf q}\)，没有重力补偿。① 静止时满足什么方程？② 误差大小由什么决定？③ 不改增益，写出两种改法。`, s: [R`静止时 \(\dot{\mathbf q}=\ddot{\mathbf q}=\mathbf 0\)，动力学方程剩 \(\mathbf K_p\mathbf e=\mathbf G(\mathbf q)\)`, R`每个关节 \(e_i=G_i/k_{pi}\)：肩的负载大，误差也大`], a: R`① \(\mathbf K_p\mathbf e=\mathbf G(\mathbf q)\)；② 重力矩与增益之比；③ 加 \(\mathbf G(\mathbf q)\) 补偿（要模型），或加小的积分项（不要模型，须满足稳定条件并抗饱和）` }
     ],
     summary: [
       { t: '二阶系统', d: '固有频率管快慢，阻尼比管振荡', f: R`\omega_n=\sqrt{k/m},\ \ \zeta=\frac{b}{2\sqrt{km}}` },
@@ -254,6 +254,10 @@
       { t: 'PID 稳定条件', d: 'Routh 判据，单位质量', f: R`0<k_i<k_p\,k_d` },
       { t: '计算力矩', d: '模型抵消非线性，各关节解耦', f: R`\boldsymbol\tau=\mathbf M(\ddot{\mathbf q}_d+\mathbf K_d\dot{\mathbf e}+\mathbf K_p\mathbf e)+\mathbf V+\mathbf G` },
       { t: 'Lyapunov', d: '能量只减不增，PD + 重力补偿必到目标', f: R`\dot V=-\dot{\mathbf q}^{\top}\mathbf K_d\dot{\mathbf q}\le0` }
+    ],
+    read: [
+      { b: 'craig', s: '第 9、10 章', t: '读二阶系统和单关节控制，再读计算力矩控制' },
+      { b: 'mr', s: '第 11 章 11.2、11.4 节', t: '读误差动态和力矩输入下的运动控制' }
     ]
   });
 })();

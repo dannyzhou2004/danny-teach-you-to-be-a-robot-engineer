@@ -3,6 +3,11 @@ RCI.course({
   intro: '一台机器怎样"想一想再行动"？从搜索一条路开始，到用逻辑推理、用概率处理不确定、用期望效用做决定，最后学会从数据里学习，并看一眼这些方法怎样装进机器人。',
   exam: '学期末笔试 90 分钟，覆盖大部分内容；题目通常比习题短，难度相近，会有推导和计算。可带笔（不能是红色、绿色或铅笔）、非编程计算器和公式表；公式表是发放还是自己写，考前另行通知。自愿完成足够的编程挑战可获 0.3 的成绩加分。',
   source: { name: 'TUMonline 模块描述 IN2406', url: 'https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=3106358' },
+  books: {
+    aima: { a: 'Stuart Russell, Peter Norvig', t: 'Artificial Intelligence: A Modern Approach', e: '第 4 版（美国版）；第 3 版章号不同', url: 'https://aima.cs.berkeley.edu/' },
+    poole: { a: 'David Poole, Alan Mackworth', t: 'Artificial Intelligence: Foundations of Computational Agents', e: '第 3 版（2023）', url: 'https://artint.info/', free: true },
+    sb: { a: 'Richard Sutton, Andrew Barto', t: 'Reinforcement Learning: An Introduction', e: '第 2 版（2018）', url: 'http://incompleteideas.net/book/the-book-2nd.html', free: true }
+  },
   chapters: [
     { title: '智能体与任务环境', en: 'Agents and Task Environments' },
     { title: '无信息搜索', en: 'Uninformed Search' },

@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-repo="https://github.com/dannyzhou2004/danny-teach-you-to-be-a-robot-engineer">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机器人工程师入门 · RCI 可视化教程</title>
 <meta name="description" content="面向 TUM 硕士 Robotics, Cognition, Intelligence（RCI）新生的中文可视化教程：按官方课标讲完全部必修课，卡片点击、分步讲解、可拖动的 2D / 3D 画面。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="造一台机器人 · TUM RCI 必修课可视化教程">
+<meta property="og:description" content="七门必修课、85 章，每学一章，机器人就多会一样本事。中文讲解，每一步都能动手。">
+<meta property="og:url" content="https://dannyzhou2004.github.io/danny-teach-you-to-be-a-robot-engineer/">
+<meta property="og:image" content="https://dannyzhou2004.github.io/danny-teach-you-to-be-a-robot-engineer/docs/preview.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="810">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/home.css">
@@ -22,8 +30,10 @@
   <div class="mview" id="mview" role="group" aria-label="地图样子"><button type="button" data-view="3d">立体</button><button type="button" data-view="2d">平面</button></div>
   <button class="mback" id="mback" type="button" hidden>← 返回</button>
   <div id="map" aria-label="知识地图"></div>
-  <div class="mhint"><div class="mzoom" id="mzoom"><button type="button" data-z="-1" aria-label="放大">＋</button><button type="button" data-z="1" aria-label="缩小">－</button><button type="button" data-z="0">看整台</button></div><span>拖动旋转，滚轮放大，点部位进去</span><a href="#today">往下：复习、选课、课标 ↓</a></div>
+  <div class="mhint"><div class="mzoom" id="mzoom"><button type="button" data-z="-1" aria-label="放大">＋</button><button type="button" data-z="1" aria-label="缩小">－</button><button type="button" data-z="0">看整台</button></div><span>拖动旋转，滚轮放大，点部位进去</span><button class="mfind" type="button" data-find>搜索课程</button><a href="#today">往下：复习、选课、课标 ↓</a></div>
   </div>
+
+  <button class="findbar" type="button" data-find><span>搜索全部课程：雅可比、Kalman、过拟合……</span><kbd>/</kbd></button>
 
   <section class="today" id="today" aria-label="今日复习">
     <div class="num" id="dueN">0</div>
@@ -80,5 +90,7 @@
 <script src="assets/js/map-data.js"></script>
 <script src="assets/js/map.js"></script>
 <script src="assets/js/home.js"></script>
+<script src="assets/js/search.js"></script>
+<script>(function () { document.querySelectorAll("[data-find]").forEach(function (b) { b.onclick = function () { RCI.find(""); }; }); addEventListener("keydown", function (e) { if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && !document.getElementById("find")) { e.preventDefault(); RCI.find(""); } }); })();</script>
 </body>
 </html>

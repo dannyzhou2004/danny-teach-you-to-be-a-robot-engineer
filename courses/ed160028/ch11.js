@@ -208,10 +208,10 @@
       { q: '用时拉长 3 倍，水平面内运动（重力不参与，忽略摩擦）的关节力矩变成原来的？', o: ['三分之一', '不变', '九分之一', '三倍'], a: 2, e: '加速度和速度平方都按 1/k² 变化，惯性项和离心、科氏项一起变成九分之一。' }
     ],
     drills: [
-      { q: R`三次多项式：\(q_0=0\)，\(q_e=40^\circ\)，\(T=2\) s，起点速度 10 °/s，终点静止。求系数和 1 s 时的角度，并核对终点。`, s: [R`\(a_1=10\)`, R`\(a_2=(3\cdot40-(2\cdot10+0)\cdot2)/4=80/4=20\)`, R`\(a_3=(-80+10\cdot2)/8=-7.5\)`, R`\(q(1)=10+20-7.5=22.5\)；\(q(2)=20+80-60=40\)，\(\dot q(2)=10+80-90=0\)`], a: R`\(q=10t+20t^2-7.5t^3\)，\(q(1)=22.5^\circ\)，终点条件满足` },
-      { q: R`关节转 120°，限速 80 °/s，限加速度 160 °/s²。求总时间，以及 0.25 s、1 s、1.75 s 时的角度。`, s: [R`\(v^2/a=40^\circ\lt120^\circ\)：梯形，\(t_a=0.5\) s，\(T=1.5+0.5=2\) s`, R`0.25 s（加速）：\(\tfrac12\cdot160\cdot0.0625=5^\circ\)`, R`1 s（匀速）：\(20+80\times0.5=60^\circ\)`, R`1.75 s（减速）：\(120-\tfrac12\cdot160\cdot0.25^2=115^\circ\)`], a: '2 s；5°、60°、115°（前后对称）' },
-      { q: R`末端以 0.8 m/s 走直线后接半径 0.2 m 的圆弧，加速度上限 2 m/s²。直接恒速过弯行不行？最多多快？`, s: [R`弯道 \(0.8^2/0.2=3.2\gt2\)，不行`, R`\(\dot s\le\sqrt{aR}=\sqrt{0.4}=0.632\) m/s`], a: '不行；进弯前要降到 0.63 m/s 以下，而且弯道里不能再有切向加速度' },
-      { q: R`某动作用时 1 s，关节 2 峰值处总力矩 90 N·m，其中重力 30 N·m，上限 60 N·m。求最短用时；若电机上限只有 25 N·m 呢？`, s: [R`\(60/k^2+30\le60\Rightarrow k\ge\sqrt2\)`, '25 < 30：连静止扛住重力都不够'], a: '1.41 s；上限 25 N·m 时无论多慢都做不到，要换电机、换减速比或加配重' }
+      { q: R`三次多项式：\(q_0=0\)，\(q_e=40^\circ\)，\(T=2\) s，起点速度 10 °/s，终点静止。求系数和 1 s 时的角度，并核对终点。`, en: R`Cubic polynomial: \(q_0=0\), \(q_e=40^\circ\), \(T=2\) s, initial velocity 10 °/s, at rest at the end. Compute the coefficients and the angle at 1 s, and check the final conditions.`, de: R`Kubisches Polynom: \(q_0=0\), \(q_e=40^\circ\), \(T=2\) s, Anfangsgeschwindigkeit 10 °/s, am Ende in Ruhe. Berechnen Sie die Koeffizienten und den Winkel bei 1 s und prüfen Sie die Endbedingungen.`, s: [R`\(a_1=10\)`, R`\(a_2=(3\cdot40-(2\cdot10+0)\cdot2)/4=80/4=20\)`, R`\(a_3=(-80+10\cdot2)/8=-7.5\)`, R`\(q(1)=10+20-7.5=22.5\)；\(q(2)=20+80-60=40\)，\(\dot q(2)=10+80-90=0\)`], a: R`\(q=10t+20t^2-7.5t^3\)，\(q(1)=22.5^\circ\)，终点条件满足` },
+      { q: R`关节转 120°，限速 80 °/s，限加速度 160 °/s²。求总时间，以及 0.25 s、1 s、1.75 s 时的角度。`, en: R`A joint turns by 120° with a speed limit of 80 °/s and an acceleration limit of 160 °/s². Compute the total time and the angles at 0.25 s, 1 s and 1.75 s.`, de: R`Ein Gelenk dreht um 120°, Geschwindigkeitsgrenze 80 °/s, Beschleunigungsgrenze 160 °/s². Berechnen Sie die Gesamtzeit sowie die Winkel zu den Zeitpunkten 0,25 s, 1 s und 1,75 s.`, s: [R`\(v^2/a=40^\circ\lt120^\circ\)：梯形，\(t_a=0.5\) s，\(T=1.5+0.5=2\) s`, R`0.25 s（加速）：\(\tfrac12\cdot160\cdot0.0625=5^\circ\)`, R`1 s（匀速）：\(20+80\times0.5=60^\circ\)`, R`1.75 s（减速）：\(120-\tfrac12\cdot160\cdot0.25^2=115^\circ\)`], a: '2 s；5°、60°、115°（前后对称）' },
+      { q: R`末端以 0.8 m/s 走直线后接半径 0.2 m 的圆弧，加速度上限 2 m/s²。直接恒速过弯行不行？最多多快？`, en: R`The end effector moves along a straight line at 0.8 m/s, followed by a circular arc of radius 0.2 m; the acceleration limit is 2 m/s². Can it pass the arc at unchanged speed? What is the maximum admissible speed?`, de: R`Der Endeffektor fährt mit 0,8 m/s auf einer Geraden, an die ein Kreisbogen mit Radius 0,2 m anschließt; die Beschleunigungsgrenze ist 2 m/s². Kann der Bogen mit unveränderter Geschwindigkeit durchfahren werden? Wie schnell darf höchstens gefahren werden?`, s: [R`弯道 \(0.8^2/0.2=3.2\gt2\)，不行`, R`\(\dot s\le\sqrt{aR}=\sqrt{0.4}=0.632\) m/s`], a: '不行；进弯前要降到 0.63 m/s 以下，而且弯道里不能再有切向加速度' },
+      { q: R`某动作用时 1 s，关节 2 峰值处总力矩 90 N·m，其中重力 30 N·m，上限 60 N·m。求最短用时；若电机上限只有 25 N·m 呢？`, en: R`A motion takes 1 s. At its peak the total torque of joint 2 is 90 N·m, of which 30 N·m are due to gravity; the limit is 60 N·m. Compute the minimum duration. What if the motor limit is only 25 N·m?`, de: R`Eine Bewegung dauert 1 s. Im Spitzenwert beträgt das Gesamtmoment an Gelenk 2 90 N·m, davon 30 N·m Schwerkraftanteil; die Grenze liegt bei 60 N·m. Bestimmen Sie die minimale Dauer. Was gilt, wenn die Motorgrenze nur 25 N·m beträgt?`, s: [R`\(60/k^2+30\le60\Rightarrow k\ge\sqrt2\)`, '25 < 30：连静止扛住重力都不够'], a: '1.41 s；上限 25 N·m 时无论多慢都做不到，要换电机、换减速比或加配重' }
     ],
     summary: [
       { t: '轨迹', d: '路径 + 时间表', f: R`\mathbf x(t)=\mathbf x(s(t))` },
@@ -220,6 +220,10 @@
       { t: '梯形速度', d: '短距离退化为三角形', f: R`T=\Delta/v+v/a` },
       { t: '时间缩放', d: '重力部分不变', f: R`\boldsymbol\tau_k=\tfrac1{k^2}(\boldsymbol\tau-\mathbf g)+\mathbf g` },
       { t: '姿态插值', d: '绕固定轴按比例转', f: R`\mathbf R(s)=\mathbf R_0\mathrm{Rot}(\mathbf k,s\varphi)` }
+    ],
+    read: [
+      { b: 'mr', s: '第 9 章 9.1–9.4 节', t: '读时间律、过路点和时间最优缩放。' },
+      { b: 'sic', s: '第 4 章 Trajectory Planning', t: '读关节空间和工作空间的轨迹。' }
     ]
   });
 })();

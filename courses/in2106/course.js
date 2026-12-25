@@ -3,6 +3,12 @@ RCI.course({
   intro: '这门课没有统一教材：每个课题组出自己的题目，具体技术内容由你选中的课题决定。官方模块描述只统一规定了一件事——小组按软件工程的办法，把一个有难度的项目从定义做到测试，并把每一步写下来。本课程按这条主线，教各类机器人实践课都会用到的共同能力：选题、规划、工具、ROS 2、仿真、集成、测试、交付。',
   exam: 'Projektarbeit（项目作业），官方写明每人 10–20 页书面文档；小组最多 5 人。评分细则、是否做口头报告，以你的课题组为准',
   source: { name: 'TUMonline 模块描述 IN2106（版本 2，2026-12-23 查阅）；另据 RCI 考试规章 FPSO 附件 1 与学院公开课题列表', url: 'https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=1248717' },
+  books: {
+    somm: { a: 'I. Sommerville', t: 'Software Engineering', e: '第 10 版，Pearson', url: 'https://software-engineering-book.com/' },
+    progit: { a: 'S. Chacon, B. Straub', t: 'Pro Git', e: '第 2 版（网页版）', url: 'https://git-scm.com/book/en/v2', free: true },
+    ros2: { a: 'ROS 2 官方', t: 'ROS 2 Documentation', e: 'Jazzy 版', url: 'https://docs.ros.org/en/jazzy/', free: true },
+    probrob: { a: 'S. Thrun, W. Burgard, D. Fox', t: 'Probabilistic Robotics', e: 'MIT Press，2005', url: 'http://robots.stanford.edu/probabilistic-robotics/' }
+  },
   chapters: [
     { title: '认识实践课：选题与匹配', en: 'What It Is, Topics and Matching' },
     { title: '项目规划', en: 'Project Planning' },

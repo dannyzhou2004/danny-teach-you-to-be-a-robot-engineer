@@ -30,7 +30,7 @@
 
   const UE = { a: ['Key(x, D1)', 'Key(K1, d)'], b: ['Holds(x, y)', 'Holds(Owner(y), K1)'], c: ['Key(K1, x)', 'Key(K2, x)'], d: ['Leads(D1, Room(x))', 'Leads(d, Room(Room(Lab)))'] };
   const UP = { a: ['Likes(Red, x)', 'Likes(x, Anna)', '两句话里的 x 本来互不相干，撞名了'], b: ['Likes(Red, x)', 'Likes(x₁, Anna)', '先把第二句的 x 改名成 x₁，就能合一'], c: ['Holds(x, x)', 'Holds(y, Owner(y))', '出现检查：y 不能等于包含它自己的东西'], d: ['Likes(Red, x)', 'Likes(y, z)', '只绑定必须绑的，x 和 z 保持自由：最一般'] };
-  const utab = (g, tr, k, y0) => { const n = Math.min(tr.length, k + 1); g.table(.2, y0, [['左边', '右边', '动作', '代换 θ'], ...range(tr.length, i => i < n ? [tr[i].a, tr[i].b, tr[i].n, thS(tr[i].th)] : ['', '', '', ''])], { cw: g.narrow ? [1.9, 1.9, 2.9, 3] : [2.2, 2.5, 2.5, 2.5], rh: .68, head: 1, fs: g.narrow ? 11 : 14, hl: (i, j) => i && i <= n ? (!tr[i - 1].ok ? 'red' : i === n ? 'yellow' : null) : null }); };
+  const utab = (g, tr, k, y0) => { const n = Math.min(tr.length, k + 1), nw = g.narrow, tm = x => nw && x.length > 9 ? x.replace('(', '(\n') : x, ac = x => nw ? x.replace(/，|：| 换成 | 出现在 /, m => m.trimEnd() + '\n') : x, th = x => nw ? thS(x).replace(/，/g, '，\n') : thS(x); g.table(.2, y0, [['左边', '右边', '动作', '代换 θ'], ...range(tr.length, i => i < n ? [tm(tr[i].a), tm(tr[i].b), ac(tr[i].n), th(tr[i].th)] : ['', '', '', ''])], { cw: nw ? [2.1, 2.1, 2.7, 2.8] : [2.2, 2.5, 2.5, 2.5], rh: nw ? .9 : .68, head: 1, fs: g.narrow ? 11 : 14, hl: (i, j) => i && i <= n ? (!tr[i - 1].ok ? 'red' : i === n ? 'yellow' : null) : null }); };
   const CNF = [['∀x (Robot(x) ∧ ¬∃y Task(x, y)) ⇒ ∃y (Charger(y) ∧ At(x, y))', '原句：没有任务的机器人，都停在某个充电桩旁'], ['∀x ¬(Robot(x) ∧ ¬∃y Task(x, y)) ∨ ∃y (Charger(y) ∧ At(x, y))', '① 消 ⇒（⇔ 先拆成两个 ⇒）'], ['∀x ¬Robot(x) ∨ ∃y Task(x, y) ∨ ∃y (Charger(y) ∧ At(x, y))', '② 推 ¬：¬∀ 变 ∃¬，¬∃ 变 ∀¬，双重否定消掉'], ['∀x ¬Robot(x) ∨ ∃y Task(x, y) ∨ ∃z (Charger(z) ∧ At(x, z))', '③ 变量改名：每个量词用自己的变量'], ['∀x ¬Robot(x) ∨ Task(x, F(x)) ∨ (Charger(G(x)) ∧ At(x, G(x)))', '④ Skolem 化：∃ 换成函数，参数是外层的 ∀ 变量'], ['¬Robot(x) ∨ Task(x, F(x)) ∨ (Charger(G(x)) ∧ At(x, G(x)))', '⑤ 去掉 ∀：剩下的变量默认都是任意的'], ['(¬Robot(x) ∨ Task(x, F(x)) ∨ Charger(G(x)))  ∧  (¬Robot(x) ∨ Task(x, F(x)) ∨ At(x, G(x)))', '⑥ 分配 ∨：得到 2 个子句']];
   const WHO = [['Red', 'K1', 'D1'], ['Anna', 'K2', 'D2'], ['Red', 'K1', 'D2', 'K2']];
 
@@ -76,7 +76,7 @@
         ex: { q: '合一 P(x, G(y), y) 和 P(G(z), x, B)，其中 B 是常量。', s: ['第 1 个参数：x 对 G(z) → x / G(z)', '第 2 个参数：G(y) 对 x，先代入：G(y) 对 G(z) → y / z', '第 3 个参数：y 对 B，先代入：z 对 B → z / B', '代换干净：x / G(B)，y / B，z / B', '检验：两边都变成 P(G(B), G(B), B) ✓'], a: '{ x / G(B)，y / B，z / B }。考试时一定做最后的检验。' },
         mis: '忘了先代入已有的 θ——第 3 步若直接写 y / B，就丢掉了 y 和 z 的联系。',
         scene: '2d', view: { x: [0, 10], y: [0, 8] }, knobs: [{ type: 'chips', k: 'e', label: '例子', opts: [['a', '普通'], ['b', '带函数'], ['c', '常量不同'], ['d', '嵌套']], val: 'b', on: (v, s) => L.reset(s) }, L.nav()],
-        draw(g, s, t) { const [a, b] = UE[s.e], tr = [], r = unify(P(a), P(b), {}, tr), k = L.k(s, t, tr.length, 1.8); g.box(2.6, 7.2, 4.6, .95, a, { fs: 18, c: 'blue' }); g.box(7.4, 7.2, 4.6, .95, b, { fs: 18, c: 'gold' }); utab(g, tr, k, 6.2); if (k === tr.length - 1) { if (r) { g.text(5, 1.5, 'θ = ' + thS(r), { bold: 1, fs: 20, c: 'green' }); g.text(5, .85, '代入后两边都是 ' + S(sub(P(a), r)), { bold: 1, fs: 15, c: 'green' }); } else g.text(5, 1.4, '不能合一', { bold: 1, fs: 22, c: 'red' }); } }
+        draw(g, s, t) { const [a, b] = UE[s.e], tr = [], r = unify(P(a), P(b), {}, tr), k = L.k(s, t, tr.length, 1.8); g.box(2.6, 7.2, 4.6, .95, a, { fs: 18, c: 'blue' }); g.box(7.4, 7.2, 4.6, .95, b, { fs: 18, c: 'gold' }); utab(g, tr, k, 6.2); if (k === tr.length - 1) { if (r) { g.text(5, g.narrow ? 1.2 : 1.5, 'θ = ' + thS(r), { bold: 1, fs: 20, c: 'green' }); g.text(5, g.narrow ? .5 : .85, '代入后两边都是 ' + S(sub(P(a), r)), { bold: 1, fs: 15, c: 'green' }); } else g.text(5, g.narrow ? 1.1 : 1.4, '不能合一', { bold: 1, fs: 22, c: 'red' }); } }
       },
       {
         sec: 'B 合一', title: '合一的三个细节',
@@ -87,7 +87,7 @@
         one: '先改名；变量不能套自己；只绑定必须绑的。', next: '会合一了，拿它来推理：从事实往前推。',
         ex: { q: 'Likes(Red, x) 和 Likes(y, z)。{y/Red, x/K1, z/K1} 和 {y/Red, x/z} 都能合一。哪个是 MGU？', s: ['第二个只说 x 和 z 相同，没说是谁', '在第二个的结果上再做 {z/K1}，就得到第一个', '反过来不行：从 K1 变不回变量'], a: '{y / Red, x / z} 更一般，是 MGU。写成 {y / Red, z / x} 也对，只差变量名。' },
         scene: '2d', view: { x: [0, 10], y: [0, 8] }, knobs: [{ type: 'chips', k: 'e', label: '例子', opts: [['a', '撞名'], ['b', '改名后'], ['c', '出现检查'], ['d', '最一般']], val: 'a' }],
-        draw(g, s, t) { const [a, b, n] = UP[s.locked ? 'a' : s.e]; g.box(2.6, 7.1, 4.4, .95, a, { fs: 18, c: 'blue' }); g.box(7.4, 7.1, 4.4, .95, b, { fs: 18, c: 'gold' }); if (s.locked) { g.text(5, 4, '？', { fs: 40, bold: 1, c: 'purple' }); return; } const tr = [], r = unify(P(a), P(b), {}, tr); utab(g, tr, Math.floor(t / .9), 6); g.text(5, 2.2, r ? 'θ = ' + thS(r) : '不能合一', { bold: 1, fs: 20, c: r ? 'green' : 'red' }); L.note(g, 5, 1.2, n, { fs: 16, c: r ? 'green' : 'red' }); }
+        draw(g, s, t) { const [a, b, n] = UP[s.locked ? 'a' : s.e]; g.box(2.6, 7.1, 4.4, .95, a, { fs: 18, c: 'blue' }); g.box(7.4, 7.1, 4.4, .95, b, { fs: 18, c: 'gold' }); if (s.locked) { g.text(5, 4, '？', { fs: 40, bold: 1, c: 'purple' }); return; } const tr = [], r = unify(P(a), P(b), {}, tr); utab(g, tr, Math.floor(t / .9), 6); g.text(5, g.narrow ? 1.75 : 2.2, r ? 'θ = ' + thS(r) : '不能合一', { bold: 1, fs: 20, c: r ? 'green' : 'red' }); L.note(g, 5, g.narrow ? .8 : 1.2, n, { fs: 16, c: r ? 'green' : 'red' }); }
       },
       {
         sec: 'C 链接', title: '一阶前向链接',
@@ -159,10 +159,10 @@
       { q: '哪种推理最适合回答"传感器数据不断到来，随时更新所有结论"？', o: ['前向链接', '后向链接', '真值表', '出现检查'], a: 0, e: '前向链接由数据驱动，新事实一来就触发相关规则。后向链接要有问题才动。' }
     ],
     drills: [
-      { q: '求最一般合一子，或说明为什么失败。A、B 是常量，F 是函数。(a) P(x, F(B)) 与 P(A, y)　(b) Q(x, x) 与 Q(A, B)　(c) R(F(x), y) 与 R(y, F(A))　(d) T(x, F(x)) 与 T(y, y)', s: ['(a) x/A；y/F(B)', '(b) x/A 之后，第二个参数是 A 对 B：两个不同常量', '(c) y/F(x)；第二个参数代入后是 F(x) 对 F(A) → x/A；代换干净 y/F(A)', '(d) x/y；第二个参数是 F(y) 对 y：y 出现在 F(y) 里'], a: '(a) {x/A, y/F(B)}　(b) 失败　(c) {x/A, y/F(A)}　(d) 失败（出现检查）' },
-      { q: '化成 CNF：(a) ∀x ∃y Likes(x, y)　(b) ∃y ∀x Likes(x, y)　(c) ∀x P(x) ⇒ ∃y (Q(y) ∧ R(x, y))', s: ['(a) ∃y 在 ∀x 里面 → 函数 F(x)', '(b) ∃y 在最外面 → 常量 C', '(c) ¬P(x) ∨ ∃y (Q(y) ∧ R(x,y)) → ¬P(x) ∨ (Q(G(x)) ∧ R(x,G(x))) → 分配'], a: '(a) Likes(x, F(x))　(b) Likes(x, C)　(c) (¬P(x) ∨ Q(G(x))) ∧ (¬P(x) ∨ R(x, G(x)))。注意 (c) 的两个子句用同一个 G。' },
-      { q: '规则：Before(x, y) ∧ Before(y, z) ⇒ Before(x, z)。事实：Before(M, N)、Before(N, O)、Before(N, Q)、Before(O, R)。用前向链接逐轮写出所有新事实。', s: ['第 1 轮，中间项 N：(M,O)、(M,Q)；中间项 O：(N,R)', '第 2 轮：(M,O)+(O,R) 或 (M,N)+(N,R) → (M,R)', '第 3 轮：没有新事实'], a: '新事实共 4 条：Before(M,O)、Before(M,Q)、Before(N,R)、Before(M,R)。同一事实有两种推法，只记一次。' },
-      { q: '每个箱子在 A 区或 B 区。A 区的东西都贴了标签，B 区的东西也都贴了标签。Box1 是箱子。用归结证明 Box1 贴了标签。为什么前向链接做不了？', s: ['(1) ¬Box(x) ∨ InA(x) ∨ InB(x)　(2) ¬InA(y) ∨ Tag(y)　(3) ¬InB(z) ∨ Tag(z)　(4) Box(Box1)　反设 (5) ¬Tag(Box1)', '(5)+(2)，y/Box1 → (6) ¬InA(Box1)', '(5)+(3)，z/Box1 → (7) ¬InB(Box1)', '(1)+(4)，x/Box1 → (8) InA(Box1) ∨ InB(Box1)', '(8)+(6) → (9) InB(Box1)；(9)+(7) → □'], a: '证毕。子句 (1) 有两个正文字，不是确定子句，前向和后向链接都不能用。' }
+      { q: '求最一般合一子，或说明为什么失败。A、B 是常量，F 是函数。(a) P(x, F(B)) 与 P(A, y)　(b) Q(x, x) 与 Q(A, B)　(c) R(F(x), y) 与 R(y, F(A))　(d) T(x, F(x)) 与 T(y, y)', en: R`Find the most general unifier, or explain why unification fails. A and B are constants, F is a function. (a) P(x, F(B)) and P(A, y)　(b) Q(x, x) and Q(A, B)　(c) R(F(x), y) and R(y, F(A))　(d) T(x, F(x)) and T(y, y)`, s: ['(a) x/A；y/F(B)', '(b) x/A 之后，第二个参数是 A 对 B：两个不同常量', '(c) y/F(x)；第二个参数代入后是 F(x) 对 F(A) → x/A；代换干净 y/F(A)', '(d) x/y；第二个参数是 F(y) 对 y：y 出现在 F(y) 里'], a: '(a) {x/A, y/F(B)}　(b) 失败　(c) {x/A, y/F(A)}　(d) 失败（出现检查）' },
+      { q: '化成 CNF：(a) ∀x ∃y Likes(x, y)　(b) ∃y ∀x Likes(x, y)　(c) ∀x P(x) ⇒ ∃y (Q(y) ∧ R(x, y))', en: R`Convert to CNF: (a) ∀x ∃y Likes(x, y)　(b) ∃y ∀x Likes(x, y)　(c) ∀x P(x) ⇒ ∃y (Q(y) ∧ R(x, y))`, s: ['(a) ∃y 在 ∀x 里面 → 函数 F(x)', '(b) ∃y 在最外面 → 常量 C', '(c) ¬P(x) ∨ ∃y (Q(y) ∧ R(x,y)) → ¬P(x) ∨ (Q(G(x)) ∧ R(x,G(x))) → 分配'], a: '(a) Likes(x, F(x))　(b) Likes(x, C)　(c) (¬P(x) ∨ Q(G(x))) ∧ (¬P(x) ∨ R(x, G(x)))。注意 (c) 的两个子句用同一个 G。' },
+      { q: '规则：Before(x, y) ∧ Before(y, z) ⇒ Before(x, z)。事实：Before(M, N)、Before(N, O)、Before(N, Q)、Before(O, R)。用前向链接逐轮写出所有新事实。', en: R`Rule: Before(x, y) ∧ Before(y, z) ⇒ Before(x, z). Facts: Before(M, N), Before(N, O), Before(N, Q), Before(O, R). Use forward chaining and list all new facts round by round.`, s: ['第 1 轮，中间项 N：(M,O)、(M,Q)；中间项 O：(N,R)', '第 2 轮：(M,O)+(O,R) 或 (M,N)+(N,R) → (M,R)', '第 3 轮：没有新事实'], a: '新事实共 4 条：Before(M,O)、Before(M,Q)、Before(N,R)、Before(M,R)。同一事实有两种推法，只记一次。' },
+      { q: '每个箱子在 A 区或 B 区。A 区的东西都贴了标签，B 区的东西也都贴了标签。Box1 是箱子。用归结证明 Box1 贴了标签。为什么前向链接做不了？', en: R`Every box is in zone A or zone B. Everything in zone A is tagged, and everything in zone B is also tagged. Box1 is a box. Prove by resolution that Box1 is tagged. Why can forward chaining not do this?`, s: ['(1) ¬Box(x) ∨ InA(x) ∨ InB(x)　(2) ¬InA(y) ∨ Tag(y)　(3) ¬InB(z) ∨ Tag(z)　(4) Box(Box1)　反设 (5) ¬Tag(Box1)', '(5)+(2)，y/Box1 → (6) ¬InA(Box1)', '(5)+(3)，z/Box1 → (7) ¬InB(Box1)', '(1)+(4)，x/Box1 → (8) InA(Box1) ∨ InB(Box1)', '(8)+(6) → (9) InB(Box1)；(9)+(7) → □'], a: '证毕。子句 (1) 有两个正文字，不是确定子句，前向和后向链接都不能用。' }
     ],
     summary: [
       { t: '实例化', d: '∀ 换任何项；∃ 换全新的名字' },
@@ -171,6 +171,7 @@
       { t: '前向 / 后向', d: '数据驱动，逐轮推；目标驱动，清单清空即成功' },
       { t: 'Skolem 化', d: '∃ 换成外层 ∀ 变量的函数', f: R`\forall x\,\exists y\,P(x,y)\to P(x,F(x))` },
       { t: '一阶归结', d: '能合一就能消，θ 作用于全部；半可判定' }
-    ]
+    ],
+    read: [ { b: 'aima', s: '第 4 版第 9 章 9.1–9.5 节（第 3 版第 9 章）', t: '读合一、前向和后向链接、归结' } ]
   });
 })();

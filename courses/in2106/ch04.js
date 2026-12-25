@@ -186,9 +186,9 @@
       { q: '论文里写"我们的方法误差 0.21，种子 42"。最合理的质疑是？', o: ['种子 42 是不是一个质数？', '公开种子会不会被别人抄走？', '换别的种子还这么低吗？', '固定种子是否就不能算数？'], a: 2, e: '给出种子方便重放，这很好。但只有一个种子，无法判断是方法好还是运气好。' }
     ],
     drills: [
-      { q: '三道检查互不依赖：A 30 秒、失败率 10%；B 120 秒、30%；C 600 秒、20%。① 用 \\(t/p\\) 规则排序。② 算出最优顺序的平均等待时间。③ C → B → A 的平均等待是多少？', s: ['\\(t/p\\)：A \\(30/0.1=300\\)，B \\(120/0.3=400\\)，C \\(600/0.2=3000\\)，顺序 A→B→C', '\\(30+0.9\\times120+0.9\\times0.7\\times600=30+108+378=516\\) 秒', '\\(600+0.8\\times120+0.8\\times0.7\\times30=600+96+16.8=712.8\\) 秒'], a: 'A→B→C，516 秒；倒过来要 712.8 秒' },
-      { q: '队友发来消息："我的程序在容器里跑，<code>ros2 topic list</code> 看不到机器人的话题；而且昨天在容器里写的代码今天全没了。启动命令是 <code>docker run --rm -it my_robot</code>。"找出两个原因并给出修改后的命令。', s: ['看不到话题：默认网络下容器有自己的一张网，发现不了主机和机器人上的节点，加 <code>--net=host</code>（Linux 主机）', '代码丢失：文件写在容器自己的层里，<code>--rm</code> 退出即删。把主机目录挂进去：<code>-v ~/ws:/ws</code>，并在 <code>/ws</code> 里工作', '顺带提醒：代码要提交并推送到远端，挂载不等于备份'], a: '<code>docker run --rm -it --net=host -v ~/ws:/ws my_robot</code>' },
-      { q: '你接手一个旧项目，只有代码仓库和一句"成功率 85%"。请列出要向原作者索取的信息，并说明缺了每一项会怎样。', s: ['提交号：不知道 85% 对应哪一版代码', '配置：同样的代码，增益和限速不同，结果不同', '环境：Dockerfile、镜像标签或锁文件；缺了连编译都可能过不去', '数据与场地：哪张地图、哪些起点终点、几次试验', '种子与原始结果：没有逐次记录就无法核对 85% 是 17/20 还是 6/7'], a: '提交号、配置、环境、数据与场地、种子、逐次的原始记录。先争取重放出 85%，再开始改进' }
+      { q: '三道检查互不依赖：A 30 秒、失败率 10%；B 120 秒、30%；C 600 秒、20%。① 用 \\(t/p\\) 规则排序。② 算出最优顺序的平均等待时间。③ C → B → A 的平均等待是多少？', en: 'Three checks are independent of each other: A takes 30 s with failure probability 10%; B takes 120 s with 30%; C takes 600 s with 20%. (a) Order them using the \\(t/p\\) rule. (b) Compute the average waiting time of the optimal order. (c) What is the average waiting time for C → B → A?', s: ['\\(t/p\\)：A \\(30/0.1=300\\)，B \\(120/0.3=400\\)，C \\(600/0.2=3000\\)，顺序 A→B→C', '\\(30+0.9\\times120+0.9\\times0.7\\times600=30+108+378=516\\) 秒', '\\(600+0.8\\times120+0.8\\times0.7\\times30=600+96+16.8=712.8\\) 秒'], a: 'A→B→C，516 秒；倒过来要 712.8 秒' },
+      { q: '队友发来消息："我的程序在容器里跑，<code>ros2 topic list</code> 看不到机器人的话题；而且昨天在容器里写的代码今天全没了。启动命令是 <code>docker run --rm -it my_robot</code>。"找出两个原因并给出修改后的命令。', en: 'A teammate writes: "My program runs in a container, and <code>ros2 topic list</code> does not show the robot\'s topics; also, the code I wrote inside the container yesterday is all gone today. The start command is <code>docker run --rm -it my_robot</code>." Find the two causes and give the corrected command.', s: ['看不到话题：默认网络下容器有自己的一张网，发现不了主机和机器人上的节点，加 <code>--net=host</code>（Linux 主机）', '代码丢失：文件写在容器自己的层里，<code>--rm</code> 退出即删。把主机目录挂进去：<code>-v ~/ws:/ws</code>，并在 <code>/ws</code> 里工作', '顺带提醒：代码要提交并推送到远端，挂载不等于备份'], a: '<code>docker run --rm -it --net=host -v ~/ws:/ws my_robot</code>' },
+      { q: '你接手一个旧项目，只有代码仓库和一句"成功率 85%"。请列出要向原作者索取的信息，并说明缺了每一项会怎样。', en: 'You take over an old project with only the code repository and the statement "success rate 85%". List the information you would request from the original author, and explain what happens if each item is missing.', s: ['提交号：不知道 85% 对应哪一版代码', '配置：同样的代码，增益和限速不同，结果不同', '环境：Dockerfile、镜像标签或锁文件；缺了连编译都可能过不去', '数据与场地：哪张地图、哪些起点终点、几次试验', '种子与原始结果：没有逐次记录就无法核对 85% 是 17/20 还是 6/7'], a: '提交号、配置、环境、数据与场地、种子、逐次的原始记录。先争取重放出 85%，再开始改进' }
     ],
     summary: [
       { t: '七层因素', d: '系统、ROS、库、包、代码、配置、数据；最怕能跑但结果变了' },
@@ -197,6 +197,10 @@
       { t: 'Docker', d: '少变的层在前；网络、文件、设备要显式打开' },
       { t: '持续集成', d: '快而爱坏的先跑', f: 'E=t_1+(1-p_1)t_2+\\cdots' },
       { t: '能重放的记录', d: '提交号 + 配置 + 环境 + 数据 + 种子；结论要多个种子' }
+    ],
+    read: [
+      { b: 'somm', s: '第 25 章 Configuration management', t: '版本管理、系统构建和发布是怎么规范的' },
+      { b: 'ros2', s: 'Tutorials → Intermediate → Managing Dependencies with rosdep', t: '照着装一次 ROS 2 包的系统依赖' }
     ]
   });
 })();

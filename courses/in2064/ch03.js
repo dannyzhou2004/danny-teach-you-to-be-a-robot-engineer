@@ -190,10 +190,10 @@
       { q: R`高斯方差的最大似然估计 \(\frac1N\sum_n(x_n-\hat\mu)^2\) 平均来说？`, o: ['正好等于真实方差', '偏小', '偏大', '与 N 无关'], a: 1, e: R`\(\hat\mu\) 是照着这批数据算的，离数据更近，平方和偏小：\(\mathbb E[\hat\sigma^2]=\frac{N-1}N\sigma^2\)。` }
     ],
     drills: [
-      { q: R`一小时内收到的故障数服从泊松分布 \(p(x\mid\lambda)=\frac{\lambda^x e^{-\lambda}}{x!}\)。观察到 2、3、1、4、0。推导 \(\lambda\) 的 MLE 并求值。`, s: [R`对数似然：\(\ell(\lambda)=\sum_n(x_n\ln\lambda-\lambda-\ln x_n!)\)`, R`求导：\(\ell'(\lambda)=\frac{\sum_n x_n}{\lambda}-N=0\)`, R`解得 \(\hat\lambda=\frac1N\sum_n x_n\)`, R`代入：\((2+3+1+4+0)/5\)`], a: R`\(\hat\lambda=2\)` },
-      { q: R`灯泡寿命服从指数分布 \(p(x\mid\lambda)=\lambda e^{-\lambda x}\)（\(x\ge0\)）。数据 1、2、3（年）。(a) 求 MLE；(b) 先验 \(p(\lambda)\propto\lambda\,e^{-4\lambda}\)，求 MAP。`, s: [R`(a) \(\ell=N\ln\lambda-\lambda\sum x_n\)，求导：\(\frac N\lambda-\sum x_n=0\)，\(\hat\lambda=\frac36=0.5\)`, R`(b) 加上先验的对数：\(\ln\lambda-4\lambda\)`, R`总和：\((N+1)\ln\lambda-\lambda\left(\sum x_n+4\right)\)`, R`求导令其为 0：\(\hat\lambda=\frac{N+1}{\sum x_n+4}=\frac{4}{10}\)`], a: R`MLE \(=0.5\)，MAP \(=0.4\)` },
-      { q: R`先验 \(\text{Beta}(3,3)\)，数据 6 正 1 反。求后验、MLE、MAP、下一次正面的后验预测概率。`, s: [R`后验 \(\text{Beta}(3+6,\ 3+1)=\text{Beta}(9,4)\)`, R`MLE \(=6/7=0.857\)`, R`MAP \(=\frac{9-1}{9+4-2}=\frac8{11}=0.727\)`, R`后验预测 = 后验均值 \(=\frac9{13}=0.692\)`], a: '0.857、0.727、0.692' },
-      { q: R`噪声方差 \(\sigma^2=9\) 已知，先验 \(\mu\sim\mathcal N(0,1)\)。要让后验均值至少走到样本均值的一半，需要多少个样本？`, s: [R`先验精度 1，数据精度 \(N/9\)`, R`\(\mu_N=\frac{N/9}{1+N/9}\,\bar x=\frac{N}{N+9}\,\bar x\)`, R`要求 \(\frac{N}{N+9}\ge\frac12\)`], a: R`\(N\ge9\)。这时先验相当于 \(\sigma^2/\tau^2=9\) 个虚拟样本` }
+      { q: R`一小时内收到的故障数服从泊松分布 \(p(x\mid\lambda)=\frac{\lambda^x e^{-\lambda}}{x!}\)。观察到 2、3、1、4、0。推导 \(\lambda\) 的 MLE 并求值。`, en: R`The number of fault reports received in one hour follows a Poisson distribution \(p(x\mid\lambda)=\frac{\lambda^x e^{-\lambda}}{x!}\). The observations are 2, 3, 1, 4, 0. Derive the MLE of \(\lambda\) and evaluate it.`, s: [R`对数似然：\(\ell(\lambda)=\sum_n(x_n\ln\lambda-\lambda-\ln x_n!)\)`, R`求导：\(\ell'(\lambda)=\frac{\sum_n x_n}{\lambda}-N=0\)`, R`解得 \(\hat\lambda=\frac1N\sum_n x_n\)`, R`代入：\((2+3+1+4+0)/5\)`], a: R`\(\hat\lambda=2\)` },
+      { q: R`灯泡寿命服从指数分布 \(p(x\mid\lambda)=\lambda e^{-\lambda x}\)（\(x\ge0\)）。数据 1、2、3（年）。(a) 求 MLE；(b) 先验 \(p(\lambda)\propto\lambda\,e^{-4\lambda}\)，求 MAP。`, en: R`Light-bulb lifetimes follow an exponential distribution \(p(x\mid\lambda)=\lambda e^{-\lambda x}\) (\(x\ge0\)). The data are 1, 2, 3 (years). (a) Compute the MLE. (b) With the prior \(p(\lambda)\propto\lambda\,e^{-4\lambda}\), compute the MAP estimate.`, s: [R`(a) \(\ell=N\ln\lambda-\lambda\sum x_n\)，求导：\(\frac N\lambda-\sum x_n=0\)，\(\hat\lambda=\frac36=0.5\)`, R`(b) 加上先验的对数：\(\ln\lambda-4\lambda\)`, R`总和：\((N+1)\ln\lambda-\lambda\left(\sum x_n+4\right)\)`, R`求导令其为 0：\(\hat\lambda=\frac{N+1}{\sum x_n+4}=\frac{4}{10}\)`], a: R`MLE \(=0.5\)，MAP \(=0.4\)` },
+      { q: R`先验 \(\text{Beta}(3,3)\)，数据 6 正 1 反。求后验、MLE、MAP、下一次正面的后验预测概率。`, en: R`The prior is \(\text{Beta}(3,3)\) and the data are 6 heads and 1 tail. Compute the posterior, the MLE, the MAP estimate, and the posterior predictive probability that the next toss shows heads.`, s: [R`后验 \(\text{Beta}(3+6,\ 3+1)=\text{Beta}(9,4)\)`, R`MLE \(=6/7=0.857\)`, R`MAP \(=\frac{9-1}{9+4-2}=\frac8{11}=0.727\)`, R`后验预测 = 后验均值 \(=\frac9{13}=0.692\)`], a: '0.857、0.727、0.692' },
+      { q: R`噪声方差 \(\sigma^2=9\) 已知，先验 \(\mu\sim\mathcal N(0,1)\)。要让后验均值至少走到样本均值的一半，需要多少个样本？`, en: R`The noise variance \(\sigma^2=9\) is known and the prior is \(\mu\sim\mathcal N(0,1)\). How many samples are needed for the posterior mean to move at least half of the way towards the sample mean?`, s: [R`先验精度 1，数据精度 \(N/9\)`, R`\(\mu_N=\frac{N/9}{1+N/9}\,\bar x=\frac{N}{N+9}\,\bar x\)`, R`要求 \(\frac{N}{N+9}\ge\frac12\)`], a: R`\(N\ge9\)。这时先验相当于 \(\sigma^2/\tau^2=9\) 个虚拟样本` }
     ],
     summary: [
       { t: '似然', d: '独立数据的概率连乘，看成 θ 的函数', f: R`p(\mathcal D|\theta)=\prod_n p(x_n|\theta)` },
@@ -202,6 +202,10 @@
       { t: 'MAP', d: '后验最高点，等于加了惩罚的 MLE', f: R`\arg\max_\theta[\ln p(\mathcal D|\theta)+\ln p(\theta)]` },
       { t: '后验预测', d: '所有参数按后验加权平均', f: R`p(x^*|\mathcal D)=\int p(x^*|\theta)\,p(\theta|\mathcal D)\,d\theta` },
       { t: '高斯', d: '均值、方差的 MLE', f: R`\hat\mu=\frac1N\sum x_n,\ \hat\sigma^2=\frac1N\sum(x_n-\hat\mu)^2` }
+    ],
+    read: [
+      { b: 'bishop', s: '2.1 节、2.3.6 节', t: '读 Beta 先验和高斯均值的贝叶斯推断' },
+      { b: 'pml1', s: '4.2 节、4.5–4.6 节', t: '读 MLE、正则化和后验预测' }
     ]
   });
 })();

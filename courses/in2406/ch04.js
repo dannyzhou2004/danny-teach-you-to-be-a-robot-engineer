@@ -196,10 +196,10 @@
       { q: '为什么给 CSP 赋值时，每层只需要考虑一个变量？', o: ['因为赋值的先后不影响结果', '因为每条约束最多涉及两个变量', '因为每个变量的值域都是有限的', '因为 MRV 总会选对变量'], a: 0, e: '这就是交换律。同一组赋值换个次序还是同一组，所以不必在每层枚举"先填谁"。' }
     ],
     drills: [
-      { q: 'X, Y ∈ {1,2,3,4}，Z ∈ {2,3,4}，约束 X + Y = 5，Y > Z。初始队列 X→Y、Y→X、Y→Z、Z→Y。用 AC-3 写出全过程。', s: ['X→Y：每个 X 都有 5−X 做搭档，不删。Y→X 同理不删', 'Y→Z：Y 要大于某个 Z（最小是 2），删 Y=1、2；把 X→Y 重新入队', 'Z→Y：Y 最大是 4，删 Z=4', 'X→Y：Y 只剩 3、4，X 只能是 2、1，删 3、4', acTable(RDR)], a: 'X{1,2}，Y{3,4}，Z{2,3}。值域没空，也没缩成单个值，还要继续搜索，例如 X=1，Y=4，Z=2。' },
-      { q: '工位问题中先给 E 赋值 2。做前向检查，写出各变量值域；接着 MRV + 度（再按字母序）会选谁？', s: ['E 的邻居是 C、D、F', 'C：{1,2} 去掉 2 → {1}；D：{1,3} 没有 2 → 不变；F：{2,3} 去掉 2 → {3}', 'A{1,2,3}，B{1,2} 不变', '剩 1 个值的有 C 和 F：平局看度。C 的未赋值邻居 A、B、D 共 3 个；F 的邻居只有 E，已赋值，度为 0'], a: 'A{1,2,3}，B{1,2}，C{1}，D{1,3}，E{2}，F{3}。下一个选 C。' },
-      { q: '接上题，C=1 之后再做前向检查，并用 LCV 给下一个变量排值的先后。', s: ['C=1：A 去掉 1 → {2,3}；B 去掉 1 → {2}；D 去掉 1 → {3}', 'MRV：B、D、F 都剩 1 个值。度：B 连 A、D（2）；D 连 B（1，E、C 已赋值）；F 为 0 → 选 B', 'B 只有一个值 2，不用排。B=2：A 去掉 2 → {3}；D 没有 2 → 不变'], a: 'A{3}，B=2，C=1，D{3}，E=2，F{3}。A 和 D 不相邻，都取 3 可以，得到解 A3 B2 C1 D3 E2 F3。' },
-      { q: '一个 CSP 有 30 个变量，每个 3 个值。(a) 约束图分成 3 块互不相连、每块 10 个变量；(b) 约束图整体相连，但去掉 2 个变量后变成树。分别估计最坏的工作量，并和蛮力比较。', s: [R`蛮力：\(3^{30}\approx2.06\times10^{14}\)`, R`(a) 三块相加：\(3\times3^{10}=3\times59049=177\,147\)`, R`(b) \(d^c(n-c)d^2=3^2\times28\times9=2268\)`], a: '(a) 约 17.7 万；(b) 约 2268 次检查；蛮力约 2×10¹⁴。结构比算法细节更重要。' }
+      { q: 'X, Y ∈ {1,2,3,4}，Z ∈ {2,3,4}，约束 X + Y = 5，Y > Z。初始队列 X→Y、Y→X、Y→Z、Z→Y。用 AC-3 写出全过程。', en: R`X, Y ∈ {1,2,3,4}, Z ∈ {2,3,4}, with constraints X + Y = 5 and Y > Z. The initial queue is X→Y, Y→X, Y→Z, Z→Y. Show the complete run of AC-3.`, s: ['X→Y：每个 X 都有 5−X 做搭档，不删。Y→X 同理不删', 'Y→Z：Y 要大于某个 Z（最小是 2），删 Y=1、2；把 X→Y 重新入队', 'Z→Y：Y 最大是 4，删 Z=4', 'X→Y：Y 只剩 3、4，X 只能是 2、1，删 3、4', acTable(RDR)], a: 'X{1,2}，Y{3,4}，Z{2,3}。值域没空，也没缩成单个值，还要继续搜索，例如 X=1，Y=4，Z=2。' },
+      { q: '工位问题中先给 E 赋值 2。做前向检查，写出各变量值域；接着 MRV + 度（再按字母序）会选谁？', en: R`In the workstation problem, first assign E = 2. Apply forward checking and write down the domain of every variable. Which variable would MRV + degree heuristic (then alphabetical order) select next?`, s: ['E 的邻居是 C、D、F', 'C：{1,2} 去掉 2 → {1}；D：{1,3} 没有 2 → 不变；F：{2,3} 去掉 2 → {3}', 'A{1,2,3}，B{1,2} 不变', '剩 1 个值的有 C 和 F：平局看度。C 的未赋值邻居 A、B、D 共 3 个；F 的邻居只有 E，已赋值，度为 0'], a: 'A{1,2,3}，B{1,2}，C{1}，D{1,3}，E{2}，F{3}。下一个选 C。' },
+      { q: '接上题，C=1 之后再做前向检查，并用 LCV 给下一个变量排值的先后。', en: R`Continuing the previous question: after C = 1, apply forward checking again, and use LCV to order the values of the next variable.`, s: ['C=1：A 去掉 1 → {2,3}；B 去掉 1 → {2}；D 去掉 1 → {3}', 'MRV：B、D、F 都剩 1 个值。度：B 连 A、D（2）；D 连 B（1，E、C 已赋值）；F 为 0 → 选 B', 'B 只有一个值 2，不用排。B=2：A 去掉 2 → {3}；D 没有 2 → 不变'], a: 'A{3}，B=2，C=1，D{3}，E=2，F{3}。A 和 D 不相邻，都取 3 可以，得到解 A3 B2 C1 D3 E2 F3。' },
+      { q: '一个 CSP 有 30 个变量，每个 3 个值。(a) 约束图分成 3 块互不相连、每块 10 个变量；(b) 约束图整体相连，但去掉 2 个变量后变成树。分别估计最坏的工作量，并和蛮力比较。', en: R`A CSP has 30 variables with 3 values each. (a) The constraint graph splits into 3 unconnected components of 10 variables each; (b) the constraint graph is connected, but becomes a tree after removing 2 variables. Estimate the worst-case effort in each case and compare it with brute force.`, s: [R`蛮力：\(3^{30}\approx2.06\times10^{14}\)`, R`(a) 三块相加：\(3\times3^{10}=3\times59049=177\,147\)`, R`(b) \(d^c(n-c)d^2=3^2\times28\times9=2268\)`], a: '(a) 约 17.7 万；(b) 约 2268 次检查；蛮力约 2×10¹⁴。结构比算法细节更重要。' }
     ],
     summary: [
       { t: 'CSP', d: '变量、值域、约束；解要完整且一致', f: R`(X,\ D,\ C)` },
@@ -208,6 +208,8 @@
       { t: '前向检查', d: '填一个，就从邻居值域里删冲突的' },
       { t: 'AC-3', d: '删掉没有搭档的值，谁变小谁的邻居重新入队', f: R`O(c\,d^{3})` },
       { t: '结构', d: '树形不用退；有环就先固定割集', f: R`O(nd^2),\ O(d^{c}(n-c)d^2)` }
-    ]
+    ],
+    read: [ { b: 'aima', s: '第 4 版第 6 章 6.1–6.3、6.5 节（第 3 版第 6 章）', t: '读约束传播、回溯启发式和问题结构' },
+      { b: 'poole', s: '第 4 章', t: '免费网页版，另一种讲法的约束推理' } ]
   });
 })();

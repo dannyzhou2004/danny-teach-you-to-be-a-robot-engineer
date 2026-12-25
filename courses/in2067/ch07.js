@@ -185,10 +185,10 @@
       { q: '把力旋量从工具坐标系换到传感器坐标系（两者同向，只差平移 p），什么会变？', o: [R`只有力矩变，多出 \(\mathbf p\times\mathbf f\)`, R`只有力变，要加上 \(\mathbf p\times\mathbf f\)`, '力和力矩都保持原样不变', '力和力矩都要同时乘以 2'], a: 0, e: '同向时旋转矩阵是单位阵，力不变；力矩要加上位置差产生的那一份。' }
     ],
     drills: [
-      { q: R`平面 2R，\(l=(0.4,0.3)\) m，\(\theta=(45^\circ,-90^\circ)\)，手向上顶 50 N。求关节力矩，并用力臂检查。`, s: [R`\(s_1=c_1=0.7071\)，\(\theta_1+\theta_2=-45^\circ\)`, R`\(J_{21}=l_1c_1+l_2c_{12}=0.2828+0.2121=0.495\)，\(J_{22}=l_2c_{12}=0.2121\)`, R`\(\tau=(0.495\times50,\ 0.2121\times50)\)`, '检查：肩到手的水平距离 0.495 m，肘到手 0.212 m，正是两个力臂'], a: R`\((24.7,\ 10.6)\) N·m` },
-      { q: R`RP 臂：\(x=r\cos\theta,\ y=r\sin\theta\)。末端托住 5 kg，\(\theta=30^\circ,\ r=0.8\) m，不计自重。求转动关节的力矩和移动关节的推力。`, s: [R`\(\mathbf J=\begin{bmatrix}-rs_\theta&c_\theta\\rc_\theta&s_\theta\end{bmatrix}\)，\(\mathbf F=(0,\,49.05)\)`, R`\(\tau=rc_\theta\cdot49.05=0.8\times0.866\times49.05\)`, R`\(f=s_\theta\cdot49.05\)`], a: R`\(\tau=34.0\) N·m，\(f=24.5\) N` },
-      { q: R`2R 臂 \(l_1=l_2=1\) m，\(\theta=(0^\circ,90^\circ)\)，力矩上限 \(|\tau_1|\le40\)、\(|\tau_2|\le20\) N·m。① 沿 x 方向最多能推多大力？② 沿 y 方向呢？`, s: [R`\(\mathbf J=\begin{bmatrix}-1&-1\\1&0\end{bmatrix}\)，\(\boldsymbol\tau=\mathbf J^{\top}\mathbf F=(-F_x+F_y,\ -F_x)\)`, R`① \(\mathbf F=(F,0)\)：\(|\tau_1|=|\tau_2|=F\)，受 \(\tau_2\) 限制`, R`② \(\mathbf F=(0,F)\)：\(\tau=(F,0)\)，受 \(\tau_1\) 限制`], a: '① 20 N；② 40 N' },
-      { q: R`从虚功原理出发，三行以内推出 \(\boldsymbol\tau=\mathbf J^{\top}\mathbf F\)，并说明用了哪些假设。`, s: [R`\(\mathbf F^{\top}\delta\mathbf x=\boldsymbol\tau^{\top}\delta\mathbf q\)（无摩擦、静止、不计自重）`, R`代入 \(\delta\mathbf x=\mathbf J\delta\mathbf q\)`, R`对任意 \(\delta\mathbf q\) 成立，故 \(\boldsymbol\tau^{\top}=\mathbf F^{\top}\mathbf J\)`], a: R`两边转置即得。有自重时，另外加上重力项 \(\mathbf G(\mathbf q)\)` }
+      { en: R`Planar 2R arm with \(l=(0.4,0.3)\) m and \(\theta=(45^\circ,-90^\circ)\). The hand pushes upwards with 50 N. Compute the joint torques and check them using the moment arms.`, q: R`平面 2R，\(l=(0.4,0.3)\) m，\(\theta=(45^\circ,-90^\circ)\)，手向上顶 50 N。求关节力矩，并用力臂检查。`, s: [R`\(s_1=c_1=0.7071\)，\(\theta_1+\theta_2=-45^\circ\)`, R`\(J_{21}=l_1c_1+l_2c_{12}=0.2828+0.2121=0.495\)，\(J_{22}=l_2c_{12}=0.2121\)`, R`\(\tau=(0.495\times50,\ 0.2121\times50)\)`, '检查：肩到手的水平距离 0.495 m，肘到手 0.212 m，正是两个力臂'], a: R`\((24.7,\ 10.6)\) N·m` },
+      { en: R`RP arm: \(x=r\cos\theta,\ y=r\sin\theta\). The end effector holds up 5 kg at \(\theta=30^\circ,\ r=0.8\) m; neglect the weight of the arm itself. Compute the torque of the revolute joint and the force of the prismatic joint.`, q: R`RP 臂：\(x=r\cos\theta,\ y=r\sin\theta\)。末端托住 5 kg，\(\theta=30^\circ,\ r=0.8\) m，不计自重。求转动关节的力矩和移动关节的推力。`, s: [R`\(\mathbf J=\begin{bmatrix}-rs_\theta&c_\theta\\rc_\theta&s_\theta\end{bmatrix}\)，\(\mathbf F=(0,\,49.05)\)`, R`\(\tau=rc_\theta\cdot49.05=0.8\times0.866\times49.05\)`, R`\(f=s_\theta\cdot49.05\)`], a: R`\(\tau=34.0\) N·m，\(f=24.5\) N` },
+      { en: R`2R arm with \(l_1=l_2=1\) m, \(\theta=(0^\circ,90^\circ)\) and torque limits \(|\tau_1|\le40\), \(|\tau_2|\le20\) N·m. (a) What is the largest force it can exert along x? (b) And along y?`, q: R`2R 臂 \(l_1=l_2=1\) m，\(\theta=(0^\circ,90^\circ)\)，力矩上限 \(|\tau_1|\le40\)、\(|\tau_2|\le20\) N·m。① 沿 x 方向最多能推多大力？② 沿 y 方向呢？`, s: [R`\(\mathbf J=\begin{bmatrix}-1&-1\\1&0\end{bmatrix}\)，\(\boldsymbol\tau=\mathbf J^{\top}\mathbf F=(-F_x+F_y,\ -F_x)\)`, R`① \(\mathbf F=(F,0)\)：\(|\tau_1|=|\tau_2|=F\)，受 \(\tau_2\) 限制`, R`② \(\mathbf F=(0,F)\)：\(\tau=(F,0)\)，受 \(\tau_1\) 限制`], a: '① 20 N；② 40 N' },
+      { en: R`Starting from the principle of virtual work, derive \(\boldsymbol\tau=\mathbf J^{\top}\mathbf F\) in at most three lines, and state which assumptions you use.`, q: R`从虚功原理出发，三行以内推出 \(\boldsymbol\tau=\mathbf J^{\top}\mathbf F\)，并说明用了哪些假设。`, s: [R`\(\mathbf F^{\top}\delta\mathbf x=\boldsymbol\tau^{\top}\delta\mathbf q\)（无摩擦、静止、不计自重）`, R`代入 \(\delta\mathbf x=\mathbf J\delta\mathbf q\)`, R`对任意 \(\delta\mathbf q\) 成立，故 \(\boldsymbol\tau^{\top}=\mathbf F^{\top}\mathbf J\)`], a: R`两边转置即得。有自重时，另外加上重力项 \(\mathbf G(\mathbf q)\)` }
     ],
     summary: [
       { t: '力矩', d: '力 × 转轴到力作用线的垂直距离', f: R`\mathbf n=\mathbf r\times\mathbf f` },
@@ -197,6 +197,10 @@
       { t: '最坏姿势', d: '水平伸直时重力负载最大，按它选电机', f: R`G_1=(\dots)\,g\,c_1+G_2` },
       { t: '速度与力对偶', d: '快的方向没劲，奇异方向不费力', f: R`\sigma_i\ \leftrightarrow\ 1/\sigma_i` },
       { t: '力旋量换系', d: '力只旋转，力矩再加位置差那一项', f: R`{}^{S}\mathbf n={}^{S}_{T}\mathbf R\,{}^{T}\mathbf n+\mathbf p\times{}^{S}\mathbf f` }
+    ],
+    read: [
+      { b: 'craig', s: '第 5 章（按索引查 "static forces"）', t: '读静力传递和雅可比转置' },
+      { b: 'mr', s: '第 5 章 5.2、5.4 节', t: '读开链静力学和可操作度椭球' }
     ]
   });
 })();

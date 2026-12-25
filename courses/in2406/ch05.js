@@ -178,10 +178,10 @@
       { q: '一个推理算法"可靠"是什么意思？', o: ['凡是被蕴含的句子，它都能推得出', '凡是它推得出的，知识库都蕴含', '它总能在有限步内停下来给结果', '它花的时间和知识库大小成正比'], a: 1, e: '可靠：不乱说。完备：不漏说。两者是不同的性质。' }
     ],
     drills: [
-      { q: R`把 \(P\Leftrightarrow(Q\land R)\) 化成 CNF，每步写一行。`, s: ['消 ⇔：(P ⇒ (Q∧R)) ∧ ((Q∧R) ⇒ P)', '消 ⇒：(¬P ∨ (Q∧R)) ∧ (¬(Q∧R) ∨ P)', '推 ¬：(¬P ∨ (Q∧R)) ∧ (¬Q ∨ ¬R ∨ P)', '分配：(¬P∨Q) ∧ (¬P∨R) ∧ (¬Q∨¬R∨P)'], a: '(¬P ∨ Q) ∧ (¬P ∨ R) ∧ (P ∨ ¬Q ∨ ¬R)，3 个子句。' },
-      { q: '已知：P ∨ Q；P ⇒ R；Q ⇒ S；¬R。用归结证明 S。', s: ['子句：(1) P∨Q　(2) ¬P∨R　(3) ¬Q∨S　(4) ¬R　反设 (5) ¬S', '(2)+(4) 消 R → (6) ¬P', '(1)+(6) 消 P → (7) Q', '(3)+(7) 消 Q → (8) S', '(8)+(5) → □'], a: '导出空子句，S 得证。归结的次序可以不同，只要每一步写清楚。' },
-      { q: '用真值表判断：KB = (A ∨ B) ∧ (¬A ∨ C) 是否蕴含 (a) B ∨ C，(b) C。', s: ['列 8 行：', tt(['A', 'B', 'C'], [['KB', ['and', ['or', 'A', 'B'], ['or', ['not', 'A'], 'C']]], ['B∨C', ['or', 'B', 'C']]]), 'KB 为真的行：(1,1,1)、(1,0,1)、(0,1,1)、(0,1,0)'], a: '(a) 蕴含，4 行里 B∨C 都为真，这也正是归结规则。(b) 不蕴含，反例 A=0，B=1，C=0。' },
-      { q: '规则：A∧B⇒C；C∧D⇒E；B∧E⇒F；F⇒D。事实：A、B、D。用前向链接（先进先出）判断 F，写出每步的计数器。再说明若没有事实 D 会怎样。', s: ['初始计数 2、2、2、1；待办 A、B、D', '处理 A：1、2、2、1。处理 B：0、2、1、1 → 推出 C，待办 D、C', '处理 D：0、1、1、1。处理 C：0、0、1、1 → 推出 E', '处理 E：0、0、0、1 → 推出 F。处理 F：目标成立'], a: 'F 成立，推出的次序 C、E、F。若没有 D：只能推出 C；E 缺 D，D 要靠 F，F 又要靠 E，绕成一圈，所以 D、E、F 都推不出。' }
+      { q: R`把 \(P\Leftrightarrow(Q\land R)\) 化成 CNF，每步写一行。`, en: R`Convert \(P\Leftrightarrow(Q\land R)\) to CNF, writing one line per step.`, s: ['消 ⇔：(P ⇒ (Q∧R)) ∧ ((Q∧R) ⇒ P)', '消 ⇒：(¬P ∨ (Q∧R)) ∧ (¬(Q∧R) ∨ P)', '推 ¬：(¬P ∨ (Q∧R)) ∧ (¬Q ∨ ¬R ∨ P)', '分配：(¬P∨Q) ∧ (¬P∨R) ∧ (¬Q∨¬R∨P)'], a: '(¬P ∨ Q) ∧ (¬P ∨ R) ∧ (P ∨ ¬Q ∨ ¬R)，3 个子句。' },
+      { q: '已知：P ∨ Q；P ⇒ R；Q ⇒ S；¬R。用归结证明 S。', en: R`Given: P ∨ Q; P ⇒ R; Q ⇒ S; ¬R. Prove S by resolution.`, s: ['子句：(1) P∨Q　(2) ¬P∨R　(3) ¬Q∨S　(4) ¬R　反设 (5) ¬S', '(2)+(4) 消 R → (6) ¬P', '(1)+(6) 消 P → (7) Q', '(3)+(7) 消 Q → (8) S', '(8)+(5) → □'], a: '导出空子句，S 得证。归结的次序可以不同，只要每一步写清楚。' },
+      { q: '用真值表判断：KB = (A ∨ B) ∧ (¬A ∨ C) 是否蕴含 (a) B ∨ C，(b) C。', en: R`Use a truth table to decide whether KB = (A ∨ B) ∧ (¬A ∨ C) entails (a) B ∨ C, (b) C.`, s: ['列 8 行：', tt(['A', 'B', 'C'], [['KB', ['and', ['or', 'A', 'B'], ['or', ['not', 'A'], 'C']]], ['B∨C', ['or', 'B', 'C']]]), 'KB 为真的行：(1,1,1)、(1,0,1)、(0,1,1)、(0,1,0)'], a: '(a) 蕴含，4 行里 B∨C 都为真，这也正是归结规则。(b) 不蕴含，反例 A=0，B=1，C=0。' },
+      { q: '规则：A∧B⇒C；C∧D⇒E；B∧E⇒F；F⇒D。事实：A、B、D。用前向链接（先进先出）判断 F，写出每步的计数器。再说明若没有事实 D 会怎样。', en: R`Rules: A∧B⇒C; C∧D⇒E; B∧E⇒F; F⇒D. Facts: A, B, D. Use forward chaining (first in, first out) to decide F, showing the counters at every step. Then explain what happens without the fact D.`, s: ['初始计数 2、2、2、1；待办 A、B、D', '处理 A：1、2、2、1。处理 B：0、2、1、1 → 推出 C，待办 D、C', '处理 D：0、1、1、1。处理 C：0、0、1、1 → 推出 E', '处理 E：0、0、0、1 → 推出 F。处理 F：目标成立'], a: 'F 成立，推出的次序 C、E、F。若没有 D：只能推出 C；E 缺 D，D 要靠 F，F 又要靠 E，绕成一圈，所以 D、E、F 都推不出。' }
     ],
     summary: [
       { t: '蕴含', d: 'KB 为真的世界里 α 都为真', f: R`M(KB)\subseteq M(\alpha)` },
@@ -190,6 +190,8 @@
       { t: '归结', d: '一次消一对互补文字', f: R`\frac{\ell\lor A\quad\lnot\ell\lor B}{A\lor B}` },
       { t: '反驳证明', d: '加入 ¬α，导出空子句', f: R`KB\land\lnot\alpha\ \vdash\ \square` },
       { t: 'Horn 链接', d: '前向：数据驱动；后向：目标驱动；线性时间', f: R`P_1\land\dots\land P_k\Rightarrow Q` }
-    ]
+    ],
+    read: [ { b: 'aima', s: '第 4 版第 7 章 7.1–7.5 节（第 3 版第 7 章）', t: '读命题逻辑的语义和定理证明' },
+      { b: 'poole', s: '第 5 章', t: '免费网页版，读命题与推理' } ]
   });
 })();

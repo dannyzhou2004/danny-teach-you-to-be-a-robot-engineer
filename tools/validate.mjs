@@ -57,7 +57,8 @@ for (const id of COURSES) {
     [ch.intro?.need, ...(ch.intro?.goals || [])].forEach(s => tex(P(' intro'), s)); (ch.summary || []).forEach(x => { tex(P(' 总结'), x.t); tex(P(' 总结'), x.d); if (x.f) tex(P(' 总结'), '\\[' + x.f + '\\]'); });
     const opt = (w, q) => { if (!Array.isArray(q.o) || q.o.length < 2) errs.push(`${w}: 选项不足`); else { if (!(q.a >= 0 && q.a < q.o.length)) errs.push(`${w}: 答案下标越界`); if (new Set(q.o).size !== q.o.length) errs.push(`${w}: 选项重复`); q.o.forEach(o => tex(w, o)); } tex(w, q.q); };
     const qa = {}; (ch.quiz || []).forEach((q, i) => { opt(P(`测验${i + 1}`), q); if (!q.e) errs.push(P(`测验${i + 1} 缺解析 e`)); tex(P(`测验${i + 1}`), q.e); qa[q.a] = (qa[q.a] || 0) + 1; }); if (ch.quiz && Math.max(...Object.values(qa)) >= ch.quiz.length - 0 && ch.quiz.length > 3) warns.push(P(' 测验答案全在同一个位置')); nQ += (ch.quiz || []).length;
-    (ch.drills || []).forEach((d, i) => { tex(P(`考题${i + 1}`), d.q); (d.s || []).forEach(x => tex(P(`考题${i + 1}`), x)); if (!d.s || !d.a) errs.push(P(`考题${i + 1} 缺步骤或答案`)); tex(P(`考题${i + 1}`), d.a); }); nD += (ch.drills || []).length;
+    (ch.drills || []).forEach((d, i) => { tex(P(`考题${i + 1}`), d.q); (d.s || []).forEach(x => tex(P(`考题${i + 1}`), x)); if (!d.s || !d.a) errs.push(P(`考题${i + 1} 缺步骤或答案`)); tex(P(`考题${i + 1}`), d.a); ['en', 'de'].forEach(k => tex(P(`考题${i + 1}.${k}`), d[k])); if (C.books && !d.en) warns.push(P(`考题${i + 1} 缺英文题面 en`)); if (d.en && /[\u4e00-\u9fff]/.test(d.en)) errs.push(P(`考题${i + 1} 英文题面里有中文`)); });
+    if (C.books && (!ch.read || !ch.read.length)) warns.push(P(' 缺 read（想深入读哪本书的哪一章）')); (ch.read || []).forEach(r => { if (!(C.books || {})[r.b]) errs.push(P(` read 里的书「${r.b}」没在 course.js 的 books 里登记`)); if (!r.s || !r.t) errs.push(P(' read 缺 s（章节）或 t（讲什么）')); }); nD += (ch.drills || []).length;
     let guesses = 0, inter = 0;
     ch.steps.forEach((st, i) => {
       const w = P(`第${i + 1}步「${st.title}」`); nSteps++; need.forEach(k => { if (!st[k]) errs.push(`${w} 缺字段 ${k}`); }); if (i === 0 && !st.q) warns.push(`${w} 缺 q`);
@@ -84,6 +85,18 @@ for (const id of COURSES) {
       issues.forEach(x => warns.push(`${w} ${x}`));
     });
     if (guesses < 2) warns.push(P(` "先猜再看"只有 ${guesses} 处（建议 ≥3）`)); if (inter < 3) warns.push(P(` 可操作的步骤只有 ${inter} 处（建议 ≥4）`));
+  }
+  /* 模拟考：分数要加得起来，每小题都有步骤和答案 */
+  if ((!sel.length || sel.includes(1)) && fs.existsSync(path.join(ROOT, dir, 'mock.js'))) {
+    try { run(dir + '/mock.js'); } catch (e) { errs.push('mock.js 加载错误：' + e.message); }
+    (RCI.mocks || []).forEach((m, k) => {
+      const M = `模拟考${k + 1}`; if (!m.title || !(m.min > 0) || !m.aids || !m.probs?.length) errs.push(`${M} 缺 title / min / aids / probs`); let sum = 0; const cov = new Set();
+      (m.probs || []).forEach((p, i) => {
+        const w = `${M} 第${i + 1}题`; if (!p.t || !p.te || !p.ch?.length || !p.parts?.length) errs.push(`${w} 缺 t / te / ch / parts`); (p.ch || []).forEach(n => { cov.add(n); if (n < 1 || n > C.chapters.length) errs.push(`${w} 指向不存在的第 ${n} 章`); }); [p.d, p.den].forEach(x => tex(w, x)); if (!!p.d !== !!p.den) errs.push(`${w} 题干 d 和英文 den 要成对`);
+        (p.parts || []).forEach((q, j) => { const v = `${w}(${'abcdefghij'[j]})`; if (!q.q || !q.en || !q.s?.length || !q.a || !(q.pts > 0)) errs.push(`${v} 缺 q / en / s / a / pts`); sum += q.pts || 0; [q.q, q.en, q.a, ...(q.s || [])].forEach(x => tex(v, x)); if (/[\u4e00-\u9fff]/.test((q.en || '') + (p.den || '') + (p.te || ''))) errs.push(`${v} 英文题面里有中文`); });
+      });
+      if (sum !== m.pts) errs.push(`${M} 小题分数合计 ${sum}，和 pts ${m.pts} 不一致`); const miss = C.chapters.map((_, i) => i + 1).filter(n => !cov.has(n)); if (miss.length) warns.push(`${M} 没考到第 ${miss.join('、')} 章`); console.log(`  模拟考「${m.title}」${m.min} 分钟 ${m.pts} 分，${m.probs.length} 大题`);
+    });
   }
   const ue = [...new Set(errs)], uw = [...new Set(warns)]; E += ue.length; WN += uw.length;
   console.log(`\n== ${id}：${list.length} 章 ${nSteps} 步，测验 ${nQ}，考题 ${nD}，术语 ${RCI.terms.length} ==  错误 ${ue.length}，警告 ${uw.length}`); ue.slice(0, 60).forEach(x => console.log('  ✗ ' + x)); uw.slice(0, 80).forEach(x => console.log('  ! ' + x));

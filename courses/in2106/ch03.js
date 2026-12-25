@@ -146,8 +146,13 @@
         draw(g, s, t) {
           const B = ['max_speed: 0.5', 'kp: 1.0', 'rate_hz: 20', 'frame: base_link'], O = B.slice(), T = B.slice(); O[1] = 'kp: 1.5'; if (s.m === 'diff') T[3] = 'frame: base_footprint'; else T[1] = s.m === 'eq' ? 'kp: 1.5' : 'kp: 0.8';
           const out = [], cf = []; B.forEach((b, i) => { if (O[i] === T[i]) out.push([O[i], O[i] !== b ? 'green' : 'ink']); else if (O[i] === b) out.push([T[i], 'purple']); else if (T[i] === b) out.push([O[i], 'blue']); else { cf.push(i); out.push(['<<<<<<< HEAD', 'red', 'red'], [O[i], 'blue', 'red'], ['=======', 'red', 'red'], [T[i], 'purple', 'red'], ['>>>>>>> feature', 'red', 'red']); } });
-          const mk = (A, c) => A.map((l, i) => l === B[i] ? l : [l, c, c]); L.term(g, 3.4, 7.85, 3.2, 2.05, '共同祖先 B', B, { fs: 13 }); L.term(g, .15, 5.35, 3.6, 2.05, '你的 O（HEAD）', mk(O, 'blue'), { fs: 13, c: 'blue' }); L.term(g, 6.25, 5.35, 3.6, 2.05, '对方的 T（feature）', mk(T, 'purple'), { fs: 13, c: 'purple' });
-          g.arrow(3.4, 6.2, 2.4, 5.42, { c: 'mut' }); g.arrow(6.6, 6.2, 7.6, 5.42, { c: 'mut' }); const k = seg(t, .6, 1.4); if (k > .5) { g.arrow(3.8, 4.2, 4.5, 3.25, { c: 'blue', w: 3 }); g.arrow(6.2, 4.2, 5.5, 3.25, { c: 'purple', w: 3 }); L.term(g, 3, 3.15, 4, 2.65, cf.length ? '合并结果：有冲突，等人处理' : '合并结果：自动完成', out, { fs: cf.length ? 12 : 13, lh: cf.length ? 1.42 : 1.7, c: cf.length ? 'red' : 'green' }); g.text(5, .22, { diff: '改在不同的行，各取所改', same: '同一行，一个 1.5 一个 0.8，机器不敢替你选', eq: '两边碰巧改得一样，不算冲突' }[s.m], { bold: 1, fs: 15, c: cf.length ? 'red' : 'green' }); }
+          const mk = (A, c) => A.map((l, i) => l === B[i] ? l : [l, c, c]), k = seg(t, .6, 1.4), nw = g.narrow;
+          if (nw) { /* 手机：三份文件只列可能不同的两行，排成小表，把高度让给合并结果 */
+            g.rect(.15, 5.55, 9.7, 2.35, { fill: 'panel', c: 'line', w: 1.5, r: 10 }); g.text(.35, 7.58, '另两行三份相同', { align: 'left', fs: 12, c: 'mut', bg: false }); g.text(3.1, 7.58, 'kp', { align: 'left', mono: 1, fs: 13, c: 'mut', bg: false }); g.text(5.3, 7.58, 'frame', { align: 'left', mono: 1, fs: 13, c: 'mut', bg: false });
+            [['祖先 B', B, 'ink'], ['你的 O', O, 'blue'], ['对方 T', T, 'purple']].forEach(([n, A, c], i) => { const y = 7.03 - i * .56; g.text(.35, y, n, { align: 'left', bold: 1, fs: 14, c, bg: false }); [[1, 3.1], [3, 5.3]].forEach(([j, x]) => { const d = A[j] !== B[j]; g.text(x, y, A[j].split(': ')[1], { align: 'left', mono: 1, fs: 14, bold: d, c: d ? c : 'ink', bg: false }); }); });
+          } else { L.term(g, .1, 7.85, 3.2, 2.4, '你的 O（HEAD）', mk(O, 'blue'), { fs: 16, c: 'blue' }); L.term(g, 3.4, 7.85, 3.2, 2.4, '共同祖先 B', B, { fs: 16 }); L.term(g, 6.7, 7.85, 3.2, 2.4, '对方的 T（feature）', mk(T, 'purple'), { fs: 16, c: 'purple' }); }
+          if (k > .5) { if (!nw) { g.arrow(1.7, 5.4, 2.4, 4.6, { c: 'blue', w: 3 }); g.arrow(5, 5.4, 5, 5, { c: 'mut', w: 3 }); g.arrow(8.3, 5.4, 7.6, 4.6, { c: 'purple', w: 3 }); } else g.arrow(5, 5.52, 5, 5.22, { c: 'mut', w: 3 });
+            L.term(g, nw ? .15 : 2, nw ? 5.15 : 4.95, nw ? 9.7 : 6, nw ? 4.55 : 4.4, cf.length ? '合并结果：有冲突，等人处理' : '合并结果：自动完成', out, { fs: nw ? (cf.length ? 15 : 17) : cf.length ? 19 : 22, lh: cf.length ? (nw ? 1.35 : 1.55) : 2, c: cf.length ? 'red' : 'green' }); g.text(5, .22, { diff: '改在不同的行，各取所改', same: '同一行，一个 1.5 一个 0.8，机器不敢替你选', eq: '两边碰巧改得一样，不算冲突' }[s.m], { bold: 1, fs: 15, c: cf.length ? 'red' : 'green' }); }
         }
       },
       {
@@ -201,9 +206,9 @@
       { q: '下面哪样东西不该提交进 Git？', o: ['launch 文件', 'README', '参数配置 config.yaml', '一段 8 GB 的录包'], a: 3, e: '大的二进制文件会让仓库永久变大。放到共享存储，在 README 里写清楚从哪里取、对应哪个提交。' }
     ],
     drills: [
-      { q: '日志每行形如 <code>[时间] [级别] [节点] 内容</code>。写一条命令：统计 <code>run1.log</code> 里 lidar 节点的 WARN 有多少行，并把这些行<b>追加</b>保存到 <code>lidar_warn.txt</code>（可以分成两条写）。', s: ['先筛级别再筛节点：<code>grep WARN run1.log | grep lidar</code>', '计数：在后面接 <code>| wc -l</code>', '保存用 <code>&gt;&gt;</code>，因为要求追加，用 <code>&gt;</code> 会覆盖'], a: '<code>grep WARN run1.log | grep lidar | wc -l</code>；<code>grep WARN run1.log | grep lidar &gt;&gt; lidar_warn.txt</code>' },
-      { q: '历史：main 依次有 c0、c1。从 c1 开出 feature，在上面提交 c2、c3。切回 main 提交 c4，然后合并 feature 得到 c5。① 画图写出每个提交的父提交。② c5 之后 main、feature 各指向谁？③ 这时再合并一次 feature 会怎样？', s: ['c1 的父是 c0；c2 的父是 c1；c3 的父是 c2；c4 的父是 c1', '合并时 main 在 c4、feature 在 c3，互不为祖先，所以产生双亲提交：c5 的父是 c4 和 c3', '合并只移动脚下的标签 main，feature 不动', '再合并：c3 已经是 c5 的祖先，没有东西可合'], a: 'main → c5，feature → c3；再次合并显示 Already up to date' },
-      { q: '组员把学习率、最高速度、话题名都写死在代码里，提交说明写"改了一些东西"，一次改了 900 行、涉及 5 个功能。请写出三条具体的审查意见，并说明各自会带来什么问题。', s: ['拆分：900 行 5 个功能拆成 5 个合并请求。否则没人能认真看完，出错时二分法也只能指到这一大坨', '说明：写清"为什么改、怎么验证"，例如"限速从 0.8 降到 0.5：走廊测试时刹车距离不够"。否则三周后没人知道原因', '参数：速度、话题名移到配置文件或启动参数。否则换一台机器人就要改代码、重新审查'], a: '拆小、写清原因与验证方法、参数移出代码。意见要指出后果并给出做法' }
+      { q: '日志每行形如 <code>[时间] [级别] [节点] 内容</code>。写一条命令：统计 <code>run1.log</code> 里 lidar 节点的 WARN 有多少行，并把这些行<b>追加</b>保存到 <code>lidar_warn.txt</code>（可以分成两条写）。', en: 'Each log line has the form <code>[time] [level] [node] message</code>. Write a command that counts the WARN lines of the lidar node in <code>run1.log</code> and <b>appends</b> these lines to <code>lidar_warn.txt</code> (you may write it as two commands).', s: ['先筛级别再筛节点：<code>grep WARN run1.log | grep lidar</code>', '计数：在后面接 <code>| wc -l</code>', '保存用 <code>&gt;&gt;</code>，因为要求追加，用 <code>&gt;</code> 会覆盖'], a: '<code>grep WARN run1.log | grep lidar | wc -l</code>；<code>grep WARN run1.log | grep lidar &gt;&gt; lidar_warn.txt</code>' },
+      { q: '历史：main 依次有 c0、c1。从 c1 开出 feature，在上面提交 c2、c3。切回 main 提交 c4，然后合并 feature 得到 c5。① 画图写出每个提交的父提交。② c5 之后 main、feature 各指向谁？③ 这时再合并一次 feature 会怎样？', en: 'History: main contains c0 and c1 in this order. Branch feature is created from c1 and receives commits c2 and c3. You switch back to main, commit c4, and then merge feature, which yields c5. (a) Draw the graph and state the parent(s) of every commit. (b) After c5, which commits do main and feature point to? (c) What happens if you merge feature once more?', s: ['c1 的父是 c0；c2 的父是 c1；c3 的父是 c2；c4 的父是 c1', '合并时 main 在 c4、feature 在 c3，互不为祖先，所以产生双亲提交：c5 的父是 c4 和 c3', '合并只移动脚下的标签 main，feature 不动', '再合并：c3 已经是 c5 的祖先，没有东西可合'], a: 'main → c5，feature → c3；再次合并显示 Already up to date' },
+      { q: '组员把学习率、最高速度、话题名都写死在代码里，提交说明写"改了一些东西"，一次改了 900 行、涉及 5 个功能。请写出三条具体的审查意见，并说明各自会带来什么问题。', en: 'A team member hard-coded the learning rate, the maximum speed and the topic names, wrote "changed some stuff" as the commit message, and changed 900 lines covering 5 features in one go. Give three specific code review comments, and explain what problem each of these issues would cause.', s: ['拆分：900 行 5 个功能拆成 5 个合并请求。否则没人能认真看完，出错时二分法也只能指到这一大坨', '说明：写清"为什么改、怎么验证"，例如"限速从 0.8 降到 0.5：走廊测试时刹车距离不够"。否则三周后没人知道原因', '参数：速度、话题名移到配置文件或启动参数。否则换一台机器人就要改代码、重新审查'], a: '拆小、写清原因与验证方法、参数移出代码。意见要指出后果并给出做法' }
     ],
     summary: [
       { t: '命令行', d: '先弄清站在哪：pwd、ls、cd；用 | 接小命令' },
@@ -212,6 +217,10 @@
       { t: 'Git 三区', d: '工作目录 → 暂存区 → 仓库；commit 只存暂存区' },
       { t: '分支与合并', d: '标签前移是快进；两边都动了就三方合并，同处不同改才冲突' },
       { t: '二分定位', d: '提交越小，定位越准', f: '\\lceil\\log_2 N\\rceil' }
+    ],
+    read: [
+      { b: 'progit', s: '第 2、3 章（Git Basics、Git Branching）', t: '把三个区、分支与合并在真仓库里走一遍' },
+      { b: 'progit', s: '7.10 节 Debugging with Git', t: '看 git bisect 定位出错提交的完整用法' }
     ]
   });
 })();

@@ -158,10 +158,10 @@
       { q: '只知道基础矩阵 F，重建出的房子可能会？', o: ['只是整体大小和原来不一样', '大小和朝向不对，角度正确', '平行和直角都可能走样', '和真实房子一模一样'], a: 2, e: '射影重建只保证直线还是直线。平行要知道无穷远平面，角度要知道 K。' }
     ],
     drills: [
-      { q: $`\(\mathbf R=\mathbf I,\ \mathbf T=(0,0,1)\)，\(\mathbf x_1=(0.6,0.3,1),\ \mathbf x_2=(0.4,0.2,1)\)。求 \(\lambda_1,\lambda_2\) 和 \(\mathbf X_1\)。`, s: [$`\(\lambda_2(0.4,0.2,1)=\lambda_1(0.6,0.3,1)+(0,0,1)\)`, $`第 1 行：\(\lambda_2=1.5\lambda_1\)；第 3 行：\(\lambda_2=\lambda_1+1\)`, $`\(0.5\lambda_1=1\Rightarrow\lambda_1=2,\ \lambda_2=3\)；第 2 行 \(0.6=0.6\) ✓`], a: $`\(\lambda_1=2,\ \lambda_2=3,\ \mathbf X_1=(1.2,0.6,2)\)，两个深度都为正` },
-      { q: $`平面 \(Z=2\)（相机 1 坐标），\(\mathbf R=\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix},\ \mathbf T=(1,0,-1)\)。求 \(\mathbf H\)，并求 \(\mathbf x_1=(0.5,0.25)\) 的对应点。`, s: [$`\(\mathbf N=(0,0,1),\ d=2\)：\(\tfrac12\mathbf T\mathbf N^{\top}\) 只有第 3 列 \((0.5,0,-0.5)\)`, $`\(\mathbf H=\begin{bmatrix}0&-1&0.5\\1&0&0\\0&0&0.5\end{bmatrix}\)`, $`\(\mathbf H\mathbf x_1=(0.25,0.5,0.5)\)，除以 0.5`, $`检验：\(\mathbf X_1=(1,0.5,2)\)，\(\mathbf X_2=(-0.5,1,2)+(1,0,-1)=(0.5,1,1)\) ✓`], a: $`\(\mathbf x_2=(0.5,1)\)` },
-      { q: $`证明：对平面场景，任意 \(\mathbf s\in\mathbb R^3\) 都使 \(\mathbf E_s=\hat{\mathbf s}\mathbf H\) 满足全部对极约束，并由此说明 \(\boldsymbol\chi\) 的秩 ≤ 6。`, s: [$`\(\mathbf H\mathbf x_1=\mu\mathbf x_2\)，\(\mathbf x_2^{\top}\hat{\mathbf s}\mathbf H\mathbf x_1=\mu\,\mathbf x_2^{\top}(\mathbf s\times\mathbf x_2)=0\)`, $`映射 \(\mathbf s\mapsto\hat{\mathbf s}\mathbf H\) 是线性的；\(\mathbf H\) 可逆（平面不过两个光心），所以 \(\hat{\mathbf s}\mathbf H=\mathbf 0\Rightarrow\hat{\mathbf s}=\mathbf 0\Rightarrow\mathbf s=\mathbf 0\)，是单射`, $`于是核里有一个 3 维子空间，\(\mathrm{rank}\le9-3=6\)`], a: '得证。点再多也没用，要么换场景，要么改用四点法' },
-      { q: $`双目相机 \(f=800\) 像素，视差能精确到 0.5 像素。要求 10 m 处误差不超过 0.25 m，基线至少多长？`, s: [$`\(|\delta Z|=Z^2|\delta d|/(fb)\Rightarrow b=Z^2|\delta d|/(f|\delta Z|)\)`, $`\(b=100\times0.5/(800\times0.25)=50/200\)`], a: '0.25 m' }
+      { en: $`\(\mathbf R=\mathbf I,\ \mathbf T=(0,0,1)\), \(\mathbf x_1=(0.6,0.3,1),\ \mathbf x_2=(0.4,0.2,1)\). Compute \(\lambda_1,\lambda_2\) and \(\mathbf X_1\).`, q: $`\(\mathbf R=\mathbf I,\ \mathbf T=(0,0,1)\)，\(\mathbf x_1=(0.6,0.3,1),\ \mathbf x_2=(0.4,0.2,1)\)。求 \(\lambda_1,\lambda_2\) 和 \(\mathbf X_1\)。`, s: [$`\(\lambda_2(0.4,0.2,1)=\lambda_1(0.6,0.3,1)+(0,0,1)\)`, $`第 1 行：\(\lambda_2=1.5\lambda_1\)；第 3 行：\(\lambda_2=\lambda_1+1\)`, $`\(0.5\lambda_1=1\Rightarrow\lambda_1=2,\ \lambda_2=3\)；第 2 行 \(0.6=0.6\) ✓`], a: $`\(\lambda_1=2,\ \lambda_2=3,\ \mathbf X_1=(1.2,0.6,2)\)，两个深度都为正` },
+      { en: $`Plane \(Z=2\) (in camera 1 coordinates), \(\mathbf R=\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix},\ \mathbf T=(1,0,-1)\). Compute \(\mathbf H\), and the point corresponding to \(\mathbf x_1=(0.5,0.25)\).`, q: $`平面 \(Z=2\)（相机 1 坐标），\(\mathbf R=\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix},\ \mathbf T=(1,0,-1)\)。求 \(\mathbf H\)，并求 \(\mathbf x_1=(0.5,0.25)\) 的对应点。`, s: [$`\(\mathbf N=(0,0,1),\ d=2\)：\(\tfrac12\mathbf T\mathbf N^{\top}\) 只有第 3 列 \((0.5,0,-0.5)\)`, $`\(\mathbf H=\begin{bmatrix}0&-1&0.5\\1&0&0\\0&0&0.5\end{bmatrix}\)`, $`\(\mathbf H\mathbf x_1=(0.25,0.5,0.5)\)，除以 0.5`, $`检验：\(\mathbf X_1=(1,0.5,2)\)，\(\mathbf X_2=(-0.5,1,2)+(1,0,-1)=(0.5,1,1)\) ✓`], a: $`\(\mathbf x_2=(0.5,1)\)` },
+      { en: $`Show that for a planar scene \(\mathbf E_s=\hat{\mathbf s}\mathbf H\) satisfies all epipolar constraints for every \(\mathbf s\in\mathbb R^3\), and use this to show that the rank of \(\boldsymbol\chi\) is at most 6.`, q: $`证明：对平面场景，任意 \(\mathbf s\in\mathbb R^3\) 都使 \(\mathbf E_s=\hat{\mathbf s}\mathbf H\) 满足全部对极约束，并由此说明 \(\boldsymbol\chi\) 的秩 ≤ 6。`, s: [$`\(\mathbf H\mathbf x_1=\mu\mathbf x_2\)，\(\mathbf x_2^{\top}\hat{\mathbf s}\mathbf H\mathbf x_1=\mu\,\mathbf x_2^{\top}(\mathbf s\times\mathbf x_2)=0\)`, $`映射 \(\mathbf s\mapsto\hat{\mathbf s}\mathbf H\) 是线性的；\(\mathbf H\) 可逆（平面不过两个光心），所以 \(\hat{\mathbf s}\mathbf H=\mathbf 0\Rightarrow\hat{\mathbf s}=\mathbf 0\Rightarrow\mathbf s=\mathbf 0\)，是单射`, $`于是核里有一个 3 维子空间，\(\mathrm{rank}\le9-3=6\)`], a: '得证。点再多也没用，要么换场景，要么改用四点法' },
+      { en: $`A stereo camera has \(f=800\) pixels, and the disparity is accurate to 0.5 pixels. The error at 10 m must not exceed 0.25 m. What is the minimum baseline?`, q: $`双目相机 \(f=800\) 像素，视差能精确到 0.5 像素。要求 10 m 处误差不超过 0.25 m，基线至少多长？`, s: [$`\(|\delta Z|=Z^2|\delta d|/(fb)\Rightarrow b=Z^2|\delta d|/(f|\delta Z|)\)`, $`\(b=100\times0.5/(800\times0.25)=50/200\)`], a: '0.25 m' }
     ],
     summary: [
       { t: '三角化', d: '叉乘消掉一个深度，再做一元最小二乘', f: '\\lambda_1=-\\mathbf a^{\\top}\\mathbf b/\\mathbf a^{\\top}\\mathbf a' },
@@ -170,6 +170,10 @@
       { t: '单应', d: '平面场景或纯旋转；四点法', f: '\\mathbf H=\\mathbf R+\\tfrac1d\\mathbf T\\mathbf N^{\\top}' },
       { t: '退化', d: '共面或纯旋转时秩 ≤ 6', f: '\\mathbf E_s=\\hat{\\mathbf s}\\mathbf H,\\ \\forall\\mathbf s' },
       { t: '未标定', d: '射影 15 → 仿射 12 → 相似 7', f: '\\Pi\\mathbf X=(\\Pi\\mathbf H_4^{-1})(\\mathbf H_4\\mathbf X)' }
+    ],
+    read: [
+      { b: 'm', s: '第 5 章 5.3 节、第 6 章 6.4 节', t: '单应矩阵与四点法，以及射影、仿射、欧氏的分层重建。' },
+      { b: 'h', s: '第 12 章 12.2–12.5 节', t: '线性三角化和几何最优的三角化。' }
     ]
   });
 })();

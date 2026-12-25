@@ -189,10 +189,10 @@
       { q: 'TSDF 融合时，为什么表面后面太深的体素不更新？', o: ['那里被表面挡住，相机并不知道有什么', '为了节省显存，也省掉权重累加的时间', '那里的带符号距离恰好是 0', '深度相机发出的红外光照不到那么远'], a: 0, e: '一张深度图只说明"表面前面是空的，表面在这里"。后面可能是实心，也可能是另一个空腔。硬写成负值会抹掉薄墙的另一面。' }
     ],
     drills: [
-      { q: $`推导泛函 \(E[u]=\int\tfrac12(u-f)^2+\lambda\sqrt{u'^2+\varepsilon^2}\,dx\) 的欧拉–拉格朗日方程，并解释 \(\varepsilon\) 的作用。`, s: [$`\(\partial\mathcal L/\partial u=u-f\)`, $`\(\partial\mathcal L/\partial u'=\lambda u'/\sqrt{u'^2+\varepsilon^2}\)`, $`代入：\(u-f-\lambda\dfrac{d}{dx}\dfrac{u'}{\sqrt{u'^2+\varepsilon^2}}=0\)`], a: $`\(\varepsilon\) 让 \(u'=0\) 处也可导。\(\varepsilon\to0\) 就是 TV。扩散系数 \(\lambda/\sqrt{u'^2+\varepsilon^2}\) 在陡的地方小，边缘因此保留` },
-      { q: $`一条扫描线有 3 个像素，视差只能取 0、1。代价 \(\rho\)：像素 1 为 (0, 3)，像素 2 为 (2, 1)，像素 3 为 (0, 3)。平滑费 \(\lambda|d_i-d_{i+1}|\)。求 \(\lambda=0.2\) 和 \(\lambda=1\) 时的最优解。`, s: [$`逐像素最小：\((0,1,0)\)，数据 1，跳变 2 次：\(E=1+2\lambda\)`, $`全 0：数据 2，跳变 0 次：\(E=2\)`, $`\(\lambda=0.2\)：1.4 对 2；\(\lambda=1\)：3 对 2`], a: $`\(\lambda=0.2\) 选 (0,1,0)，\(\lambda=1\) 选 (0,0,0)。分界是 \(\lambda=0.5\)。中间的像素可能是噪声，也可能是细杆，能量分不清` },
-      { q: $`体素已有 \(F=0.03,\ W=4\)。新深度图测到 \(d=-0.02\)，权重 1。更新后是多少？再来一张 \(d=0.5\)，\(\mu=0.1\)，权重 1 呢？`, s: [$`\(F=(4\cdot0.03-0.02)/5=0.02,\ W=5\)`, $`第二张截断为 0.1：\(F=(5\cdot0.02+0.1)/6\)`], a: $`先是 0.02，再是 0.0333（\(W=6\)）。截断把离谱的测量限制在 \(\mu\) 以内，作用类似鲁棒代价` },
-      { q: '为什么双目匹配前要做校正？校正用什么变换？会改变三维信息吗？', s: ['校正后极线水平，搜索只在同一行内进行，视差是一个数', '两台相机各绕自己的光心旋转到平行朝向，用纯旋转的单应（第 9 章）', '光心没动，光线没变，只是换了成像平面'], a: '让匹配变成一维搜索；用两个单应；不改变三维信息，只有重采样带来的轻微模糊' }
+      { en: $`Derive the Euler–Lagrange equation of the functional \(E[u]=\int\tfrac12(u-f)^2+\lambda\sqrt{u'^2+\varepsilon^2}\,dx\), and explain the role of \(\varepsilon\).`, q: $`推导泛函 \(E[u]=\int\tfrac12(u-f)^2+\lambda\sqrt{u'^2+\varepsilon^2}\,dx\) 的欧拉–拉格朗日方程，并解释 \(\varepsilon\) 的作用。`, s: [$`\(\partial\mathcal L/\partial u=u-f\)`, $`\(\partial\mathcal L/\partial u'=\lambda u'/\sqrt{u'^2+\varepsilon^2}\)`, $`代入：\(u-f-\lambda\dfrac{d}{dx}\dfrac{u'}{\sqrt{u'^2+\varepsilon^2}}=0\)`], a: $`\(\varepsilon\) 让 \(u'=0\) 处也可导。\(\varepsilon\to0\) 就是 TV。扩散系数 \(\lambda/\sqrt{u'^2+\varepsilon^2}\) 在陡的地方小，边缘因此保留` },
+      { en: $`A scanline has 3 pixels, and the disparity can only be 0 or 1. The data cost \(\rho\) is (0, 3) for pixel 1, (2, 1) for pixel 2 and (0, 3) for pixel 3. The smoothness cost is \(\lambda|d_i-d_{i+1}|\). Compute the optimal solution for \(\lambda=0.2\) and for \(\lambda=1\).`, q: $`一条扫描线有 3 个像素，视差只能取 0、1。代价 \(\rho\)：像素 1 为 (0, 3)，像素 2 为 (2, 1)，像素 3 为 (0, 3)。平滑费 \(\lambda|d_i-d_{i+1}|\)。求 \(\lambda=0.2\) 和 \(\lambda=1\) 时的最优解。`, s: [$`逐像素最小：\((0,1,0)\)，数据 1，跳变 2 次：\(E=1+2\lambda\)`, $`全 0：数据 2，跳变 0 次：\(E=2\)`, $`\(\lambda=0.2\)：1.4 对 2；\(\lambda=1\)：3 对 2`], a: $`\(\lambda=0.2\) 选 (0,1,0)，\(\lambda=1\) 选 (0,0,0)。分界是 \(\lambda=0.5\)。中间的像素可能是噪声，也可能是细杆，能量分不清` },
+      { en: $`A voxel currently stores \(F=0.03,\ W=4\). A new depth map measures \(d=-0.02\) with weight 1. What are the updated values? What if a further measurement \(d=0.5\) with weight 1 follows, with \(\mu=0.1\)?`, q: $`体素已有 \(F=0.03,\ W=4\)。新深度图测到 \(d=-0.02\)，权重 1。更新后是多少？再来一张 \(d=0.5\)，\(\mu=0.1\)，权重 1 呢？`, s: [$`\(F=(4\cdot0.03-0.02)/5=0.02,\ W=5\)`, $`第二张截断为 0.1：\(F=(5\cdot0.02+0.1)/6\)`], a: $`先是 0.02，再是 0.0333（\(W=6\)）。截断把离谱的测量限制在 \(\mu\) 以内，作用类似鲁棒代价` },
+      { en: $`Why are the images rectified before stereo matching? Which transformation is used for rectification? Does it change the 3D information?`, q: '为什么双目匹配前要做校正？校正用什么变换？会改变三维信息吗？', s: ['校正后极线水平，搜索只在同一行内进行，视差是一个数', '两台相机各绕自己的光心旋转到平行朝向，用纯旋转的单应（第 9 章）', '光心没动，光线没变，只是换了成像平面'], a: '让匹配变成一维搜索；用两个单应；不改变三维信息，只有重采样带来的轻微模糊' }
     ],
     summary: [
       { t: '视差与深度', d: '误差随距离平方增长', f: 'Z=\\frac{fb}{d},\\quad\\delta Z=\\frac{Z^2}{fb}\\delta d' },
@@ -201,6 +201,10 @@
       { t: 'TV', d: '小差距归零，大差距保留', f: '\\min_u\\int\\tfrac12(u-f)^2+\\lambda|\\nabla u|' },
       { t: '凸提升', d: '选高度变成切一刀，不怕初值', f: '' },
       { t: 'TSDF', d: '加权平均带符号距离，零线是表面', f: 'F\\leftarrow\\frac{WF+w_kd_k}{W+w_k}' }
+    ],
+    read: [
+      { b: 'z', s: '第 12 章、第 13 章', t: '深度估计（双目匹配）和三维重建（深度图融合、表面表示）。' },
+      { b: 'm', s: '第 11 章 11.5 节', t: '极线校正和稠密匹配的简明流程。' }
     ]
   });
 })();

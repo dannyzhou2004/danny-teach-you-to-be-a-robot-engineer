@@ -52,7 +52,7 @@
         q: '那些复杂的速度项，会不会凭空给手臂加能量？',
         why: ['后面证明控制器稳定，靠的就是这条性质。', '它也是仿真程序的体检：能量账不平，代码就有错。', '日常：过山车只在轨道上换方向，不会自己越跑越快｜工业现场：调试新写的动力学库，第一项测试就是看能量守不守恒'],
         body: R`把速度项写成 \(\mathbf V=\mathbf C(\mathbf q,\dot{\mathbf q})\,\dot{\mathbf q}\)。只要 \(\mathbf C\) 取法合适，\[\dot{\mathbf M}-2\mathbf C\ \text{是反对称矩阵}\]反对称矩阵对任意 \(\mathbf x\) 满足 \(\mathbf x^{\top}\mathbf A\mathbf x=0\)。结果是总能量只由电机和摩擦改变：\[\frac{d}{dt}(K+U)=\dot{\mathbf q}^{\top}(\boldsymbol\tau-\boldsymbol\tau_f)\]右边是输入的<b>功率</b>，\(\mathbf V\) 完全没有出现。<br>画面：手臂断电自由摆动，\(K\) 和 \(U\) 剧烈变化，总和始终是一条水平线；加上摩擦，总和才往下掉。`,
-        bodyS: '两截手臂乱甩，看上去毫无规律，可是<b>总能量一直不变</b>（黑线是平的）。那些"往外甩、往旁边带"的力，只是把能量从一根杆搬到另一根杆，自己一分不添，一分不拿。<br>打开摩擦，黑线才开始往下走。',
+        bodyS: '两截手臂乱甩，看上去毫无规律，可是<b>总能量一直不变</b>（最粗的那条是平的）。那些"往外甩、往旁边带"的力，只是把能量从一根杆搬到另一根杆，自己一分不添，一分不拿。<br>打开摩擦，粗线才开始往下走。',
         one: '速度项只搬运能量，总能量只由电机和摩擦改变。', next: '有了模型，怎样让电脑算出手臂接下来怎么动？',
         hard: R`2R 的一种取法，\(h=m_2l_1r_2s_2\)：\[\mathbf C=\begin{bmatrix}-h\dot\theta_2&-h(\dot\theta_1+\dot\theta_2)\\h\dot\theta_1&0\end{bmatrix},\quad\dot{\mathbf M}=\begin{bmatrix}-2h\dot\theta_2&-h\dot\theta_2\\-h\dot\theta_2&0\end{bmatrix}\]\[\dot{\mathbf M}-2\mathbf C=\begin{bmatrix}0&h(2\dot\theta_1+\dot\theta_2)\\-h(2\dot\theta_1+\dot\theta_2)&0\end{bmatrix}\]能量：\(\dot K=\dot{\mathbf q}^{\top}\mathbf M\ddot{\mathbf q}+\tfrac12\dot{\mathbf q}^{\top}\dot{\mathbf M}\dot{\mathbf q}\)，代入 \(\mathbf M\ddot{\mathbf q}=\boldsymbol\tau-\boldsymbol\tau_f-\mathbf C\dot{\mathbf q}-\mathbf G\)，\(\mathbf C\) 与 \(\dot{\mathbf M}\) 合成上面的反对称矩阵，消失；\(-\dot{\mathbf q}^{\top}\mathbf G=-\dot U\)，移项即得。`,
         scene: '2d', view: { x: [0, 1], y: [0, 1], free: true },
@@ -61,7 +61,7 @@
         draw(g, s, t) {
           const Tm = 8, h = .005, key = s.q1 + '|' + s.fr; if (s.key !== key) { s.key = key; let x = [rad(s.q1), 1, 0, 0]; s.S = []; for (let i = 0; i <= Tm / h; i++) { if (i % 4 === 0) { const q = x.slice(0, 2), d = x.slice(2), K = s.D.K(q, d), U = s.D.U(q); s.S.push([i * h, K, U, K + U, ...q]); } x = s.D.step(x, (q, d) => scale(d, -s.fr), h); } }
           const u = t % Tm, r = s.S[Math.min(s.S.length - 1, Math.floor(u / (h * 4)))], p = g.panel(0, 0, 1, .55, { x: [-1.7, 1.7], y: [-.98, .98], free: false, frame: false }), q = [r[4], r[5]]; s.r = r; const tail = s.S.filter(z => z[0] <= u && z[0] > u - .8).map(z => L.fk([z[4], z[5]], la)[2]); if (tail.length > 1) p.path(tail, { c: 'red', w: 2, a: .4 }); L.arm(p, q, la, { c: ['blue', 'teal'], w: 13 });
-          const z = L.scope(g, 0, .59, 1, 1, { title: '能量（J）；蓝：动能 K，绿：势能 U，黑：合计', x: [0, Tm], y: [-28, 48], xt: [2, 4, 6], yt: [-20, 20, 40], xl: 't', cs: [{ P: s.S.map(z => [z[0], z[1]]), c: 'blue' }, { P: s.S.map(z => [z[0], z[2]]), c: 'green' }, { P: s.S.map(z => [z[0], z[3]]), c: 'ink', w: 3.5 }] }); z.line(u, -28, u, 48, { c: 'purple', dash: true });
+          const z = L.scope(g, 0, .59, 1, 1, { title: '能量（J）；蓝：动能 K，绿：势能 U，粗线：合计', x: [0, Tm], y: [-28, 48], xt: [2, 4, 6], yt: [-20, 20, 40], xl: 't', cs: [{ P: s.S.map(z => [z[0], z[1]]), c: 'blue' }, { P: s.S.map(z => [z[0], z[2]]), c: 'green' }, { P: s.S.map(z => [z[0], z[3]]), c: 'ink', w: 3.5 }] }); z.line(u, -28, u, 48, { c: 'purple', dash: true });
         },
         info: s => s.r ? `K = ${fmt(s.r[1], 1)}　U = ${fmt(s.r[2], 1)}　K + U = <b>${fmt(s.r[3], 2)}</b> J` : ''
       },
@@ -70,7 +70,7 @@
         g: { q: R`电机只输出 \(\mathbf G(\mathbf q)\)，正好抵消重力，除此之外什么也不做。推一下手臂，它会怎样（没有摩擦）？`, o: ['马上停住，保持在新的姿势', '自己慢慢弹回原来的位置', '像在太空里一样一直漂下去'], a: 2, why: '重力被抵消，又没有摩擦，就没有东西让它停下来。抵消重力不等于位置控制，想停住还需要反馈，下一章会讲。' },
         why: ['控制器先在电脑里试，不会撞坏真机。', '给出力矩，算出每一刻的角度，就是仿真器做的事。', '日常：赛车游戏每一帧都在算车的下一个位置｜工业现场：数字孪生和强化学习训练，一秒要算成千上万步'],
         q: '已知电机力矩，怎样预测手臂怎么动？',
-        body: R`两个方向的问题：<br>· <b>逆动力学</b>：已知运动求力矩，前两章在做；<br>· <b>正向动力学</b>（forward dynamics）：已知力矩求加速度，\[\ddot{\mathbf q}=\mathbf M^{-1}(\mathbf q)\left[\boldsymbol\tau-\mathbf V-\mathbf G-\boldsymbol\tau_f\right]\]然后反复三步：<br>① 用现在的 \(\mathbf q,\dot{\mathbf q}\) 算 \(\ddot{\mathbf q}\)；<br>② \(\dot{\mathbf q}\leftarrow\dot{\mathbf q}+\ddot{\mathbf q}\,\Delta t\)；<br>③ \(\mathbf q\leftarrow\mathbf q+\dot{\mathbf q}\,\Delta t\)。<br>画面就是这样实时算出来的。下方方框图：力矩进去，积分两次，角度出来，再回到起点。`,
+        body: R`两个方向的问题：<br>· <b>逆动力学</b>：已知运动求力矩，前两章在做；<br>· <b>正向动力学</b>（forward dynamics）：已知力矩求加速度，\[\ddot{\mathbf q}=\mathbf M^{-1}(\mathbf q)\left[\boldsymbol\tau-\mathbf V-\mathbf G-\boldsymbol\tau_f\right]\]然后反复三步：<br>① 用现在的 \(\mathbf q,\dot{\mathbf q}\) 算 \(\ddot{\mathbf q}\)；<br>② \(\dot{\mathbf q}\leftarrow\dot{\mathbf q}+\ddot{\mathbf q}\,\Delta t\)；<br>③ \(\mathbf q\leftarrow\mathbf q+\dot{\mathbf q}\,\Delta t\)。<br>这样先更新速度、角度用<b>新</b>速度，叫<b>半隐式欧拉</b>；角度改用这一步开始时的<b>旧</b>速度，叫<b>显式欧拉</b>。例：静止起步，\(\ddot q=2\)，\(\Delta t=0.1\) s，两步后半隐式得 \(q=0.06\)，显式得 0.02，真值 0.04。<br>画面按这个循环实时算，每一小步换用下一步要讲的 RK4。下方方框图：力矩进去，积分两次，角度出来，再回到起点。`,
         bodyS: '翻页动画：根据这一页的<b>位置和速度</b>，算出下一页该画在哪，一页接一页，手臂就动起来了。<br>三种电机指令试一遍：断电就垂下来乱甩；只抵消重力就像在太空里漂；给固定的力矩就一直加速。都没有人管"要停在哪"。',
         one: '由力矩算加速度，积分两次得角度，循环往复。', next: '每一步取多长合适？取大了会怎样？',
         ex: { q: R`均匀杆 2R，\(\theta=(0^\circ,90^\circ)\) 静止，力矩 \((20,\,0)\) N·m。求加速度。（\(\mathbf M=\begin{bmatrix}0.857&0.107\\0.107&0.107\end{bmatrix}\)，\(\mathbf G=(17.17,\,0)\)）`, s: [R`右边 \(=(2.83,\ 0)\)`, R`第 2 行：\(\ddot\theta_1+\ddot\theta_2=0\)`, R`第 1 行：\((0.857-0.107)\ddot\theta_1=2.83\)`], a: R`\(\ddot\theta=(3.78,\,-3.78)\) rad/s²：前臂朝向瞬间不变` },
@@ -87,18 +87,18 @@
         sec: 'B 仿真', title: '步长太大，仿真会"凭空加速"',
         why: ['仿真是一步步近似，每一步都有误差，误差会累积。', '选错方法或步长，会得到看似合理却完全错误的结果。', '日常：下楼梯一步跨太大容易踩空｜工业现场：控制器在仿真里"发散"，先别怪控制器，把步长减半再试一次'],
         q: '积分的步长取多大，结果才可信？',
-        body: R`最简单的<b>欧拉法</b>：假设这一小步内速度不变。摆在弯道上，每一步都沿切线冲出去一点，能量越积越多。<br><b>四阶龙格–库塔</b>（RK4）：一步之内试探四个点，再加权平均，误差大约与 \(\Delta t^4\) 成比例，步长减半，误差降到约十六分之一；欧拉法只降到一半。<br>三个判断方法：① 步长减半，结果应当几乎不变；② 没有摩擦和电机时，总能量应当不变；③ 步长要远小于系统最快的振动周期。`,
+        body: R`最简单的<b>显式欧拉法</b>：角度和速度都用这一步开始时的值更新。摆在弯道上，每一步沿切线冲出去一点，能量越积越多；上一步的半隐式只换了顺序，步长不大时能量只在真值附近摆动。<br><b>四阶龙格–库塔</b>（RK4）：一步之内试探四个点，再加权平均，误差大约与 \(\Delta t^4\) 成比例，步长减半，误差降到约十六分之一；欧拉法只降到一半。<br>三个判断方法：① 步长减半，结果应当几乎不变；② 没有摩擦和电机时，总能量应当不变；③ 步长要远小于系统最快的振动周期。`,
         bodyS: '闭着眼走弯道：每走几步才睁眼看一次。看得勤，就能贴着弯道走；看得少，每次都<b>冲出去一点</b>，越跑越偏。<br>橙色手臂用简单办法算，步子一大，竟然越荡越高，像有人在推它。蓝色手臂换了聪明的算法，同样的步子还是准的。',
         one: '步长减半结果不变，才算可信。', next: '回到真实任务：手碰到东西时，它"有多重"？',
-        ex: { q: R`一关节 \(I=0.5\)，重力矩 5 N·m（近似不变），电机 6 N·m，从静止开始，\(\Delta t=0.1\) s。用欧拉法走两步。`, s: [R`\(\ddot\theta=(6-5)/0.5=2\)；每一步里，角度和速度都用这一步开始时的值来更新`, R`第 1 步：\(\theta=0+0\times0.1=0\)，\(\dot\theta=0.2\)`, R`第 2 步：\(\theta=0+0.2\times0.1=0.02\)，\(\dot\theta=0.4\)`], a: R`\(\theta=0.02\) rad；真实值 \(\tfrac12\times2\times0.2^2=0.04\) rad，差一半，说明步长太粗` },
+        ex: { q: R`一关节 \(I=0.5\)，重力矩 5 N·m（近似不变），电机 6 N·m，从静止开始，\(\Delta t=0.1\) s。用显式欧拉法走两步。`, s: [R`\(\ddot\theta=(6-5)/0.5=2\)；每一步里，角度和速度都用这一步开始时的值来更新`, R`第 1 步：\(\theta=0+0\times0.1=0\)，\(\dot\theta=0.2\)`, R`第 2 步：\(\theta=0+0.2\times0.1=0.02\)，\(\dot\theta=0.4\)`], a: R`\(\theta=0.02\) rad；真实值 \(\tfrac12\times2\times0.2^2=0.04\) rad，差一半，说明步长太粗（半隐式会得 0.06，偏大同样多）` },
         scene: '2d', view: { x: [0, 1], y: [0, 1], free: true },
         knobs: [{ k: 'h', label: R`步长 \(\Delta t\)（s）`, min: .005, max: .12, step: .005, val: .04, fmt: v => fmt(v, 3) }],
         draw(g, s, t) {
           const Tm = 6, w2 = 1.5 * G / .6, f = x => [x[1], -w2 * c(x[0])], x0 = [-.4, 0]; if (s.k !== s.h) { s.k = s.h; const run = (h, m) => { let x = x0; const P = [[0, x[0]]]; for (let i = 1; i <= Tm / h; i++) { x = m ? LA.rk4(f, x, h) : add(x, f(x), h); P.push([i * h, x[0]]); } return P; }; s.E = run(s.h, 0); s.R = run(s.h, 1); s.Z = s.Z || run(.002, 1); }
-          const u = t % Tm, at = P => P[Math.min(P.length - 1, Math.floor(u / (P[1][0] - P[0][0])))][1], p = g.panel(0, 0, 1, .5, { x: [-1.4, 1.4], y: [-.78, .7], free: false, frame: false }); L.arm(p, [at(s.E)], [.6], { x: -.7, c: 'orange', w: 14 }); L.arm(p, [at(s.R)], [.6], { x: .7, c: 'blue', w: 14 }); p.text(-.7, .5, '欧拉法', { c: 'orange', bold: 1, dy: -22 }); p.text(.7, .5, 'RK4', { c: 'blue', bold: 1, dy: -22 });
-          const Q = P => P.map(p => [p[0], D(p[1])]), z = L.scope(g, 0, .54, 1, 1, { title: '角度（°）；灰粗线：准确结果，橙：欧拉，蓝：RK4', x: [0, Tm], y: [-260, 120], xt: [1, 2, 3, 4, 5], yt: [-180, -90, 90], xl: 't', cs: [{ P: Q(s.Z), c: 'gray', w: 8, a: .35 }, { P: Q(s.E), c: 'orange', w: 2.5 }, { P: Q(s.R), c: 'blue', w: 2.5 }] }); z.line(u, -260, u, 120, { c: 'purple', dash: true }); s.e = [Math.max(...s.E.map(p => p[1])), Math.max(...s.R.map(p => p[1]))];
+          const u = t % Tm, at = P => P[Math.min(P.length - 1, Math.floor(u / (P[1][0] - P[0][0])))][1], p = g.panel(0, 0, 1, .5, { x: [-1.4, 1.4], y: [-.78, .7], free: false, frame: false }); L.arm(p, [at(s.E)], [.6], { x: -.7, c: 'orange', w: 14 }); L.arm(p, [at(s.R)], [.6], { x: .7, c: 'blue', w: 14 }); p.text(-.7, .5, '显式欧拉', { c: 'orange', bold: 1, dy: -22 }); p.text(.7, .5, 'RK4', { c: 'blue', bold: 1, dy: -22 });
+          const Q = P => P.map(p => [p[0], D(p[1])]), z = L.scope(g, 0, .54, 1, 1, { title: '角度（°）；灰粗线：准确结果，橙：显式欧拉，蓝：RK4', x: [0, Tm], y: [-260, 120], xt: [1, 2, 3, 4, 5], yt: [-180, -90, 90], xl: 't', cs: [{ P: Q(s.Z), c: 'gray', w: 8, a: .35 }, { P: Q(s.E), c: 'orange', w: 2.5 }, { P: Q(s.R), c: 'blue', w: 2.5 }] }); z.line(u, -260, u, 120, { c: 'purple', dash: true }); s.e = [Math.max(...s.E.map(p => p[1])), Math.max(...s.R.map(p => p[1]))];
         },
-        info: s => s.e ? `起点 −23°，没有摩擦，之后不该超过它。最高摆到：欧拉 <b class="${D(s.e[0]) > -20 ? 'no' : 'ok'}">${fmt(D(s.e[0]), 0)}°</b>，RK4 <b class="ok">${fmt(D(s.e[1]), 0)}°</b>` : ''
+        info: s => s.e ? `起点 −23°，没有摩擦，之后不该超过它。最高摆到：显式欧拉 <b class="${D(s.e[0]) > -20 ? 'no' : 'ok'}">${fmt(D(s.e[0]), 0)}°</b>，RK4 <b class="ok">${fmt(D(s.e[1]), 0)}°</b>` : ''
       },
       {
         sec: 'B 仿真', title: '在手上看：推它一下，它往哪动',
@@ -205,10 +205,10 @@
       { q: '手沿直线从起点走到终点，下面哪个不是笛卡尔轨迹的隐患？', o: ['中间点超出工作空间', '奇异处关节速度过大', '两端手肘构型不同', '手的路线变成弧线'], a: 3, e: '笛卡尔轨迹的手本来就沿直线走；走弧线是关节空间插值的特点。' }
     ],
     drills: [
-      { q: R`关节从静止的 \(-10^\circ\) 到静止的 \(50^\circ\)，用三次多项式。限制：速度 \(45^\circ/s\)，加速度 \(80^\circ/s^2\)。求最短时间和多项式。`, s: [R`速度：\(1.5\times60/T\le45\Rightarrow T\ge2\)`, R`加速度：\(6\times60/T^2\le80\Rightarrow T\ge\sqrt{4.5}=2.12\)`, R`取大的 \(T=2.12\) s，\(T^2=4.5,\ T^3=9.55\)`, R`\(a_2=180/4.5=40\)，\(a_3=-120/9.55=-12.6\)`], a: R`\(T=2.12\) s，\(q=-10+40t^2-12.6t^3\)（加速度起决定作用）` },
-      { q: R`移动关节走 0.6 m，限时 1.5 s，加速度 1.5 m/s²，用梯形速度。求 \(t_b,\ V\)，写出 \(t=1\) s 时的位置。`, s: [R`\(4\Delta/T^2=1.07\le1.5\)，可行`, R`\(t_b=0.75-\frac{\sqrt{1.5^2\cdot1.5^2-4\cdot1.5\cdot0.6}}{3}=0.75-\frac{1.2093}{3}=0.347\)`, R`\(V=1.5\times0.347=0.520\)`, R`\(t=1\) 在匀速段：\(d=V(t-t_b/2)=0.520\times0.827\)`], a: R`\(t_b=0.347\) s，\(V=0.52\) m/s，\(d(1)=0.43\) m` },
-      { q: R`质量集中在杆端的 2R 臂，\(m_1=4,\ m_2=1\) kg，水平面内，\(\theta_2=90^\circ\)，静止。手上要沿前臂方向产生 2 m/s² 的加速度，手上等效要多大力？\(\theta_2=20^\circ\) 时呢？`, s: [R`\(M_x=m_2+m_1/s_2^2\)`, R`\(90^\circ\)：\(5\) kg；\(20^\circ\)：\(s_2^2=0.117\)，\(1+34.2=35.2\) kg`], a: '10 N 和约 70 N。越接近伸直，沿前臂方向越"重"' },
-      { q: R`证明：断电且无摩擦时，2R 臂的总能量不变。`, s: [R`\(\dot K=\dot{\mathbf q}^{\top}\mathbf M\ddot{\mathbf q}+\tfrac12\dot{\mathbf q}^{\top}\dot{\mathbf M}\dot{\mathbf q}\)，\(\dot U=\dot{\mathbf q}^{\top}\mathbf G\)`, R`代入 \(\mathbf M\ddot{\mathbf q}=-\mathbf C\dot{\mathbf q}-\mathbf G\)`, R`\(\dot K+\dot U=\tfrac12\dot{\mathbf q}^{\top}(\dot{\mathbf M}-2\mathbf C)\dot{\mathbf q}\)`], a: R`\(\dot{\mathbf M}-2\mathbf C\) 反对称，所以上式恒为 0，\(K+U\) 为常数` }
+      { en: R`A joint moves from rest at \(-10^\circ\) to rest at \(50^\circ\) using a cubic polynomial. Limits: velocity \(45^\circ/s\), acceleration \(80^\circ/s^2\). Determine the minimum time and the polynomial.`, q: R`关节从静止的 \(-10^\circ\) 到静止的 \(50^\circ\)，用三次多项式。限制：速度 \(45^\circ/s\)，加速度 \(80^\circ/s^2\)。求最短时间和多项式。`, s: [R`速度：\(1.5\times60/T\le45\Rightarrow T\ge2\)`, R`加速度：\(6\times60/T^2\le80\Rightarrow T\ge\sqrt{4.5}=2.12\)`, R`取大的 \(T=2.12\) s，\(T^2=4.5,\ T^3=9.55\)`, R`\(a_2=180/4.5=40\)，\(a_3=-120/9.55=-12.6\)`], a: R`\(T=2.12\) s，\(q=-10+40t^2-12.6t^3\)（加速度起决定作用）` },
+      { en: R`A prismatic joint travels 0.6 m within 1.5 s with an acceleration of 1.5 m/s², using a trapezoidal velocity profile. Compute \(t_b\) and \(V\), and give the position at \(t=1\) s.`, q: R`移动关节走 0.6 m，限时 1.5 s，加速度 1.5 m/s²，用梯形速度。求 \(t_b,\ V\)，写出 \(t=1\) s 时的位置。`, s: [R`\(4\Delta/T^2=1.07\le1.5\)，可行`, R`\(t_b=0.75-\frac{\sqrt{1.5^2\cdot1.5^2-4\cdot1.5\cdot0.6}}{3}=0.75-\frac{1.2093}{3}=0.347\)`, R`\(V=1.5\times0.347=0.520\)`, R`\(t=1\) 在匀速段：\(d=V(t-t_b/2)=0.520\times0.827\)`], a: R`\(t_b=0.347\) s，\(V=0.52\) m/s，\(d(1)=0.43\) m` },
+      { en: R`2R arm with the masses concentrated at the link ends, \(m_1=4,\ m_2=1\) kg, moving in a horizontal plane, \(\theta_2=90^\circ\), at rest. An acceleration of 2 m/s² is to be produced at the hand along the direction of the forearm. Which equivalent force is needed at the hand? And for \(\theta_2=20^\circ\)?`, q: R`质量集中在杆端的 2R 臂，\(m_1=4,\ m_2=1\) kg，水平面内，\(\theta_2=90^\circ\)，静止。手上要沿前臂方向产生 2 m/s² 的加速度，手上等效要多大力？\(\theta_2=20^\circ\) 时呢？`, s: [R`\(M_x=m_2+m_1/s_2^2\)`, R`\(90^\circ\)：\(5\) kg；\(20^\circ\)：\(s_2^2=0.117\)，\(1+34.2=35.2\) kg`], a: '10 N 和约 70 N。越接近伸直，沿前臂方向越"重"' },
+      { en: R`Show that the total energy of a 2R arm is constant when the power is switched off and there is no friction.`, q: R`证明：断电且无摩擦时，2R 臂的总能量不变。`, s: [R`\(\dot K=\dot{\mathbf q}^{\top}\mathbf M\ddot{\mathbf q}+\tfrac12\dot{\mathbf q}^{\top}\dot{\mathbf M}\dot{\mathbf q}\)，\(\dot U=\dot{\mathbf q}^{\top}\mathbf G\)`, R`代入 \(\mathbf M\ddot{\mathbf q}=-\mathbf C\dot{\mathbf q}-\mathbf G\)`, R`\(\dot K+\dot U=\tfrac12\dot{\mathbf q}^{\top}(\dot{\mathbf M}-2\mathbf C)\dot{\mathbf q}\)`], a: R`\(\dot{\mathbf M}-2\mathbf C\) 反对称，所以上式恒为 0，\(K+U\) 为常数` }
     ],
     summary: [
       { t: '完整模型', d: '惯性 + 速度项 + 重力 + 摩擦', f: R`\boldsymbol\tau=\mathbf M\ddot{\mathbf q}+\mathbf V+\mathbf G+\boldsymbol\tau_f` },
@@ -217,6 +217,10 @@
       { t: '手上的等效质量', d: '各方向轻重不同，奇异方向无穷重', f: R`\mathbf M_x=\mathbf J^{-\top}\mathbf M\,\mathbf J^{-1}` },
       { t: '三次多项式', d: '峰值速度 1.5Δ/T，峰值加速度 6Δ/T²', f: R`q=q_0+\frac{3\Delta}{T^2}t^2-\frac{2\Delta}{T^3}t^3` },
       { t: '抛物线过渡', d: '梯形速度，加速度有下限', f: R`\Delta=V(T-t_b),\ \ a\ge4\Delta/T^2` }
+    ],
+    read: [
+      { b: 'craig', s: '第 6、7 章', t: '读动力学方程的结构与摩擦，再读轨迹生成' },
+      { b: 'mr', s: '第 8 章 8.5、8.9 节；第 9 章 9.2、9.3 节', t: '读正向动力学、摩擦、点到点与经过点轨迹' }
     ]
   });
 })();

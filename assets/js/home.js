@@ -26,7 +26,7 @@
       <p class="facts">${SEM[c.sem]}学期 · ${c.sws} SWS · ${esc(c.exam)} · ${esc(c.lang)}</p>
       ${d ? `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div><p class="barl">${d.chapters.length} 章 · 已完成 ${p.done.length} 章（${pct}%）</p>
       <details class="chs"><summary>章节目录</summary><ol>${d.chapters.map((x, i) => `<li><a href="${url(c)}#ch${i + 1}"${p.done.includes(i + 1) ? ' class="done"' : ''}>${i + 1} ${esc(x.title)}</a></li>`).join('')}</ol></details>` : ''}
-      <a class="go" href="${url(c)}${last ? '#ch' + last : ''}"><span>${last ? `${last > L ? '接着学' : '继续'}第 ${last} 章${at ? ` · 第 ${at} 步` : ''}` : '从第 1 章开始'}</span><span aria-hidden="true">→</span></a></article>`;
+      <a class="go" href="${url(c)}${last ? '#ch' + last : ''}"><span>${last ? `${last > L ? '接着学' : '继续'}第 ${last} 章${at ? ` · 第 ${at} 步` : ''}` : '从第 1 章开始'}</span><span aria-hidden="true">→</span></a>${d ? `<p class="xl"><a href="exam.html?c=${c.id}">考前公式表</a>${/笔试/.test(d.exam) ? `<a href="exam.html?c=${c.id}#mock">模拟考</a>` : ''}</p>` : ''}</article>`;
   }
   const EL = K.courses.filter(c => c.areas), more = {};
   const wip = c => { const in_ = `<b>${esc(c.t)}</b><small>${c.code}${c.ects ? ` · ${c.ects} 学分` : ''}${c.areas.length > 1 ? ` · ${c.areas.split('').join('、')} 两区都列` : ''}<br>${esc(c.en)}</small>${c.why ? `<small class="why">建议先做：${esc(c.why)}</small>` : ''}${c.mark === 'x' ? '<small class="why">只在规章附件里，2026/27 在线目录没有</small>' : ''}`; return c.status === 'ready' ? `<a class="wip open" id="${c.id}" style="--c:${c.color || 'var(--blue)'}" href="${url(c)}">${in_}</a>` : `<div class="wip">${in_}</div>`; };

@@ -173,10 +173,10 @@
       { q: 'LSD-SLAM 的地图叫"半稠密"，因为？', o: ['只保存一半的关键帧', '只给有梯度的像素估深度', '分辨率降了一半', '一半用特征点，一半用像素'], a: 1, e: '没有梯度的地方，沿极线搜索时处处一样，深度定不出来，所以跳过。' }
     ],
     drills: [
-      { q: $`写出直接法图像对齐的一轮高斯–牛顿，并说明每个量的大小（n 个像素）。`, s: [$`对每个像素：\(\mathbf X'=e^{\hat{\boldsymbol\xi}}D_1(\mathbf x)\mathbf x\)，\(r=I_2(\pi(\mathbf X'))-I_1(\mathbf x)\)（1 个数）`, $`\(\mathbf J=\nabla I_2^{\top}\,\partial\pi/\partial\boldsymbol\xi\)：(1×2)(2×6) = 1×6`, $`累加 \(\mathbf A=\sum\mathbf J^{\top}\mathbf J\)（6×6），\(\mathbf b=\sum\mathbf J^{\top}r\)（6×1）`, $`解 \(\mathbf A\boldsymbol\Delta=-\mathbf b\)，更新 \(g\leftarrow e^{\hat{\boldsymbol\Delta}}g\)`], a: '和像素数无关，每轮只解一个 6×6 的方程组；n 只影响累加的时间，而且容易并行' },
-      { q: $`点在相机坐标 \((0,0,4)\)，像点处梯度 \((8,-4)\)。求 1×6 雅可比。`, s: [$`\(x=y=0,\ 1/Z=0.25\)`, $`第 1 行：\((0.25,0,0,0,1,0)\)；第 2 行：\((0,0.25,0,-1,0,0)\)`, $`\(8\times\) 第 1 行 \(-4\times\) 第 2 行`], a: $`\((2,\ -1,\ 0,\ 4,\ 8,\ 0)\)。图像中心的点对前后移动和歪头完全不敏感` },
-      { q: $`逆深度先验 \(0.5\pm0.2\)，连续两次测量 \(0.3\pm0.2\) 和 \(0.25\pm0.1414\)（方差 0.02）。求最终估计。`, s: [$`第一次：方差相同，\(d=0.4\)，\(\sigma^2=0.04\cdot0.04/0.08=0.02\)`, $`第二次：方差又相同（都是 0.02），\(d=(0.4+0.25)/2=0.325\)，\(\sigma^2=0.01\)`], a: '0.325 ± 0.1，深度约 3.08 m。融合顺序不影响结果，因为信息量是相加的' },
-      { q: '比较：走廊（白墙、少纹理、光照稳定）和户外快速摇晃的手持视频（光照变化大、帧间位移大）。分别适合直接法还是间接法？说明理由。', s: ['走廊：角点少，但门框、墙角线有梯度；光照稳定，满足亮度恒定', '手持视频：位移大超出收敛域，自动曝光破坏亮度恒定；特征描述子对亮度变化和大位移不敏感'], a: '走廊用直接法，手持视频用间接法。也有混合做法：直接法跟踪，特征点做重定位和闭环' }
+      { en: $`State one Gauss–Newton iteration of direct image alignment, and give the size of every quantity (n pixels).`, q: $`写出直接法图像对齐的一轮高斯–牛顿，并说明每个量的大小（n 个像素）。`, s: [$`对每个像素：\(\mathbf X'=e^{\hat{\boldsymbol\xi}}D_1(\mathbf x)\mathbf x\)，\(r=I_2(\pi(\mathbf X'))-I_1(\mathbf x)\)（1 个数）`, $`\(\mathbf J=\nabla I_2^{\top}\,\partial\pi/\partial\boldsymbol\xi\)：(1×2)(2×6) = 1×6`, $`累加 \(\mathbf A=\sum\mathbf J^{\top}\mathbf J\)（6×6），\(\mathbf b=\sum\mathbf J^{\top}r\)（6×1）`, $`解 \(\mathbf A\boldsymbol\Delta=-\mathbf b\)，更新 \(g\leftarrow e^{\hat{\boldsymbol\Delta}}g\)`], a: '和像素数无关，每轮只解一个 6×6 的方程组；n 只影响累加的时间，而且容易并行' },
+      { en: $`A point has camera coordinates \((0,0,4)\), and the image gradient at its projection is \((8,-4)\). Compute the 1×6 Jacobian.`, q: $`点在相机坐标 \((0,0,4)\)，像点处梯度 \((8,-4)\)。求 1×6 雅可比。`, s: [$`\(x=y=0,\ 1/Z=0.25\)`, $`第 1 行：\((0.25,0,0,0,1,0)\)；第 2 行：\((0,0.25,0,-1,0,0)\)`, $`\(8\times\) 第 1 行 \(-4\times\) 第 2 行`], a: $`\((2,\ -1,\ 0,\ 4,\ 8,\ 0)\)。图像中心的点对前后移动和歪头完全不敏感` },
+      { en: $`The inverse depth prior is \(0.5\pm0.2\), followed by two measurements \(0.3\pm0.2\) and \(0.25\pm0.1414\) (variance 0.02). Compute the final estimate.`, q: $`逆深度先验 \(0.5\pm0.2\)，连续两次测量 \(0.3\pm0.2\) 和 \(0.25\pm0.1414\)（方差 0.02）。求最终估计。`, s: [$`第一次：方差相同，\(d=0.4\)，\(\sigma^2=0.04\cdot0.04/0.08=0.02\)`, $`第二次：方差又相同（都是 0.02），\(d=(0.4+0.25)/2=0.325\)，\(\sigma^2=0.01\)`], a: '0.325 ± 0.1，深度约 3.08 m。融合顺序不影响结果，因为信息量是相加的' },
+      { en: $`Compare: a corridor (white walls, little texture, stable lighting) and a handheld outdoor video with fast shaking (strong lighting changes, large inter-frame motion). Is a direct or an indirect method better suited to each? Justify your answer.`, q: '比较：走廊（白墙、少纹理、光照稳定）和户外快速摇晃的手持视频（光照变化大、帧间位移大）。分别适合直接法还是间接法？说明理由。', s: ['走廊：角点少，但门框、墙角线有梯度；光照稳定，满足亮度恒定', '手持视频：位移大超出收敛域，自动曝光破坏亮度恒定；特征描述子对亮度变化和大位移不敏感'], a: '走廊用直接法，手持视频用间接法。也有混合做法：直接法跟踪，特征点做重定位和闭环' }
     ],
     summary: [
       { t: '光度误差', d: '反投影、搬运、投影、比亮度', f: 'E(\\boldsymbol\\xi)=\\sum[I_2(w(\\mathbf x,\\boldsymbol\\xi))-I_1(\\mathbf x)]^2' },
@@ -185,6 +185,10 @@
       { t: '鲁棒权重', d: '残差大的像素自动打折', f: 'w=\\frac{\\nu+1}{\\nu+(r/\\sigma)^2}' },
       { t: '逆深度融合', d: '按方差加权，信息量相加', f: '\\frac1{\\sigma^2}=\\frac1{\\sigma_1^2}+\\frac1{\\sigma_2^2}' },
       { t: '闭环', d: '单目用 Sim(3)，尺度一起摊平', f: '\\mathbf X\'=s\\mathbf R\\mathbf X+\\mathbf T' }
+    ],
+    read: [
+      { b: 'z', s: '第 9 章、第 11 章', t: '先读运动估计里的直接对齐，再读由运动恢复结构与 SLAM。' },
+      { b: 'm', s: '第 4 章 4.3.1 节', t: '小基线下的亮度恒定假设，直接法的出发点。' }
     ]
   });
 })();

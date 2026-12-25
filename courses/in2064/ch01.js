@@ -217,9 +217,9 @@
       { q: '关于独立，哪句话正确？', o: ['相关系数算出来是 0 的两个量互相独立', '两个独立的量，相关系数等于 0', '给定 Z 时条件独立的两个量，拿掉条件 Z 之后照样独立', '样本很少时，原因和结果就相互独立'], a: 1, e: '独立能推出不相关（要求方差有限且不为 0，否则相关系数没有定义），反过来不行。条件独立和独立互相都推不出来：两个传感器测同一距离就是例子。' }
     ],
     drills: [
-      { q: R`工厂有三台机器，产量占比 A 50%、B 30%、C 20%，次品率分别为 1%、2%、5%。随机抽到一个次品，它来自 C 的概率是多少？`, s: [R`用求和规则算证据：\(p(\text{次})=0.5\times0.01+0.3\times0.02+0.2\times0.05\)`, R`\(=0.005+0.006+0.010=0.021\)`, R`贝叶斯公式：\(p(\text{C}\mid\text{次})=\frac{0.010}{0.021}\)`], a: R`约 0.476。C 只生产 20% 的零件，却贡献了将近一半的次品` },
-      { q: R`\(X\) 取 −1、0、1，概率各 \(\tfrac13\)，令 \(Y=X^2\)。(a) 求 \(\operatorname{Cov}[X,Y]\)；(b) \(X\) 和 \(Y\) 独立吗？`, s: [R`\(\mathbb E[X]=0\)，\(\mathbb E[Y]=\tfrac23\)`, R`\(\mathbb E[XY]=\mathbb E[X^3]=\tfrac13(-1+0+1)=0\)`, R`\(\operatorname{Cov}[X,Y]=\mathbb E[XY]-\mathbb E[X]\,\mathbb E[Y]=0-0=0\)`, R`检查独立：\(p(X=0,Y=0)=\tfrac13\)，而 \(p(X=0)\,p(Y=0)=\tfrac13\cdot\tfrac13=\tfrac19\)，不相等`], a: '协方差为 0，但不独立。这是"不相关 ≠ 独立"的标准反例' },
-      { q: R`两个独立传感器测同一距离，误差方差分别是 \(\sigma_1^2=4\)、\(\sigma_2^2=1\)（单位 mm²）。用 \(Z=w X_1+(1-w)X_2\) 融合。\(w\) 取多少时方差最小？最小方差是多少？`, s: [R`独立，所以 \(\operatorname{Var}[Z]=4w^2+(1-w)^2\)`, R`对 \(w\) 求导并令其为 0：\(8w-2(1-w)=0\)`, R`解得 \(10w=2\)，\(w=0.2\)`, R`代回：\(4\times0.04+0.64=0.8\)`], a: R`\(w=0.2\)，最小方差 0.8，比两个传感器单独用都小。噪声小的那个权重更大` }
+      { q: R`工厂有三台机器，产量占比 A 50%、B 30%、C 20%，次品率分别为 1%、2%、5%。随机抽到一个次品，它来自 C 的概率是多少？`, en: R`A factory has three machines that produce 50% (A), 30% (B) and 20% (C) of all parts, with defect rates of 1%, 2% and 5% respectively. A part drawn at random turns out to be defective. What is the probability that it came from C?`, s: [R`用求和规则算证据：\(p(\text{次})=0.5\times0.01+0.3\times0.02+0.2\times0.05\)`, R`\(=0.005+0.006+0.010=0.021\)`, R`贝叶斯公式：\(p(\text{C}\mid\text{次})=\frac{0.010}{0.021}\)`], a: R`约 0.476。C 只生产 20% 的零件，却贡献了将近一半的次品` },
+      { q: R`\(X\) 取 −1、0、1，概率各 \(\tfrac13\)，令 \(Y=X^2\)。(a) 求 \(\operatorname{Cov}[X,Y]\)；(b) \(X\) 和 \(Y\) 独立吗？`, en: R`\(X\) takes the values −1, 0, 1, each with probability \(\tfrac13\). Let \(Y=X^2\). (a) Compute \(\operatorname{Cov}[X,Y]\). (b) Are \(X\) and \(Y\) independent?`, s: [R`\(\mathbb E[X]=0\)，\(\mathbb E[Y]=\tfrac23\)`, R`\(\mathbb E[XY]=\mathbb E[X^3]=\tfrac13(-1+0+1)=0\)`, R`\(\operatorname{Cov}[X,Y]=\mathbb E[XY]-\mathbb E[X]\,\mathbb E[Y]=0-0=0\)`, R`检查独立：\(p(X=0,Y=0)=\tfrac13\)，而 \(p(X=0)\,p(Y=0)=\tfrac13\cdot\tfrac13=\tfrac19\)，不相等`], a: '协方差为 0，但不独立。这是"不相关 ≠ 独立"的标准反例' },
+      { q: R`两个独立传感器测同一距离，误差方差分别是 \(\sigma_1^2=4\)、\(\sigma_2^2=1\)（单位 mm²）。用 \(Z=w X_1+(1-w)X_2\) 融合。\(w\) 取多少时方差最小？最小方差是多少？`, en: R`Two independent sensors measure the same distance, with error variances \(\sigma_1^2=4\) and \(\sigma_2^2=1\) (in mm²). The readings are fused as \(Z=w X_1+(1-w)X_2\). For which \(w\) is the variance minimal, and what is the minimal variance?`, s: [R`独立，所以 \(\operatorname{Var}[Z]=4w^2+(1-w)^2\)`, R`对 \(w\) 求导并令其为 0：\(8w-2(1-w)=0\)`, R`解得 \(10w=2\)，\(w=0.2\)`, R`代回：\(4\times0.04+0.64=0.8\)`], a: R`\(w=0.2\)，最小方差 0.8，比两个传感器单独用都小。噪声小的那个权重更大` }
     ],
     summary: [
       { t: '学习', d: '选模型，用数据挑损失最小的参数', f: R`\hat\theta=\arg\min_\theta\ \text{损失}(\theta)` },
@@ -228,6 +228,10 @@
       { t: '贝叶斯公式', d: '后验 ∝ 似然 × 先验', f: R`p(y|x)=\frac{p(x|y)\,p(y)}{p(x)}` },
       { t: '协方差与独立', d: '独立 ⇒ 不相关，反过来不成立', f: R`p(x,y)=p(x)\,p(y)\Rightarrow\operatorname{Cov}=0` },
       { t: '平均的力量', d: 'N 次独立平均，标准差只降到 1/√N', f: R`\operatorname{Var}[\bar X]=\sigma^2/N` }
+    ],
+    read: [
+      { b: 'bishop', s: '1.2 节、1.5 节', t: '读概率的两条规则、贝叶斯公式，以及怎样用概率做决定' },
+      { b: 'pml1', s: '第 2 章', t: '用更慢的节奏补随机变量、期望和高斯' }
     ]
   });
   void lerp;

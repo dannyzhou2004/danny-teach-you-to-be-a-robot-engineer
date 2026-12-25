@@ -204,10 +204,10 @@
       { q: '2R 臂只有肩关节在加速，手肘被命令保持角度不变。手肘电机的力矩（忽略重力）是？', o: ['一般不为 0，要拖着前臂一起加速', '一定为 0，因为手肘关节没有转动', '一般等于肩关节电机给出的力矩', '无法确定，要看手肘电机的型号'], a: 0, e: R`公式里 \(\tau_2\) 含有 \(\ddot\theta_1\) 和 \(\dot\theta_1^2\) 的项。前臂的运动状态在变，就需要手肘给它力矩。` }
     ],
     drills: [
-      { q: R`均匀杆 3 kg、长 0.8 m，一端铰接，另一端固定 1 kg 的质点。水平位置，\(\ddot\theta=2\) rad/s²。求力矩。`, s: [R`杆：\(\tfrac13\times3\times0.64=0.64\)；质点：\(1\times0.64=0.64\)；合计 1.28 kg·m²`, R`惯性力矩：\(1.28\times2=2.56\)`, R`重力矩：\((3\times0.4+1\times0.8)\times9.81=19.62\)`], a: R`\(22.2\) N·m` },
-      { q: R`2R 臂 \(l=(0.5,0.4)\)，\(\theta=(0^\circ,90^\circ)\)，\(\dot\theta=(2,0)\)，\(\ddot\theta=0\)，不计重力。用递推求手的加速度，写在 {2} 和底座里，并检查。`, s: [R`手肘在 {1}：\((-0.5\times4,\ 0)=(-2,\,0)\)`, R`换到 {2}：\((c_2\cdot(-2),\ -s_2\cdot(-2))=(0,\,2)\)`, R`加前臂的向心：\((-0.4\times4,\,0)\)，得 \((-1.6,\,2)\)`, R`换到底座（转 \(90^\circ\)）：\((-2,\,-1.6)\)`], a: R`底座里 \((-2,-1.6)\) m/s²，正好等于 \(-\omega^2\) 乘手的位置 \((0.5,0.4)\)，指向底座` },
-      { q: '拿到 2R 的力矩公式后，用三种极端情形检查它。', s: [R`静止：\(\tau_2=m_2l_2gc_{12}\)，\(\tau_1=\tau_2+(m_1+m_2)l_1gc_1\)，与第 7 章的 \(\mathbf G\) 一致`, R`\(l_2=0\)：\(\tau_1=(m_1+m_2)(l_1^2\ddot\theta_1+l_1gc_1)\)，变成一根杆挂一个质点`, R`\(\theta_2=0,\ \dot\theta_2=\ddot\theta_2=0\)、无重力：\(\tau_1=[m_1l_1^2+m_2(l_1+l_2)^2]\ddot\theta_1\)`], a: '三种都符合常识。考试写完公式，花一分钟做这种检查，能抓住大部分符号错误' },
-      { q: R`移动关节沿竖直方向带着 6 kg 的手爪，要求以 2 m/s² 向上加速。用递推求推力。若改为向下加速 2 m/s² 呢？`, s: [R`底座取 \(\dot v_0=9.81\)（向上），手爪 \(\dot v=9.81+\ddot d\)`, R`向上：\(f=6\times(9.81+2)\)`, R`向下：\(f=6\times(9.81-2)\)`], a: '向上 70.9 N；向下 46.9 N；静止时 58.9 N' }
+      { en: R`A uniform rod of mass 3 kg and length 0.8 m is hinged at one end; a point mass of 1 kg is fixed at the other end. The rod is horizontal and \(\ddot\theta=2\) rad/s². Compute the torque.`, q: R`均匀杆 3 kg、长 0.8 m，一端铰接，另一端固定 1 kg 的质点。水平位置，\(\ddot\theta=2\) rad/s²。求力矩。`, s: [R`杆：\(\tfrac13\times3\times0.64=0.64\)；质点：\(1\times0.64=0.64\)；合计 1.28 kg·m²`, R`惯性力矩：\(1.28\times2=2.56\)`, R`重力矩：\((3\times0.4+1\times0.8)\times9.81=19.62\)`], a: R`\(22.2\) N·m` },
+      { en: R`2R arm with \(l=(0.5,0.4)\), \(\theta=(0^\circ,90^\circ)\), \(\dot\theta=(2,0)\), \(\ddot\theta=0\), without gravity. Compute the acceleration of the hand recursively, express it in {2} and in the base frame, and check the result.`, q: R`2R 臂 \(l=(0.5,0.4)\)，\(\theta=(0^\circ,90^\circ)\)，\(\dot\theta=(2,0)\)，\(\ddot\theta=0\)，不计重力。用递推求手的加速度，写在 {2} 和底座里，并检查。`, s: [R`手肘在 {1}：\((-0.5\times4,\ 0)=(-2,\,0)\)`, R`换到 {2}：\((c_2\cdot(-2),\ -s_2\cdot(-2))=(0,\,2)\)`, R`加前臂的向心：\((-0.4\times4,\,0)\)，得 \((-1.6,\,2)\)`, R`换到底座（转 \(90^\circ\)）：\((-2,\,-1.6)\)`], a: R`底座里 \((-2,-1.6)\) m/s²，正好等于 \(-\omega^2\) 乘手的位置 \((0.5,0.4)\)，指向底座` },
+      { en: R`You have obtained the torque equations of the 2R arm. Check them using three limiting cases.`, q: '拿到 2R 的力矩公式后，用三种极端情形检查它。', s: [R`静止：\(\tau_2=m_2l_2gc_{12}\)，\(\tau_1=\tau_2+(m_1+m_2)l_1gc_1\)，与第 7 章的 \(\mathbf G\) 一致`, R`\(l_2=0\)：\(\tau_1=(m_1+m_2)(l_1^2\ddot\theta_1+l_1gc_1)\)，变成一根杆挂一个质点`, R`\(\theta_2=0,\ \dot\theta_2=\ddot\theta_2=0\)、无重力：\(\tau_1=[m_1l_1^2+m_2(l_1+l_2)^2]\ddot\theta_1\)`], a: '三种都符合常识。考试写完公式，花一分钟做这种检查，能抓住大部分符号错误' },
+      { en: R`A prismatic joint carries a 6 kg gripper along the vertical direction and is required to accelerate upwards at 2 m/s². Compute the actuator force recursively. What if it accelerates downwards at 2 m/s² instead?`, q: R`移动关节沿竖直方向带着 6 kg 的手爪，要求以 2 m/s² 向上加速。用递推求推力。若改为向下加速 2 m/s² 呢？`, s: [R`底座取 \(\dot v_0=9.81\)（向上），手爪 \(\dot v=9.81+\ddot d\)`, R`向上：\(f=6\times(9.81+2)\)`, R`向下：\(f=6\times(9.81-2)\)`], a: '向上 70.9 N；向下 46.9 N；静止时 58.9 N' }
     ],
     summary: [
       { t: '两条定律', d: '质心移动用牛顿，绕质心转动用欧拉', f: R`\mathbf F=m\dot{\mathbf v}_C,\ \ \mathbf N=\mathbf I\dot{\boldsymbol\omega}+\boldsymbol\omega\times\mathbf I\boldsymbol\omega` },
@@ -216,6 +216,10 @@
       { t: '重力小把戏', d: '底座以 g 向上加速', f: R`{}^{0}\dot{\mathbf v}_0=(0,\,g,\,0)^{\top}` },
       { t: '向内递推', d: '自己的合力 + 外侧传来的力', f: R`\mathbf f_i=\mathbf R\mathbf f_{i+1}+\mathbf F_i` },
       { t: '1R 结果', d: '惯性力矩 + 重力矩', f: R`\tau=(I_C+mr^2)\ddot\theta+mgr\cos\theta` }
+    ],
+    read: [
+      { b: 'craig', s: '第 6 章（按索引查 "Newton-Euler"）', t: '读惯性张量和牛顿–欧拉递推' },
+      { b: 'mr', s: '第 8 章 8.2、8.3 节', t: '读单刚体动力学和递推逆动力学' }
     ]
   });
 })();

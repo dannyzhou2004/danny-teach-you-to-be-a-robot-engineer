@@ -143,10 +143,10 @@
       { q: $`代数误差 \(\|\mathbf M\boldsymbol\pi\|\) 和重投影误差的区别是？`, o: ['两者数值相等，只是记号不同', '重投影误差是线性的，代数误差不是', '重投影误差以像素计，有几何含义', '代数误差只适用于已标定相机'], a: 2, e: '代数误差是方程的余数，解起来线性、快，但每个点的权重不合理。重投影误差是非线性的，需要初值和迭代。' }
     ],
     drills: [
-      { q: $`DLT 解出（未缩放）\(\Pi=\begin{bmatrix}5&0&3&20\\0&5&2&20\\0&0&0.01&0.05\end{bmatrix}\)。求 \(\mathbf K,\mathbf R,\mathbf T\)。`, s: [$`第三行前三个数长度 0.01，整体乘 100：\(\begin{bmatrix}500&0&300&2000\\0&500&200&2000\\0&0&1&5\end{bmatrix}\)`, $`\(\mathbf r_3=(0,0,1)\)，\(o_y=200\)，余 \((0,500,0)\)：\(f_y=500,\ \mathbf r_2=(0,1,0)\)；同理 \(o_x=300,\ f_x=500,\ \mathbf r_1=(1,0,0)\)`, $`\(t_3=5\)，\(t_2=(2000-200\cdot5)/500=2\)，\(t_1=(2000-300\cdot5)/500=1\)`], a: $`\(\mathbf K=\begin{bmatrix}500&0&300\\0&500&200\\0&0&1\end{bmatrix},\ \mathbf R=\mathbf I,\ \mathbf T=(1,2,5)\)` },
-      { q: $`证明：所有标定点都满足 \(Z=0\) 时，DLT 矩阵 \(\mathbf M\) 的核至少是 4 维。`, s: [$`\(\mathbf X=(X,Y,0,1)\)，所以 \(\mathbf M\) 的第 3、7、11 列全是 0：对应 3 个线性无关的核向量（\(\Pi\) 的第 3 列任意取）`, $`真正的 \(\Pi\) 也满足 \(\mathbf M\boldsymbol\pi=\mathbf 0\)，且它的第 1、2、4 列不全为 0，与前 3 个无关`], a: '核 ≥ 3 + 1 = 4 维，秩 ≤ 8，所以 Π 定不下来：R 的第 3 列完全没被观测到' },
-      { q: '一台相机假定无倾斜、fx = fy，主点未知。棋盘法最少几张？若主点也已知呢？', s: ['未知数：f、o_x、o_y 共 3 个', '每张 2 个约束：⌈3/2⌉ = 2 张', '主点已知时只剩 f 一个未知数，1 张给 2 个约束'], a: '2 张；主点已知时 1 张就够（见正文例题）' },
-      { q: $`\(f=600\)，主点 (320, 240)，照片 640×480。求水平视角，以及左上角像素 (0, 0) 的光线与光轴的夹角。`, s: [$`\(2\arctan(320/600)=2\times28.07^\circ\)`, $`左上角归一化坐标：\((-0.533,-0.4)\)，到中心距离 \(\sqrt{0.2844+0.16}=0.6667\)`, $`\(\arctan(0.6667)=33.7^\circ\)`], a: '水平视角约 56.1°，左上角离光轴约 33.7°' }
+      { en: $`The DLT yields the (not yet rescaled) matrix \(\Pi=\begin{bmatrix}5&0&3&20\\0&5&2&20\\0&0&0.01&0.05\end{bmatrix}\). Compute \(\mathbf K,\mathbf R,\mathbf T\).`, q: $`DLT 解出（未缩放）\(\Pi=\begin{bmatrix}5&0&3&20\\0&5&2&20\\0&0&0.01&0.05\end{bmatrix}\)。求 \(\mathbf K,\mathbf R,\mathbf T\)。`, s: [$`第三行前三个数长度 0.01，整体乘 100：\(\begin{bmatrix}500&0&300&2000\\0&500&200&2000\\0&0&1&5\end{bmatrix}\)`, $`\(\mathbf r_3=(0,0,1)\)，\(o_y=200\)，余 \((0,500,0)\)：\(f_y=500,\ \mathbf r_2=(0,1,0)\)；同理 \(o_x=300,\ f_x=500,\ \mathbf r_1=(1,0,0)\)`, $`\(t_3=5\)，\(t_2=(2000-200\cdot5)/500=2\)，\(t_1=(2000-300\cdot5)/500=1\)`], a: $`\(\mathbf K=\begin{bmatrix}500&0&300\\0&500&200\\0&0&1\end{bmatrix},\ \mathbf R=\mathbf I,\ \mathbf T=(1,2,5)\)` },
+      { en: $`Show that if all calibration points satisfy \(Z=0\), then the kernel of the DLT matrix \(\mathbf M\) has dimension at least 4.`, q: $`证明：所有标定点都满足 \(Z=0\) 时，DLT 矩阵 \(\mathbf M\) 的核至少是 4 维。`, s: [$`\(\mathbf X=(X,Y,0,1)\)，所以 \(\mathbf M\) 的第 3、7、11 列全是 0：对应 3 个线性无关的核向量（\(\Pi\) 的第 3 列任意取）`, $`真正的 \(\Pi\) 也满足 \(\mathbf M\boldsymbol\pi=\mathbf 0\)，且它的第 1、2、4 列不全为 0，与前 3 个无关`], a: '核 ≥ 3 + 1 = 4 维，秩 ≤ 8，所以 Π 定不下来：R 的第 3 列完全没被观测到' },
+      { en: $`A camera is assumed to have zero skew and fx = fy, with unknown principal point. What is the minimum number of images for checkerboard (planar pattern) calibration? What if the principal point is known as well?`, q: '一台相机假定无倾斜、fx = fy，主点未知。棋盘法最少几张？若主点也已知呢？', s: ['未知数：f、o_x、o_y 共 3 个', '每张 2 个约束：⌈3/2⌉ = 2 张', '主点已知时只剩 f 一个未知数，1 张给 2 个约束'], a: '2 张；主点已知时 1 张就够（见正文例题）' },
+      { en: $`\(f=600\), principal point (320, 240), image size 640×480. Compute the horizontal field of view, and the angle between the optical axis and the ray through the top-left pixel (0, 0).`, q: $`\(f=600\)，主点 (320, 240)，照片 640×480。求水平视角，以及左上角像素 (0, 0) 的光线与光轴的夹角。`, s: [$`\(2\arctan(320/600)=2\times28.07^\circ\)`, $`左上角归一化坐标：\((-0.533,-0.4)\)，到中心距离 \(\sqrt{0.2844+0.16}=0.6667\)`, $`\(\arctan(0.6667)=33.7^\circ\)`], a: '水平视角约 56.1°，左上角离光轴约 33.7°' }
     ],
     summary: [
       { t: '目标', d: '求 K（5 个数）+ 畸变，把像素换成光线', f: '\\mathbf x=\\mathbf K^{-1}\\mathbf x\'' },
@@ -155,6 +155,10 @@
       { t: '重投影误差', d: '照片上差几个像素；非线性，要初值', f: '\\sum_i\\|\\mathbf x\'_i-\\pi(\\mathbf X_i)\\|^2' },
       { t: '棋盘法', d: '每张两个约束，3 张以上', f: '\\mathbf h_1^{\\top}\\mathbf K^{-\\top}\\mathbf K^{-1}\\mathbf h_2=0' },
       { t: '收尾', d: '线性初值 → 加畸变 → 全部一起优化', f: '\\mathbf K,k_1,k_2,\\{\\mathbf R_j,\\mathbf T_j\\}' }
+    ],
+    read: [
+      { b: 'm', s: '第 6 章 6.5 节', t: '用场景知识、标定架和平面标定板求内参。' },
+      { b: 'h', s: '第 7 章 7.1–7.4 节', t: 'DLT 求相机矩阵、几何误差和径向畸变。' }
     ]
   });
 })();

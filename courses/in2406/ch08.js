@@ -144,10 +144,10 @@
       { q: '朴素贝叶斯里，某个现象没有测量，应该怎样处理？', o: ['当作没出现，乘它的补概率', '乘 0.5', '整个样本作废', '跳过它，不乘任何因子'], a: 3, e: '对没测的变量求和，P(e|c) + P(¬e|c) = 1，正好不影响乘积。' }
     ],
     drills: [
-      { q: '联合分布：P(a,b)=0.18，P(a,¬b)=0.12，P(¬a,b)=0.42，P(¬a,¬b)=0.28。求 P(a)、P(b)、P(a|b)、P(a∨b)，并判断 a、b 是否独立。', s: ['P(a)=0.18+0.12=0.30；P(b)=0.18+0.42=0.60', 'P(a|b)=0.18/0.60=0.30', 'P(a∨b)=0.30+0.60−0.18=0.72', 'P(a)P(b)=0.30×0.60=0.18 = P(a,b)'], a: '0.30、0.60、0.30、0.72；独立。' },
-      { q: '5% 的焊点有缺陷。相机对缺陷焊点报警 80%，对好焊点误报 10%。(a) 一次报警后缺陷的概率？(b) 两台条件独立的同型相机都报警呢？', s: ['(a) 0.05×0.8=0.04；0.95×0.1=0.095；0.04/0.135', '(b) 0.05×0.8²=0.032；0.95×0.1²=0.0095；0.032/0.0415'], a: '(a) ≈ 0.296　(b) ≈ 0.771。用胜算：1/19 × 8 × 8 = 64/19，概率 64/83。' },
-      { q: '朴素贝叶斯：邮件是垃圾的先验 0.4。P(含"免费"|垃圾)=0.5，P(含"免费"|正常)=0.05；P(含"会议"|垃圾)=0.1，P(含"会议"|正常)=0.4。一封信含"免费"，不含"会议"。求它是垃圾的概率。', s: ['垃圾：0.4×0.5×(1−0.1)=0.18', '正常：0.6×0.05×(1−0.4)=0.018', '0.18 / 0.198'], a: '≈ 0.909' },
-      { q: '一个原因变量有 3 个取值，6 个真假现象在给定原因后条件独立。需要几个参数？完整联合分布要几个？', s: ['原因：3 − 1 = 2 个', '每个现象，对每个原因值 1 个数：6 × 3 = 18 个', R`完整：\(3\times2^6-1=191\)`], a: '20 个，对比 191 个。' }
+      { q: '联合分布：P(a,b)=0.18，P(a,¬b)=0.12，P(¬a,b)=0.42，P(¬a,¬b)=0.28。求 P(a)、P(b)、P(a|b)、P(a∨b)，并判断 a、b 是否独立。', en: R`Joint distribution: P(a,b)=0.18, P(a,¬b)=0.12, P(¬a,b)=0.42, P(¬a,¬b)=0.28. Compute P(a), P(b), P(a|b), P(a∨b), and decide whether a and b are independent.`, s: ['P(a)=0.18+0.12=0.30；P(b)=0.18+0.42=0.60', 'P(a|b)=0.18/0.60=0.30', 'P(a∨b)=0.30+0.60−0.18=0.72', 'P(a)P(b)=0.30×0.60=0.18 = P(a,b)'], a: '0.30、0.60、0.30、0.72；独立。' },
+      { q: '5% 的焊点有缺陷。相机对缺陷焊点报警 80%，对好焊点误报 10%。(a) 一次报警后缺陷的概率？(b) 两台条件独立的同型相机都报警呢？', en: R`5% of solder joints are defective. A camera raises an alarm for 80% of defective joints and falsely for 10% of good joints. (a) What is the probability of a defect after one alarm? (b) And if two conditionally independent cameras of the same type both raise an alarm?`, s: ['(a) 0.05×0.8=0.04；0.95×0.1=0.095；0.04/0.135', '(b) 0.05×0.8²=0.032；0.95×0.1²=0.0095；0.032/0.0415'], a: '(a) ≈ 0.296　(b) ≈ 0.771。用胜算：1/19 × 8 × 8 = 64/19，概率 64/83。' },
+      { q: '朴素贝叶斯：邮件是垃圾的先验 0.4。P(含"免费"|垃圾)=0.5，P(含"免费"|正常)=0.05；P(含"会议"|垃圾)=0.1，P(含"会议"|正常)=0.4。一封信含"免费"，不含"会议"。求它是垃圾的概率。', en: R`Naive Bayes: the prior that an e-mail is spam is 0.4. P(contains "free" | spam)=0.5, P(contains "free" | normal)=0.05; P(contains "meeting" | spam)=0.1, P(contains "meeting" | normal)=0.4. An e-mail contains "free" but not "meeting". Compute the probability that it is spam.`, s: ['垃圾：0.4×0.5×(1−0.1)=0.18', '正常：0.6×0.05×(1−0.4)=0.018', '0.18 / 0.198'], a: '≈ 0.909' },
+      { q: '一个原因变量有 3 个取值，6 个真假现象在给定原因后条件独立。需要几个参数？完整联合分布要几个？', en: R`A cause variable has 3 values, and 6 Boolean effects are conditionally independent given the cause. How many parameters are needed? How many does the full joint distribution need?`, s: ['原因：3 − 1 = 2 个', '每个现象，对每个原因值 1 个数：6 × 3 = 18 个', R`完整：\(3\times2^6-1=191\)`], a: '20 个，对比 191 个。' }
     ],
     summary: [
       { t: '边缘化', d: '不关心的加掉', f: R`P(y)=\sum_z P(y,z)` },
@@ -156,6 +156,7 @@
       { t: '条件独立', d: '知道原因后互不影响', f: R`P(v,h\mid f)=P(v\mid f)P(h\mid f)` },
       { t: '贝叶斯公式', d: '后验 ∝ 似然 × 先验', f: R`P(c\mid e)=\alpha P(e\mid c)P(c)` },
       { t: '朴素贝叶斯', d: '所有现象给定原因后独立', f: R`\alpha P(c)\prod_i P(e_i\mid c)` }
-    ]
+    ],
+    read: [ { b: 'aima', s: '第 4 版第 12 章 12.1–12.6 节（第 3 版第 13 章）', t: '读概率基础、贝叶斯公式和朴素贝叶斯' } ]
   });
 })();

@@ -1,8 +1,12 @@
 RCI.course({
   id: 'in2067', code: 'IN2067', title: '机器人学', en: 'Robotics', color: '#1f5fe0', version: 1,
   intro: '从"坐标系"这一件小事开始，一路走到能让真机械臂按计划轨迹运动、按计划用力。官方目标一句话：把机械臂变成数学模型，再从模型算出控制参数。',
-  exam: '笔试 90 分钟（法规允许范围 90–150 分钟）：给一台机械臂建立运动学模型、求关节力矩与运动状态的关系、设计稳定的 PID 控制器',
+  exam: '笔试 90 分钟（法规允许范围 90–150 分钟）：给一台机械臂建立运动学模型、求关节力矩与运动状态的关系、设计稳定的 PID 控制器。课程官网（2026/27 冬季学期）写明闭卷，可带一张自己手写的 A4 纸（两面）；以当年公告为准',
   source: { name: 'TUMonline 模块描述 IN2067（2026/27 冬季学期查阅）', url: 'https://campus.tum.de/tumonline/wbModHb.wbShowMHBReadOnly?pKnotenNr=261359' },
+  books: {
+    craig: { a: 'John J. Craig', t: 'Introduction to Robotics: Mechanics and Control', e: '第 3 版（Pearson Prentice Hall，2005）；TUMonline 模块描述列的参考书' },
+    mr: { a: 'Kevin M. Lynch, Frank C. Park', t: 'Modern Robotics: Mechanics, Planning, and Control', e: 'Cambridge University Press，2017；节号按作者主页 2019 年 12 月版预印本', url: 'https://hades.mech.northwestern.edu/index.php/Modern_Robotics', free: true }
+  },
   chapters: [
     { title: '坐标系与旋转', en: 'Frames and Rotations' },
     { title: '齐次变换', en: 'Homogeneous Transformations' },

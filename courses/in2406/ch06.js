@@ -157,10 +157,10 @@
       { q: '为什么一阶逻辑不能像命题逻辑那样靠列出所有模型来推理？', o: ['因为一阶逻辑的句子没有模型', '因为带变量的谓词本身没法判出真假', '因为论域大小不限，模型列不完', '因为连单个模型也无法检查'], a: 2, e: '论域可以是 1 个、2 个……乃至无穷多个对象，解释的方式也极多，列不完。需要下一章的推理规则。' }
     ],
     drills: [
-      { q: '用谓词 Dog(x)、Cat(x)、Chases(x, y) 翻译：(a) 每只狗都追某只猫。(b) 有一只猫被所有的狗追。(c) 没有猫追狗。', s: ['(a) 每只狗 → ∀x Dog(x) ⇒ …；某只猫 → ∃y Cat(y) ∧ …', '(b) 先定那只猫 → ∃y Cat(y) ∧ …；所有的狗 → ∀x Dog(x) ⇒ …', '(c) 没有 → ¬∃；或者 ∀ 配 ⇒ ¬'], a: '(a) ∀x Dog(x) ⇒ ∃y (Cat(y) ∧ Chases(x,y))　(b) ∃y Cat(y) ∧ ∀x (Dog(x) ⇒ Chases(x,y))　(c) ¬∃x,y (Cat(x) ∧ Dog(y) ∧ Chases(x,y))，或 ∀x,y (Cat(x) ∧ Dog(y)) ⇒ ¬Chases(x,y)' },
-      { q: '论域 {a, b, c}。P 对 a、b 成立；Q 对 b、c 成立。判断：(1) ∀x P(x) ⇒ Q(x)　(2) ∃x P(x) ∧ Q(x)　(3) ∀x P(x) ∨ Q(x)　(4) ∃x ¬P(x) ∧ ¬Q(x)。', s: ['(1) a：P 真 Q 假 → 假，整句假', '(2) b 同时满足 → 真', '(3) a 有 P，b 都有，c 有 Q → 真', '(4) 每个对象至少满足一个 → 假（正好是 (3) 的否定）'], a: '(1) 假，反例 a；(2) 真；(3) 真；(4) 假。' },
-      { q: '否定并把 ¬ 推到最里面：∀x ∃y (P(x) ∧ R(x, y))。', s: ['¬∀x ∃y (…) ≡ ∃x ¬∃y (…)', '≡ ∃x ∀y ¬(P(x) ∧ R(x,y))', '德摩根：∃x ∀y (¬P(x) ∨ ¬R(x,y))'], a: '∃x ∀y (¬P(x) ∨ ¬R(x, y))，也可写成 ∃x ∀y (P(x) ⇒ ¬R(x, y))。' },
-      { q: '用 Teaches(p, c)、Prof(p)、Course(c) 写出"每门课恰好由一位教授来教"。', s: ['每门课：∀c Course(c) ⇒ …', '恰好一位：∃p (Prof(p) ∧ Teaches(p,c) ∧ ∀q (…⇒ q = p))'], a: '∀c Course(c) ⇒ ∃p (Prof(p) ∧ Teaches(p,c) ∧ ∀q ((Prof(q) ∧ Teaches(q,c)) ⇒ q = p))' }
+      { q: '用谓词 Dog(x)、Cat(x)、Chases(x, y) 翻译：(a) 每只狗都追某只猫。(b) 有一只猫被所有的狗追。(c) 没有猫追狗。', en: R`Using the predicates Dog(x), Cat(x), Chases(x, y), translate: (a) Every dog chases some cat. (b) There is a cat that is chased by all dogs. (c) No cat chases a dog.`, s: ['(a) 每只狗 → ∀x Dog(x) ⇒ …；某只猫 → ∃y Cat(y) ∧ …', '(b) 先定那只猫 → ∃y Cat(y) ∧ …；所有的狗 → ∀x Dog(x) ⇒ …', '(c) 没有 → ¬∃；或者 ∀ 配 ⇒ ¬'], a: '(a) ∀x Dog(x) ⇒ ∃y (Cat(y) ∧ Chases(x,y))　(b) ∃y Cat(y) ∧ ∀x (Dog(x) ⇒ Chases(x,y))　(c) ¬∃x,y (Cat(x) ∧ Dog(y) ∧ Chases(x,y))，或 ∀x,y (Cat(x) ∧ Dog(y)) ⇒ ¬Chases(x,y)' },
+      { q: '论域 {a, b, c}。P 对 a、b 成立；Q 对 b、c 成立。判断：(1) ∀x P(x) ⇒ Q(x)　(2) ∃x P(x) ∧ Q(x)　(3) ∀x P(x) ∨ Q(x)　(4) ∃x ¬P(x) ∧ ¬Q(x)。', en: R`Domain {a, b, c}. P holds for a and b; Q holds for b and c. Determine the truth of: (1) ∀x P(x) ⇒ Q(x)　(2) ∃x P(x) ∧ Q(x)　(3) ∀x P(x) ∨ Q(x)　(4) ∃x ¬P(x) ∧ ¬Q(x).`, s: ['(1) a：P 真 Q 假 → 假，整句假', '(2) b 同时满足 → 真', '(3) a 有 P，b 都有，c 有 Q → 真', '(4) 每个对象至少满足一个 → 假（正好是 (3) 的否定）'], a: '(1) 假，反例 a；(2) 真；(3) 真；(4) 假。' },
+      { q: '否定并把 ¬ 推到最里面：∀x ∃y (P(x) ∧ R(x, y))。', en: R`Negate the following and push ¬ all the way inwards: ∀x ∃y (P(x) ∧ R(x, y)).`, s: ['¬∀x ∃y (…) ≡ ∃x ¬∃y (…)', '≡ ∃x ∀y ¬(P(x) ∧ R(x,y))', '德摩根：∃x ∀y (¬P(x) ∨ ¬R(x,y))'], a: '∃x ∀y (¬P(x) ∨ ¬R(x, y))，也可写成 ∃x ∀y (P(x) ⇒ ¬R(x, y))。' },
+      { q: '用 Teaches(p, c)、Prof(p)、Course(c) 写出"每门课恰好由一位教授来教"。', en: R`Using Teaches(p, c), Prof(p), Course(c), express "every course is taught by exactly one professor".`, s: ['每门课：∀c Course(c) ⇒ …', '恰好一位：∃p (Prof(p) ∧ Teaches(p,c) ∧ ∀q (…⇒ q = p))'], a: '∀c Course(c) ⇒ ∃p (Prof(p) ∧ Teaches(p,c) ∧ ∀q ((Prof(q) ∧ Teaches(q,c)) ⇒ q = p))' }
     ],
     summary: [
       { t: '三样东西', d: '对象、关系（谓词）、函数' },
@@ -169,6 +169,7 @@
       { t: '存在', d: '∃ 配 ∧', f: R`\exists x\ A(x)\land B(x)` },
       { t: '否定', d: '穿过量词就翻面', f: R`\lnot\forall x\,P\equiv\exists x\,\lnot P` },
       { t: '知识工程', d: '问题、知识、词汇、公理、实例、提问、调试' }
-    ]
+    ],
+    read: [ { b: 'aima', s: '第 4 版第 8 章 8.1–8.4 节（第 3 版第 8 章）', t: '读一阶逻辑的语法、语义和知识工程' } ]
   });
 })();

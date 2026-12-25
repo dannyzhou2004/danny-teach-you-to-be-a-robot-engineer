@@ -225,9 +225,9 @@
       { q: '用 RPY 角时，哪种情况会出现万向锁？', o: ['roll = ±90°', 'yaw = ±90°', '三个角都为 0', 'pitch = ±90°'], a: 3, e: '中间那次旋转到 ±90° 时，第一根和第三根转轴重合。对 RPY（固定 XYZ），中间的是 pitch。' }
     ],
     drills: [
-      { q: '坐标系 {B} 起初与 {A} 重合。先绕 \\(\\hat{\\mathbf z}_B\\) 转 30°，再绕转过之后的 \\(\\hat{\\mathbf x}_B\\) 转 45°。求 \\({}^{A}_{B}\\mathbf R\\)。', s: ['两次都绕自身轴，所以依次右乘：\\({}^{A}_{B}\\mathbf R=\\mathbf R_z(30^\\circ)\\,\\mathbf R_x(45^\\circ)\\)', '代入：\\(\\begin{bmatrix}0.866&-0.5&0\\\\0.5&0.866&0\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1&0&0\\\\0&0.707&-0.707\\\\0&0.707&0.707\\end{bmatrix}\\)', '逐行相乘，第一行：\\((0.866,\\ -0.5\\times0.707,\\ 0.5\\times0.707)=(0.866,-0.354,0.354)\\)'], a: '\\({}^{A}_{B}\\mathbf R=\\begin{bmatrix}0.866&-0.354&0.354\\\\0.5&0.612&-0.612\\\\0&0.707&0.707\\end{bmatrix}\\)' },
-      { q: '已知 \\({}^{A}_{B}\\mathbf R=\\mathbf R_z(90^\\circ)\\)，\\({}^{A}\\mathbf p=(1,2,3)\\)，两坐标系原点重合。求 \\({}^{B}\\mathbf p\\)。', s: ['要从 A 换到 B，用逆，也就是转置：\\({}^{B}\\mathbf p=({}^{A}_{B}\\mathbf R)^{\\top}\\,{}^{A}\\mathbf p\\)', '\\(\\begin{bmatrix}0&1&0\\\\-1&0&0\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}\\)'], a: '\\({}^{B}\\mathbf p=(2,-1,3)\\)' },
-      { q: '矩阵 \\(\\mathbf M=\\begin{bmatrix}0.6&-0.8&0\\\\0.8&0.6&0\\\\0&0&-1\\end{bmatrix}\\) 是旋转矩阵吗？说明理由。', s: ['检查列：长度都是 1（\\(0.6^2+0.8^2=1\\)），两两点积为 0，所以 \\(\\mathbf M^{\\top}\\mathbf M=\\mathbf I\\)', '检查行列式：\\((0.36+0.64)\\times(-1)=-1\\)'], a: '不是。它正交但行列式为 −1，包含一次镜像，刚体转动做不到。' }
+      { en: R`Frame {B} initially coincides with frame {A}. It is first rotated by 30° about \(\hat{\mathbf z}_B\), and then by 45° about the rotated axis \(\hat{\mathbf x}_B\). Compute \({}^{A}_{B}\mathbf R\).`, q: '坐标系 {B} 起初与 {A} 重合。先绕 \\(\\hat{\\mathbf z}_B\\) 转 30°，再绕转过之后的 \\(\\hat{\\mathbf x}_B\\) 转 45°。求 \\({}^{A}_{B}\\mathbf R\\)。', s: ['两次都绕自身轴，所以依次右乘：\\({}^{A}_{B}\\mathbf R=\\mathbf R_z(30^\\circ)\\,\\mathbf R_x(45^\\circ)\\)', '代入：\\(\\begin{bmatrix}0.866&-0.5&0\\\\0.5&0.866&0\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1&0&0\\\\0&0.707&-0.707\\\\0&0.707&0.707\\end{bmatrix}\\)', '逐行相乘，第一行：\\((0.866,\\ -0.5\\times0.707,\\ 0.5\\times0.707)=(0.866,-0.354,0.354)\\)'], a: '\\({}^{A}_{B}\\mathbf R=\\begin{bmatrix}0.866&-0.354&0.354\\\\0.5&0.612&-0.612\\\\0&0.707&0.707\\end{bmatrix}\\)' },
+      { en: R`Given \({}^{A}_{B}\mathbf R=\mathbf R_z(90^\circ)\) and \({}^{A}\mathbf p=(1,2,3)\), where the origins of the two frames coincide. Compute \({}^{B}\mathbf p\).`, q: '已知 \\({}^{A}_{B}\\mathbf R=\\mathbf R_z(90^\\circ)\\)，\\({}^{A}\\mathbf p=(1,2,3)\\)，两坐标系原点重合。求 \\({}^{B}\\mathbf p\\)。', s: ['要从 A 换到 B，用逆，也就是转置：\\({}^{B}\\mathbf p=({}^{A}_{B}\\mathbf R)^{\\top}\\,{}^{A}\\mathbf p\\)', '\\(\\begin{bmatrix}0&1&0\\\\-1&0&0\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}\\)'], a: '\\({}^{B}\\mathbf p=(2,-1,3)\\)' },
+      { en: R`Is the matrix \(\mathbf M=\begin{bmatrix}0.6&-0.8&0\\0.8&0.6&0\\0&0&-1\end{bmatrix}\) a rotation matrix? Justify your answer.`, q: '矩阵 \\(\\mathbf M=\\begin{bmatrix}0.6&-0.8&0\\\\0.8&0.6&0\\\\0&0&-1\\end{bmatrix}\\) 是旋转矩阵吗？说明理由。', s: ['检查列：长度都是 1（\\(0.6^2+0.8^2=1\\)），两两点积为 0，所以 \\(\\mathbf M^{\\top}\\mathbf M=\\mathbf I\\)', '检查行列式：\\((0.36+0.64)\\times(-1)=-1\\)'], a: '不是。它正交但行列式为 −1，包含一次镜像，刚体转动做不到。' }
     ],
     summary: [
       { t: '谁在看', d: '坐标必须写明观察者，左上角标', f: '{}^{A}\\mathbf p' },
@@ -236,6 +236,10 @@
       { t: '顺序', d: '固定轴左乘，自身轴右乘', f: '\\mathbf R_z\\mathbf R_x\\neq\\mathbf R_x\\mathbf R_z' },
       { t: '三个角', d: '直观，但 pitch = ±90° 时万向锁', f: '\\mathbf R_z(\\gamma)\\mathbf R_y(\\beta)\\mathbf R_x(\\alpha)' },
       { t: '轴角 / 四元数', d: '一根轴转一次；没有奇异', f: 'q=(\\cos\\tfrac\\theta2,\\hat{\\mathbf k}\\sin\\tfrac\\theta2)' }
+    ],
+    read: [
+      { b: 'craig', s: '第 2 章 2.2、2.8 节', t: '读位置与姿态的矩阵表示，再看欧拉角和轴角' },
+      { b: 'mr', s: '第 3 章 3.2 节', t: '从另一条路看旋转矩阵和轴角' }
     ]
   });
 })();

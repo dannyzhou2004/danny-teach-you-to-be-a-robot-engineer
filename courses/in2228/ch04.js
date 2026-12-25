@@ -161,10 +161,10 @@
       { q: $`径向畸变应当在流水线的哪一步加进去？`, o: ['乘外参、换到相机坐标系之前', '乘 K 变成像素坐标之后', '除以深度之后、乘 K 之前', '哪一步加都行，结果一样'], a: 2, e: $`畸变由归一化坐标到光轴的距离 \(r\) 决定，所以先除以深度，再加畸变，最后乘 \(\mathbf K\) 变成像素。` }
     ],
     drills: [
-      { q: $`\(\mathbf K=\begin{bmatrix}500&0&300\\0&500&200\\0&0&1\end{bmatrix}\)，\(\mathbf R=\mathbf I\)，\(\mathbf T=(1,2,5)\)。求世界点 \((1,-1,5)\) 的像素坐标。`, s: [$`相机坐标：\((1,-1,5)+(1,2,5)=(2,1,10)\)`, '归一化：(0.2, 0.1)', $`\(u=500\times0.2+300=400\)，\(v=500\times0.1+200=250\)`], a: '(400, 250)，深度 10' },
-      { q: $`证明：三维直线的透视投影仍是直线（不考虑畸变、直线不过光心）。`, s: [$`直线上的点 \(\mathbf X(s)=\mathbf X_0+s\mathbf d\)。取 \(\boldsymbol\ell=\mathbf X_0\times\mathbf d\)，不过光心保证 \(\boldsymbol\ell\neq\mathbf 0\)`, $`\(\boldsymbol\ell^{\top}\mathbf X(s)=(\mathbf X_0\times\mathbf d)^{\top}\mathbf X_0+s(\mathbf X_0\times\mathbf d)^{\top}\mathbf d=0\)`, $`因为 \(\lambda\mathbf x=\mathbf X\)，\(\lambda\neq0\)，所以 \(\boldsymbol\ell^{\top}\mathbf x=0\)`], a: $`所有像点满足同一个线性方程 \(ax+by+c=0\)，所以落在一条直线上` },
-      { q: $`两条图像直线 \(x+y=3\) 和 \(x-y=1\)，用叉乘求交点。`, s: [$`\(\boldsymbol\ell_1=(1,1,-3),\ \boldsymbol\ell_2=(1,-1,-1)\)`, $`\(\boldsymbol\ell_1\times\boldsymbol\ell_2=(1\cdot(-1)-(-3)(-1),\ (-3)\cdot1-1\cdot(-1),\ 1\cdot(-1)-1\cdot1)=(-4,-2,-2)\)`, '除以 −2'], a: '(2, 1)' },
-      { q: $`一张照片里，地面上一组平行线的灭点在归一化坐标 (0, 0)，另一组与它垂直的平行线的灭点在哪？（相机光轴与地面平行）`, s: ['第一组方向 d₁ = (0, 0, 1)：正对着光轴', '地面上与它垂直的方向是 d₂ = (1, 0, 0)', $`\(\mathbf v\sim(1,0,0)\)，第三个数是 0`], a: '在无穷远处：这组线在照片里仍然水平、互相平行' }
+      { en: $`\(\mathbf K=\begin{bmatrix}500&0&300\\0&500&200\\0&0&1\end{bmatrix}\), \(\mathbf R=\mathbf I\), \(\mathbf T=(1,2,5)\). Compute the pixel coordinates of the world point \((1,-1,5)\).`, q: $`\(\mathbf K=\begin{bmatrix}500&0&300\\0&500&200\\0&0&1\end{bmatrix}\)，\(\mathbf R=\mathbf I\)，\(\mathbf T=(1,2,5)\)。求世界点 \((1,-1,5)\) 的像素坐标。`, s: [$`相机坐标：\((1,-1,5)+(1,2,5)=(2,1,10)\)`, '归一化：(0.2, 0.1)', $`\(u=500\times0.2+300=400\)，\(v=500\times0.1+200=250\)`], a: '(400, 250)，深度 10' },
+      { en: $`Show that the perspective projection of a 3D line is again a line (no distortion, and the line does not pass through the optical center).`, q: $`证明：三维直线的透视投影仍是直线（不考虑畸变、直线不过光心）。`, s: [$`直线上的点 \(\mathbf X(s)=\mathbf X_0+s\mathbf d\)。取 \(\boldsymbol\ell=\mathbf X_0\times\mathbf d\)，不过光心保证 \(\boldsymbol\ell\neq\mathbf 0\)`, $`\(\boldsymbol\ell^{\top}\mathbf X(s)=(\mathbf X_0\times\mathbf d)^{\top}\mathbf X_0+s(\mathbf X_0\times\mathbf d)^{\top}\mathbf d=0\)`, $`因为 \(\lambda\mathbf x=\mathbf X\)，\(\lambda\neq0\)，所以 \(\boldsymbol\ell^{\top}\mathbf x=0\)`], a: $`所有像点满足同一个线性方程 \(ax+by+c=0\)，所以落在一条直线上` },
+      { en: $`Given the two image lines \(x+y=3\) and \(x-y=1\), compute their intersection using the cross product.`, q: $`两条图像直线 \(x+y=3\) 和 \(x-y=1\)，用叉乘求交点。`, s: [$`\(\boldsymbol\ell_1=(1,1,-3),\ \boldsymbol\ell_2=(1,-1,-1)\)`, $`\(\boldsymbol\ell_1\times\boldsymbol\ell_2=(1\cdot(-1)-(-3)(-1),\ (-3)\cdot1-1\cdot(-1),\ 1\cdot(-1)-1\cdot1)=(-4,-2,-2)\)`, '除以 −2'], a: '(2, 1)' },
+      { en: $`In a photograph, the vanishing point of one family of parallel lines on the ground lies at the normalized coordinates (0, 0). Where is the vanishing point of another family of parallel lines that is perpendicular to the first? (The optical axis of the camera is parallel to the ground.)`, q: $`一张照片里，地面上一组平行线的灭点在归一化坐标 (0, 0)，另一组与它垂直的平行线的灭点在哪？（相机光轴与地面平行）`, s: ['第一组方向 d₁ = (0, 0, 1)：正对着光轴', '地面上与它垂直的方向是 d₂ = (1, 0, 0)', $`\(\mathbf v\sim(1,0,0)\)，第三个数是 0`], a: '在无穷远处：这组线在照片里仍然水平、互相平行' }
     ],
     summary: [
       { t: '针孔', d: '相似三角形；近大远小来自除以 Z', f: 'x=f\\,X/Z,\\ y=f\\,Y/Z' },
@@ -173,6 +173,10 @@
       { t: '畸变', d: '沿半径方向，乘 K 之前', f: 'x_d=x(1+k_1r^2+k_2r^4)' },
       { t: '灭点', d: '方向的像，与平移无关', f: '\\mathbf v\\sim\\mathbf K\\mathbf R\\mathbf d' },
       { t: '原像 / 余像', d: '点 ↔ 线与面；直线 ↔ 面与法向量', f: '\\hat{\\mathbf x}\\mathbf x=\\mathbf 0,\\ \\boldsymbol\\ell^{\\top}\\mathbf x=0' }
+    ],
+    read: [
+      { b: 'm', s: '第 3 章 3.3 节', t: '针孔模型、内参、径向畸变，以及点和线的原像与余像。' },
+      { b: 'h', s: '第 6 章 6.1 节', t: '有限相机的投影矩阵 P 怎样由 K、R、中心拼出来。' }
     ]
   });
 })();

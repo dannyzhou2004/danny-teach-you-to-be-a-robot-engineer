@@ -171,7 +171,7 @@ RCI.gloss([
   { k: ['操作空间控制'], t: '操作空间控制', en: 'operational space control', de: 'Regelung im Arbeitsraum (Operational Space Control)', d: '用末端的运动方程抵消非线性，让末端像一个听话的质点。' },
   { k: ['环境刚度'], t: '环境刚度', en: 'environment stiffness', de: 'Umgebungssteifigkeit', d: '工件被压进单位长度需要多大的力，单位 N/m。越硬，接触控制越难稳定。' },
   { k: ['直接力控'], t: '直接力控', en: 'direct force control', de: 'direkte Kraftregelung', d: '测出接触力，和期望力比较，按误差前进或后退。' },
-  { k: ['SCARA'], t: 'SCARA', en: 'Selective Compliance Assembly Robot Arm', d: '水平方向有点柔顺、竖直方向很硬的四轴装配机械臂，结构是 RRPR。' },
+  { k: ['SCARA'], t: 'SCARA', en: 'Selective Compliance Assembly Robot Arm', de: 'SCARA-Roboter (Schwenkarmroboter)', d: '水平方向有点柔顺、竖直方向很硬的四轴装配机械臂，结构是 RRPR。' },
   { k: ['CIRC'], t: '圆弧运动 CIRC', en: 'circular motion', de: 'Kreisbahn (CIRC)', d: '末端经过一个中间点，沿圆弧走到终点。' },
   { k: ['PID', 'PI'], t: 'PID / PI 控制器', en: 'proportional–integral–derivative controller', de: 'PID-Regler', d: '比例、积分、微分三项相加的控制器。PI 是只用比例和积分的版本。' },
   { k: ['自然约束'], t: '自然约束', en: 'natural constraint', de: 'natürliche Bindung', d: '由环境的几何形状直接决定的限制，比如不能穿过桌面。' },

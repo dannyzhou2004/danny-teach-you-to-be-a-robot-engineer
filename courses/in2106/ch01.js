@@ -225,9 +225,9 @@
       { q: '加权打分时，为什么要先定权重再看课题？', o: ['定好了权重，加法可以算得更快', '权重总和必须先凑成 10', '免得看了结果再倒改权重', '打分范围要靠权重来决定'], a: 2, e: '先看结果再调权重，等于用数字包装已有的偏好。权重之和是多少都行，公式里会除掉。' }
     ],
     drills: [
-      { q: '某组 5 人，学期 15 周，但第 7–8 周放假不工作，最后 1 周留给写文档和演示。真正能用来开发的有几周？如果每人自主工作的 210 小时里有 30 小时花在文档和演示上，开发期每人每周要投入多少自主时间？', s: ['可开发周数：\\(15-2-1=12\\) 周', '开发用的自主时间：\\(210-30=180\\) 小时', '每周：\\(180/12=15\\) 小时'], a: '12 周；每人每周 15 小时自主时间（面授另算）' },
-      { q: '四名学生 P、Q、S、T 申请两门课 A（2 个名额）、B（1 个名额）。志愿：P、Q、S 都是 A>B，T 是 B>A。A 的排序 T>S>P>Q，B 的排序 Q>P>T>S。按 P、Q、S、T 的顺序走一遍学生提出版算法，谁没有名额？', s: ['P→A 暂收；Q→A 暂收（A 满）', 'S→A：A 里排最后的是 Q，Q 被换出。A 手里是 P、S', 'Q→B 暂收（B 满）', 'T→B：B 更喜欢 Q，T 被拒', 'T→A：A 最喜欢 T，手里排最后的是 P，P 被换出。A 手里是 S、T', 'P→B：B 更喜欢 Q，P 被拒，P 的名单用完了'], a: 'A：S、T；B：Q；P 没有名额，要去找剩余名额' },
-      { q: '你在两个课题之间犹豫。权重：兴趣 5、基础 2、硬件可用 3。甲得分 4、4、2；乙得分 3、5、4。算出总分。再想一想：如果"硬件可用"其实是硬性条件（没有机器人就做不成），加权打分有什么问题？', s: ['权重和 10', '甲：\\((20+8+6)/10=3.4\\)', '乙：\\((15+10+12)/10=3.7\\)', '加权平均允许"用兴趣补硬件"。硬性条件不该参与加权，应该先当门槛筛一遍，不过线的直接去掉，再给剩下的打分'], a: '甲 3.4，乙 3.7。硬性条件先筛选，再加权' }
+      { q: '某组 5 人，学期 15 周，但第 7–8 周放假不工作，最后 1 周留给写文档和演示。真正能用来开发的有几周？如果每人自主工作的 210 小时里有 30 小时花在文档和演示上，开发期每人每周要投入多少自主时间？', en: 'A team has 5 members. The semester lasts 15 weeks, but no work is done in weeks 7–8 because of holidays, and the final week is reserved for writing documentation and the demo. Determine how many weeks are actually available for development. If 30 of each person\'s 210 self-study hours are spent on documentation and the demo, compute how much self-study time each person must invest per week during the development phase.', s: ['可开发周数：\\(15-2-1=12\\) 周', '开发用的自主时间：\\(210-30=180\\) 小时', '每周：\\(180/12=15\\) 小时'], a: '12 周；每人每周 15 小时自主时间（面授另算）' },
+      { q: '四名学生 P、Q、S、T 申请两门课 A（2 个名额）、B（1 个名额）。志愿：P、Q、S 都是 A>B，T 是 B>A。A 的排序 T>S>P>Q，B 的排序 Q>P>T>S。按 P、Q、S、T 的顺序走一遍学生提出版算法，谁没有名额？', en: 'Four students P, Q, S, T apply to two courses A (2 places) and B (1 place). Preferences: P, Q and S all rank A > B; T ranks B > A. Course A ranks T > S > P > Q; course B ranks Q > P > T > S. Run the student-proposing algorithm, processing the students in the order P, Q, S, T. State who does not receive a place.', s: ['P→A 暂收；Q→A 暂收（A 满）', 'S→A：A 里排最后的是 Q，Q 被换出。A 手里是 P、S', 'Q→B 暂收（B 满）', 'T→B：B 更喜欢 Q，T 被拒', 'T→A：A 最喜欢 T，手里排最后的是 P，P 被换出。A 手里是 S、T', 'P→B：B 更喜欢 Q，P 被拒，P 的名单用完了'], a: 'A：S、T；B：Q；P 没有名额，要去找剩余名额' },
+      { q: '你在两个课题之间犹豫。权重：兴趣 5、基础 2、硬件可用 3。甲得分 4、4、2；乙得分 3、5、4。算出总分。再想一想：如果"硬件可用"其实是硬性条件（没有机器人就做不成），加权打分有什么问题？', en: 'You are hesitating between two project topics. Weights: interest 5, background knowledge 2, hardware availability 3. Topic A scores 4, 4, 2; topic B scores 3, 5, 4. Compute the total scores. Then consider: if "hardware availability" is in fact a hard constraint (without a robot the project cannot be done), what is wrong with weighted scoring?', s: ['权重和 10', '甲：\\((20+8+6)/10=3.4\\)', '乙：\\((15+10+12)/10=3.7\\)', '加权平均允许"用兴趣补硬件"。硬性条件不该参与加权，应该先当门槛筛一遍，不过线的直接去掉，再给剩下的打分'], a: '甲 3.4，乙 3.7。硬性条件先筛选，再加权' }
     ],
     summary: [
       { t: '考核', d: '项目作业，每人 10–20 页；小组最多 5 人；细则以课题组为准' },
@@ -236,6 +236,9 @@
       { t: '选题', d: '先定权重再打分，硬条件先筛', f: 'S=\\dfrac{\\sum w_i x_i}{\\sum w_i}' },
       { t: '匹配', d: '学生依次申请，课程暂收再替换；如实填写不吃亏' },
       { t: '组队', d: '写好接口，把毛线理顺', f: 'L=\\dfrac{n(n-1)}{2}' }
+    ],
+    read: [
+      { b: 'somm', s: '第 22 章 Project management', t: '看团队怎么组织、沟通，项目经理管哪些事' }
     ]
   });
 })();

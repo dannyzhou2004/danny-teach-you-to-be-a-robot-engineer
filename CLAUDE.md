@@ -39,6 +39,7 @@ node tools/shot.mjs in2067 3 1,2,3 out.png           截图
 node tools/shot.mjs x 1 in2067.3.1,in2067.4.5 out.png "x=&lock=1"   看先猜时露没露答案
 node tools/dump.mjs in2067 3 num          导出文字，核对数字用
 node tools/feedback.mjs 放记录的文件夹    汇总学生导出的学习记录
+node tools/search-index.mjs               改了标题、结论或术语后重新生成搜索索引
 node tools/curriculum.mjs                 改了课标或目录后重新生成对照表
 ```
 

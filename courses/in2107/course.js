@@ -13,6 +13,12 @@ RCI.course({
     { title: '做报告', en: 'Giving the Talk' },
     { title: '讨论与综合', en: 'Discussion and Putting It All Together' }
   ],
+  books: {
+    craft: { a: 'W. C. Booth, G. G. Colomb, J. M. Williams, J. Bizup, W. T. FitzGerald', t: 'The Craft of Research', e: '第 5 版，University of Chicago Press，2024', url: 'https://press.uchicago.edu/ucp/books/book/chicago/C/bo215874008.html' },
+    keshav: { a: 'S. Keshav', t: 'How to Read a Paper', e: 'ACM SIGCOMM Computer Communication Review 37(3)，2007', url: 'http://ccr.sigcomm.org/online/files/p83-keshavA.pdf', free: true },
+    tum: { a: 'TUM 大学图书馆', t: 'TUM Citation Guide', e: '网页查阅于 2026 年 12 月', url: 'https://www.ub.tum.de/en/citation-guide', free: true },
+    naegle: { a: 'K. M. Naegle', t: 'Ten simple rules for effective presentation slides', e: 'PLOS Computational Biology 17(12)，2021', url: 'https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009554', free: true }
+  },
   syllabus: [
     { off: 'Familiarize themselves with a challenging scientific topic', zh: '熟悉一个有难度的科学主题', ch: [1, 2] },
     { off: 'Independent assessment of a scientifically demanding theme', zh: '独立评估有难度的科学主题', ch: [2, 4] },
@@ -75,9 +81,11 @@ window.LIB_in2107 = (function () {
     tk.forEach(k => { const q = L.width(k.trimEnd(), fs); if (cur && w + q > px && !/^[，。；：、！？）」”%·]/.test(k)) { out.push(cur.trimEnd()); cur = ''; w = 0; if (/^\s+$/.test(k)) return; } cur += k; w += L.width(k, fs); });
     if (cur) out.push(cur.trimEnd()); return out.join('\n');
   }).join('\n');
+  /* 画布实际字号与 fs 的比值（宽屏按屏幕高度放大，窄屏缩小），折行和排版要用它 */
+  L.fk = g => { if (!g.ctx) return g.narrow ? .86 : 1; g.text((g.vx[0] + g.vx[1]) / 2, (g.vy[0] + g.vy[1]) / 2, ' ', { fs: 100, a: 0, bg: false }); const m = /([\d.]+)px/.exec(g.ctx.font || ''); return m ? m[1] / 100 : g.narrow ? .86 : 1; };
   /* 左上角对齐的自动折行段落。w 是世界宽度；返回占用的世界高度 */
   L.para = (g, x, y, str, w, o = {}) => {
-    const k = g.narrow ? .86 : 1, fs = (o.fs || 14) * k, s = L.wrap(str, w * g.ux - 4, fs * 1.02), n = s.split('\n').length, H = n * fs * 1.35;
+    const fs = (o.fs || 14) * L.fk(g), s = L.wrap(str, w * g.ux - 4, fs * 1.02), n = s.split('\n').length, H = n * fs * 1.35;
     g.text(x, y, s, Object.assign({ align: 'left', bg: false }, o, { dy: H / 2 + (o.dy || 0) })); return H / g.uy;
   };
   /* 画布里的按钮（配合 tap 使用） */

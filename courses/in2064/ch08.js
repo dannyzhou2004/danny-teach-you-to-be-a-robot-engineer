@@ -187,10 +187,10 @@
       { q: R`对偶问题里，训练数据以什么形式出现？`, o: ['两两之间的内积', '每个点到原点的长度', '两类各自的均值向量', '协方差矩阵的逆矩阵'], a: 0, e: '只用到内积，所以把内积换成别的"相似度"就能得到非线性分类器，这是下一章核技巧的起点。' }
     ],
     drills: [
-      { q: R`最小化 \(x^2+2y^2\)，满足 \(x+y=3\)。求最优点、最优值和乘子。`, s: [R`\(\mathcal L=x^2+2y^2+\lambda(x+y-3)\)`, R`\(2x+\lambda=0,\ 4y+\lambda=0\Rightarrow x=2y\)`, R`代入约束：\(3y=3\)`], a: R`\((2,1)\)，最优值 6，\(\lambda=-4\)。约束右边从 3 变到 3.1，最优值约增加 \(0.4\)` },
-      { q: R`最小化 \((x-2)^2+(y-1)^2\)，满足 \(x+y\le1\)。用 KKT 求解。`, s: [R`无约束最低点 \((2,1)\)：\(2+1=3\gt1\)，不可行，所以约束起作用`, R`平稳：\(2(x-2)+\alpha=0,\ 2(y-1)+\alpha=0\Rightarrow x-2=y-1\)`, R`配合 \(x+y=1\)：\(x=1,\ y=0\)`, R`\(\alpha=2(2-1)=2\ge0\) ✓，互补松弛：\(2\times0=0\) ✓`], a: R`\((1,0)\)，\(\alpha=2\)，最优值 2` },
-      { q: R`\((0,2)\) 和 \((2,2)\) 标 \(+1\)，\((1,0)\) 标 \(-1\)。求硬间隔 SVM 的 \(\mathbf w,b\)、街宽和全部 \(\alpha\)。`, s: [R`红点连成水平边 \(x_2=2\)，蓝点在 \(x_2=0\)，所以边界是 \(x_2=1\)，\(\mathbf w=(0,c)\)`, R`\(2c+b=1,\ b=-1\Rightarrow c=1\)，\(\mathbf w=(0,1)^\top,\ b=-1\)，街宽 2`, R`\(\mathbf w=\alpha_1(0,2)+\alpha_2(2,2)-\alpha_3(1,0)\)：第 1 维 \(2\alpha_2-\alpha_3=0\)，第 2 维 \(2\alpha_1+2\alpha_2=1\)`, R`\(\alpha_1+\alpha_2=\alpha_3\)，解得 \(\alpha_3=0.5\)`], a: R`\(\mathbf w=(0,1)^\top,\ b=-1\)，街宽 2，\(\boldsymbol\alpha=(0.25,0.25,0.5)\)。检查：\(\sum\alpha=1=\|\mathbf w\|^2\) ✓` },
-      { q: R`\(\mathbf w=(1,-1)^\top,\ b=0.5,\ C=2\)。四个点：\((2,0)\) 标 \(+1\)，\((1,1)\) 标 \(+1\)，\((0,1)\) 标 \(-1\)，\((1,0)\) 标 \(-1\)。求每个 \(\xi\) 和软间隔目标值。`, s: [R`\(f\)：\(2.5,\ 0.5,\ -0.5,\ 1.5\)`, R`\(yf\)：\(2.5,\ 0.5,\ 0.5,\ -1.5\)`, R`\(\xi=\max(0,1-yf)\)：\(0,\ 0.5,\ 0.5,\ 2.5\)，和为 3.5`, R`目标 \(=\frac12\times2+2\times3.5\)`], a: R`\(\xi=(0,0.5,0.5,2.5)\)，目标值 8。第 4 个点 \(\xi\gt1\)，被分错` }
+      { q: R`最小化 \(x^2+2y^2\)，满足 \(x+y=3\)。求最优点、最优值和乘子。`, en: R`Minimise \(x^2+2y^2\) subject to \(x+y=3\). Determine the optimal point, the optimal value and the multiplier.`, s: [R`\(\mathcal L=x^2+2y^2+\lambda(x+y-3)\)`, R`\(2x+\lambda=0,\ 4y+\lambda=0\Rightarrow x=2y\)`, R`代入约束：\(3y=3\)`], a: R`\((2,1)\)，最优值 6，\(\lambda=-4\)。约束右边从 3 变到 3.1，最优值约增加 \(0.4\)` },
+      { q: R`最小化 \((x-2)^2+(y-1)^2\)，满足 \(x+y\le1\)。用 KKT 求解。`, en: R`Minimise \((x-2)^2+(y-1)^2\) subject to \(x+y\le1\). Solve using the KKT conditions.`, s: [R`无约束最低点 \((2,1)\)：\(2+1=3\gt1\)，不可行，所以约束起作用`, R`平稳：\(2(x-2)+\alpha=0,\ 2(y-1)+\alpha=0\Rightarrow x-2=y-1\)`, R`配合 \(x+y=1\)：\(x=1,\ y=0\)`, R`\(\alpha=2(2-1)=2\ge0\) ✓，互补松弛：\(2\times0=0\) ✓`], a: R`\((1,0)\)，\(\alpha=2\)，最优值 2` },
+      { q: R`\((0,2)\) 和 \((2,2)\) 标 \(+1\)，\((1,0)\) 标 \(-1\)。求硬间隔 SVM 的 \(\mathbf w,b\)、街宽和全部 \(\alpha\)。`, en: R`The points \((0,2)\) and \((2,2)\) are labelled \(+1\), and \((1,0)\) is labelled \(-1\). Determine \(\mathbf w,b\), the margin width and all \(\alpha\) of the hard-margin SVM.`, s: [R`红点连成水平边 \(x_2=2\)，蓝点在 \(x_2=0\)，所以边界是 \(x_2=1\)，\(\mathbf w=(0,c)\)`, R`\(2c+b=1,\ b=-1\Rightarrow c=1\)，\(\mathbf w=(0,1)^\top,\ b=-1\)，街宽 2`, R`\(\mathbf w=\alpha_1(0,2)+\alpha_2(2,2)-\alpha_3(1,0)\)：第 1 维 \(2\alpha_2-\alpha_3=0\)，第 2 维 \(2\alpha_1+2\alpha_2=1\)`, R`\(\alpha_1+\alpha_2=\alpha_3\)，解得 \(\alpha_3=0.5\)`], a: R`\(\mathbf w=(0,1)^\top,\ b=-1\)，街宽 2，\(\boldsymbol\alpha=(0.25,0.25,0.5)\)。检查：\(\sum\alpha=1=\|\mathbf w\|^2\) ✓` },
+      { q: R`\(\mathbf w=(1,-1)^\top,\ b=0.5,\ C=2\)。四个点：\((2,0)\) 标 \(+1\)，\((1,1)\) 标 \(+1\)，\((0,1)\) 标 \(-1\)，\((1,0)\) 标 \(-1\)。求每个 \(\xi\) 和软间隔目标值。`, en: R`\(\mathbf w=(1,-1)^\top,\ b=0.5,\ C=2\). Four points: \((2,0)\) labelled \(+1\), \((1,1)\) labelled \(+1\), \((0,1)\) labelled \(-1\), \((1,0)\) labelled \(-1\). Compute every \(\xi\) and the value of the soft-margin objective.`, s: [R`\(f\)：\(2.5,\ 0.5,\ -0.5,\ 1.5\)`, R`\(yf\)：\(2.5,\ 0.5,\ 0.5,\ -1.5\)`, R`\(\xi=\max(0,1-yf)\)：\(0,\ 0.5,\ 0.5,\ 2.5\)，和为 3.5`, R`目标 \(=\frac12\times2+2\times3.5\)`], a: R`\(\xi=(0,0.5,0.5,2.5)\)，目标值 8。第 4 个点 \(\xi\gt1\)，被分错` }
     ],
     summary: [
       { t: '拉格朗日乘子', d: '梯度平行；λ 是约束的价格', f: R`\mathcal L=f+\lambda h` },
@@ -199,6 +199,10 @@
       { t: '对偶', d: '只剩内积，每个点一个 α', f: R`\max\sum\alpha_n-\tfrac12\|\mathbf w\|^2` },
       { t: '支持向量', d: 'α > 0 的点决定边界', f: R`\mathbf w=\sum_n\alpha_ny_n\mathbf x_n` },
       { t: '软间隔', d: 'C 是违规单价；等价于 hinge + L2', f: R`\sum\max(0,1-y_nf)+\tfrac1{2C}\|\mathbf w\|^2` }
+    ],
+    read: [
+      { b: 'bishop', s: '7.1 节', t: '读最大间隔、对偶和软间隔' },
+      { b: 'pml1', s: '8.5 节、17.3 节', t: '读约束优化与 KKT，再看 SVM' }
     ]
   });
   void sub;

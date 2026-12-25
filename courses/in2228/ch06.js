@@ -171,10 +171,10 @@
       { q: '由粗到精（金字塔）最主要的好处是？', o: ['减少计算时占用的内存', '让大位移在粗层变小', '提高图像的有效分辨率', '让算法不再依赖角点'], a: 1, e: '缩小一半，位移也缩小一半；模糊还会抹掉干扰的小坑，让线性化重新有效。' }
     ],
     drills: [
-      { q: $`窗口里三个像素的 \((I_x,I_y,I_t)\)：(2, 0, −2)、(0, 1, −1)、(1, 1, −2)。用 Lucas–Kanade 求 \(\mathbf v\)。`, s: [$`\(\mathbf M=\begin{bmatrix}4+0+1&0+0+1\\1&0+1+1\end{bmatrix}=\begin{bmatrix}5&1\\1&2\end{bmatrix}\)`, $`\(\mathbf q=(-4+0-2,\ 0-1-2)=(-6,-3)\)`, $`解 \(5u+v=6,\ u+2v=3\)：\(u=1,\ v=1\)`], a: $`\(\mathbf v=(1,1)\)，三条约束都精确满足` },
-      { q: $`证明：若窗口内所有梯度都平行于同一个向量 \(\mathbf n\)，则 \(\mathbf M\) 不可逆，并说出核。`, s: [$`设 \(\nabla I_k=c_k\mathbf n\)，则 \(\mathbf M=\sum_kc_k^2\,\mathbf n\mathbf n^{\top}\)，秩 ≤ 1`, $`取 \(\mathbf t\perp\mathbf n\)：\(\mathbf M\mathbf t=\sum c_k^2\,\mathbf n(\mathbf n^{\top}\mathbf t)=\mathbf 0\)`], a: $`\(\mathbf M\) 的核是垂直于 \(\mathbf n\) 的方向，也就是沿着边缘的方向：这就是孔径问题` },
-      { q: $`\(\kappa=0.05\)，\(\mathbf M=\begin{bmatrix}8&0\\0&7\end{bmatrix}\)。算 Harris 响应，并判断类型。把图像对比度提高到 2 倍，响应变成多少？`, s: [$`\(\det=56,\ \mathrm{tr}=15\)，\(C=56-0.05\times225=44.75\)`, $`对比度 ×2 ⇒ 梯度 ×2 ⇒ \(\mathbf M\) ×4 ⇒ \(\det\) 和 \(\mathrm{tr}^2\) 都 ×16`], a: '44.75，是角；对比度翻倍后为 716，所以阈值不能写死，要按图像调整' },
-      { q: $`外点比例 30%，成功概率 99%。单应估计（\(s=4\)）要抽多少次？`, s: [$`\((1-0.3)^4=0.2401\)`, $`\(N=\ln0.01/\ln(1-0.2401)=16.8\)`], a: '17 次' }
+      { en: $`Three pixels in a window have \((I_x,I_y,I_t)\) equal to (2, 0, −2), (0, 1, −1), (1, 1, −2). Compute \(\mathbf v\) with the Lucas–Kanade method.`, q: $`窗口里三个像素的 \((I_x,I_y,I_t)\)：(2, 0, −2)、(0, 1, −1)、(1, 1, −2)。用 Lucas–Kanade 求 \(\mathbf v\)。`, s: [$`\(\mathbf M=\begin{bmatrix}4+0+1&0+0+1\\1&0+1+1\end{bmatrix}=\begin{bmatrix}5&1\\1&2\end{bmatrix}\)`, $`\(\mathbf q=(-4+0-2,\ 0-1-2)=(-6,-3)\)`, $`解 \(5u+v=6,\ u+2v=3\)：\(u=1,\ v=1\)`], a: $`\(\mathbf v=(1,1)\)，三条约束都精确满足` },
+      { en: $`Show that if all gradients in a window are parallel to the same vector \(\mathbf n\), then \(\mathbf M\) is not invertible, and state its kernel.`, q: $`证明：若窗口内所有梯度都平行于同一个向量 \(\mathbf n\)，则 \(\mathbf M\) 不可逆，并说出核。`, s: [$`设 \(\nabla I_k=c_k\mathbf n\)，则 \(\mathbf M=\sum_kc_k^2\,\mathbf n\mathbf n^{\top}\)，秩 ≤ 1`, $`取 \(\mathbf t\perp\mathbf n\)：\(\mathbf M\mathbf t=\sum c_k^2\,\mathbf n(\mathbf n^{\top}\mathbf t)=\mathbf 0\)`], a: $`\(\mathbf M\) 的核是垂直于 \(\mathbf n\) 的方向，也就是沿着边缘的方向：这就是孔径问题` },
+      { en: $`\(\kappa=0.05\), \(\mathbf M=\begin{bmatrix}8&0\\0&7\end{bmatrix}\). Compute the Harris response and classify the window. What does the response become if the image contrast is doubled?`, q: $`\(\kappa=0.05\)，\(\mathbf M=\begin{bmatrix}8&0\\0&7\end{bmatrix}\)。算 Harris 响应，并判断类型。把图像对比度提高到 2 倍，响应变成多少？`, s: [$`\(\det=56,\ \mathrm{tr}=15\)，\(C=56-0.05\times225=44.75\)`, $`对比度 ×2 ⇒ 梯度 ×2 ⇒ \(\mathbf M\) ×4 ⇒ \(\det\) 和 \(\mathrm{tr}^2\) 都 ×16`], a: '44.75，是角；对比度翻倍后为 716，所以阈值不能写死，要按图像调整' },
+      { en: $`The outlier ratio is 30% and the desired success probability is 99%. How many samples are needed for homography estimation (\(s=4\))?`, q: $`外点比例 30%，成功概率 99%。单应估计（\(s=4\)）要抽多少次？`, s: [$`\((1-0.3)^4=0.2401\)`, $`\(N=\ln0.01/\ln(1-0.2401)=16.8\)`], a: '17 次' }
     ],
     summary: [
       { t: '光流约束', d: '亮度恒定 + 小位移；一条方程', f: '\\nabla I^{\\top}\\mathbf v+I_t=0' },
@@ -183,6 +183,10 @@
       { t: 'Harris', d: '角：两个特征值都大', f: 'C=\\det\\mathbf M-\\kappa\\,\\mathrm{tr}^2\\mathbf M' },
       { t: 'NCC', d: '去均值后的夹角余弦，不怕光照', f: '\\frac{(\\mathbf a-\\bar a)^{\\top}(\\mathbf b-\\bar b)}{\\|\\cdot\\|\\,\\|\\cdot\\|}' },
       { t: 'RANSAC', d: '抽最少点，数内点', f: 'N=\\frac{\\log(1-p)}{\\log(1-(1-\\varepsilon)^s)}' }
+    ],
+    read: [
+      { b: 'm', s: '第 4 章 4.1–4.3 节', t: '光流跟踪、归一化互相关和角点选取。' },
+      { b: 'h', s: '第 4 章 4.7 节', t: 'RANSAC 等鲁棒估计，抽样次数的公式在这里。' }
     ]
   });
 })();

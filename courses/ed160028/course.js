@@ -19,6 +19,12 @@ RCI.course({
     { title: '关节空间控制', en: 'Regelung im Gelenkraum / Joint-Space Control' },
     { title: '工作空间控制与力控制', en: 'Regelung im Arbeitsraum, Kraftregelung / Task-Space and Force Control' }
   ],
+  books: {
+    mr: { a: 'K. M. Lynch, F. C. Park', t: 'Modern Robotics: Mechanics, Planning, and Control', e: 'Cambridge University Press，2017；作者提供免费预印本（2017 年 5 月版），节号按预印本', url: 'https://hades.mech.northwestern.edu/images/7/7f/MR.pdf', free: true },
+    sic: { a: 'B. Siciliano, L. Sciavicco, L. Villani, G. Oriolo', t: 'Robotics: Modelling, Planning and Control', e: 'Springer，2009（模块描述记作 2010 年印本）', url: 'https://link.springer.com/book/9781846286414' },
+    craig: { a: 'J. J. Craig', t: 'Introduction to Robotics: Mechanics and Control', e: '第 4 版，Pearson，2018', url: 'https://www.pearson.com/en-us/subject-catalog/p/introduction-to-robotics-mechanics-and-control/P200000003304/9780133489798' },
+    pf: { a: 'F. Pfeiffer, E. Reithmeier', t: 'Roboterdynamik: Eine Einführung in die Grundlagen und technischen Anwendungen', e: 'Teubner，1987（德文）' }
+  },
   syllabus: [
     { off: 'die Struktur zu analysieren (steife serielle Roboter)', zh: '分析刚性串联机器人的结构', ch: [1, 3] },
     { off: 'physische Komponenten gängiger Roboter', zh: '常见机器人的实物部件', ch: [1, 9] },

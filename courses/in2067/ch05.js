@@ -218,10 +218,10 @@
       { q: R`阻尼最小二乘里把 \(\lambda\) 调大，会怎样？`, o: ['收敛变得更快，但更容易甩飞', '能到达工作空间以外的点', '每步更小、更稳，但收敛更慢', '没有影响，λ 只影响显示'], a: 2, e: R`\(\lambda\) 惩罚关节动作的大小。越大，每步走得越保守，奇异附近越稳，代价是靠近目标更慢。` }
     ],
     drills: [
-      { q: R`平面 2R，\(l_1=0.5,\ l_2=0.4\)，目标 \((0.3,\ 0.6)\)。求全部逆解。`, s: [R`\(r^2=0.09+0.36=0.45\)，\(\cos\theta_2=\dfrac{0.45-0.25-0.16}{0.4}=0.1\)`, R`\(\theta_2=\pm84.3^\circ\)，\(s_2=\pm0.995\)`, R`\(\beta=\operatorname{atan2}(0.6,0.3)=63.4^\circ\)`, R`\(\psi=\operatorname{atan2}(\pm0.398,\ 0.54)=\pm36.4^\circ\)`, R`\(\theta_1=63.4^\circ\mp36.4^\circ\)`], a: R`\((27.0^\circ,\ 84.3^\circ)\) 和 \((99.8^\circ,\ -84.3^\circ)\)` },
-      { q: R`平面 3R，\(l=(1,1,0.5)\)，要求末端在 \((1.5,\ 1)\)、朝向 \(\phi=0^\circ\)。求全部逆解。`, s: [R`先退回手腕：\((1.5-0.5\cos0^\circ,\ 1-0.5\sin0^\circ)=(1,\ 1)\)`, R`前两关节是 2R：\(\cos\theta_2=(2-1-1)/2=0\)，\(\theta_2=\pm90^\circ\)`, R`\(\theta_2=90^\circ\)：\(\theta_1=45^\circ-45^\circ=0^\circ\)；\(\theta_2=-90^\circ\)：\(\theta_1=90^\circ\)`, R`\(\theta_3=\phi-\theta_1-\theta_2\)`], a: R`\((0^\circ,90^\circ,-90^\circ)\) 和 \((90^\circ,-90^\circ,0^\circ)\)` },
-      { q: R`解方程 \(\sqrt3\cos\theta+\sin\theta=1\)，并验算。`, s: [R`\(\rho=\sqrt{3+1}=2\)，\(\gamma=\operatorname{atan2}(1,\sqrt3)=30^\circ\)`, R`\(\arccos(1/2)=60^\circ\)`, R`\(\theta=30^\circ\pm60^\circ\)`, R`验算 \(90^\circ\)：\(0+1=1\) ✓；\(-30^\circ\)：\(\sqrt3\times0.866-0.5=1\) ✓`], a: R`\(\theta=90^\circ\) 或 \(-30^\circ\)` },
-      { q: R`平面 RP 臂：\(x=r\cos\theta,\ y=r\sin\theta\)，\(0<r\le1.2\)。目标 \((-0.6,\ 0.8)\)。求逆解；若目标改为 \((-0.9,\ 1.2)\) 呢？`, s: [R`\(r=\sqrt{0.36+0.64}=1\le1.2\)，可达`, R`\(\theta=\operatorname{atan2}(0.8,-0.6)=126.9^\circ\)`, R`第二个目标：\(r=\sqrt{0.81+1.44}=1.5>1.2\)`], a: R`\((\theta,r)=(126.9^\circ,\ 1)\)，只有一组（因为 \(r>0\)）；第二个目标无解` }
+      { en: R`Planar 2R arm with \(l_1=0.5,\ l_2=0.4\) and goal \((0.3,\ 0.6)\). Compute all inverse kinematic solutions.`, q: R`平面 2R，\(l_1=0.5,\ l_2=0.4\)，目标 \((0.3,\ 0.6)\)。求全部逆解。`, s: [R`\(r^2=0.09+0.36=0.45\)，\(\cos\theta_2=\dfrac{0.45-0.25-0.16}{0.4}=0.1\)`, R`\(\theta_2=\pm84.3^\circ\)，\(s_2=\pm0.995\)`, R`\(\beta=\operatorname{atan2}(0.6,0.3)=63.4^\circ\)`, R`\(\psi=\operatorname{atan2}(\pm0.398,\ 0.54)=\pm36.4^\circ\)`, R`\(\theta_1=63.4^\circ\mp36.4^\circ\)`], a: R`\((27.0^\circ,\ 84.3^\circ)\) 和 \((99.8^\circ,\ -84.3^\circ)\)` },
+      { en: R`Planar 3R arm with \(l=(1,1,0.5)\). The end effector is required to be at \((1.5,\ 1)\) with orientation \(\phi=0^\circ\). Compute all inverse kinematic solutions.`, q: R`平面 3R，\(l=(1,1,0.5)\)，要求末端在 \((1.5,\ 1)\)、朝向 \(\phi=0^\circ\)。求全部逆解。`, s: [R`先退回手腕：\((1.5-0.5\cos0^\circ,\ 1-0.5\sin0^\circ)=(1,\ 1)\)`, R`前两关节是 2R：\(\cos\theta_2=(2-1-1)/2=0\)，\(\theta_2=\pm90^\circ\)`, R`\(\theta_2=90^\circ\)：\(\theta_1=45^\circ-45^\circ=0^\circ\)；\(\theta_2=-90^\circ\)：\(\theta_1=90^\circ\)`, R`\(\theta_3=\phi-\theta_1-\theta_2\)`], a: R`\((0^\circ,90^\circ,-90^\circ)\) 和 \((90^\circ,-90^\circ,0^\circ)\)` },
+      { en: R`Solve the equation \(\sqrt3\cos\theta+\sin\theta=1\) and verify your solutions.`, q: R`解方程 \(\sqrt3\cos\theta+\sin\theta=1\)，并验算。`, s: [R`\(\rho=\sqrt{3+1}=2\)，\(\gamma=\operatorname{atan2}(1,\sqrt3)=30^\circ\)`, R`\(\arccos(1/2)=60^\circ\)`, R`\(\theta=30^\circ\pm60^\circ\)`, R`验算 \(90^\circ\)：\(0+1=1\) ✓；\(-30^\circ\)：\(\sqrt3\times0.866-0.5=1\) ✓`], a: R`\(\theta=90^\circ\) 或 \(-30^\circ\)` },
+      { en: R`Planar RP arm: \(x=r\cos\theta,\ y=r\sin\theta\), \(0<r\le1.2\). The goal is \((-0.6,\ 0.8)\). Compute the inverse kinematics. What if the goal is changed to \((-0.9,\ 1.2)\)?`, q: R`平面 RP 臂：\(x=r\cos\theta,\ y=r\sin\theta\)，\(0<r\le1.2\)。目标 \((-0.6,\ 0.8)\)。求逆解；若目标改为 \((-0.9,\ 1.2)\) 呢？`, s: [R`\(r=\sqrt{0.36+0.64}=1\le1.2\)，可达`, R`\(\theta=\operatorname{atan2}(0.8,-0.6)=126.9^\circ\)`, R`第二个目标：\(r=\sqrt{0.81+1.44}=1.5>1.2\)`], a: R`\((\theta,r)=(126.9^\circ,\ 1)\)，只有一组（因为 \(r>0\)）；第二个目标无解` }
     ],
     summary: [
       { t: '先看有没有解', d: '目标在圆环内 2 组、边界 1 组、外面 0 组', f: R`|l_1-l_2|\le r\le l_1+l_2` },
@@ -230,6 +230,10 @@
       { t: '单个方程', d: R`合成一条波，\(|c|\) 太大就无解`, f: R`\theta=\operatorname{atan2}(b,a)\pm\arccos\frac{c}{\sqrt{a^2+b^2}}` },
       { t: '六轴臂', d: '退回腕心，前三和后三分开解，最多 8 组', f: R`\mathbf p_{wc}=\mathbf p-d_T\,\hat{\mathbf z}_T` },
       { t: '数值法', d: '估一步、走一步；奇异附近加阻尼', f: R`\Delta\mathbf q=\mathbf J^{\top}(\mathbf J\mathbf J^{\top}+\lambda^2\mathbf I)^{-1}\mathbf e` }
+    ],
+    read: [
+      { b: 'craig', s: '第 4 章', t: '读可解性、多解和解析解的代数与几何做法' },
+      { b: 'mr', s: '第 6 章 6.1、6.2 节', t: '读解析逆解和数值逆解' }
     ]
   });
 })();

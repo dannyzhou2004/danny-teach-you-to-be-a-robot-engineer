@@ -157,10 +157,10 @@
       { q: $`在 \(SE(3)\) 里，先做 \((\mathbf R_1,\mathbf T_1)\) 再做 \((\mathbf R_2,\mathbf T_2)\)，总平移是？`, o: [$`\(\mathbf T_1+\mathbf T_2\)`, $`\(\mathbf R_2\mathbf T_1+\mathbf T_2\)`, $`\(\mathbf R_1\mathbf T_2+\mathbf T_1\)`, $`\(\mathbf R_2\mathbf R_1\mathbf T_1\)`], a: 1, e: $`\(\mathbf R_2(\mathbf R_1\mathbf x+\mathbf T_1)+\mathbf T_2=\mathbf R_2\mathbf R_1\mathbf x+\mathbf R_2\mathbf T_1+\mathbf T_2\)。` }
     ],
     drills: [
-      { q: $`求 \(\mathbf A=\begin{bmatrix}3&0\\4&5\end{bmatrix}\) 的奇异值，以及 \(\mathbf v_1,\mathbf u_1\)。`, s: [$`\(\mathbf A^{\top}\mathbf A=\begin{bmatrix}25&20\\20&25\end{bmatrix}\)，特征值 \(25\pm20=45,\,5\)`, $`\(\sigma_1=\sqrt{45}=3\sqrt5\approx6.71,\ \sigma_2=\sqrt5\approx2.24\)；检查：\(\sigma_1\sigma_2=15=|\det\mathbf A|\)`, $`\(\mathbf v_1=\tfrac1{\sqrt2}(1,1)\)，\(\mathbf A\mathbf v_1=\tfrac1{\sqrt2}(3,9)\)`, $`除以 \(3\sqrt5\)：\(\mathbf u_1=\tfrac1{\sqrt{10}}(1,3)\)`], a: $`\(\sigma=(3\sqrt5,\sqrt5)\)，\(\mathbf v_1=\tfrac1{\sqrt2}(1,1)\)，\(\mathbf u_1=\tfrac1{\sqrt{10}}(1,3)\)` },
-      { q: $`用 \(y=ax+b\) 拟合 (0,1)、(1,1)、(2,3)、(3,4)。`, s: [$`\(\mathbf A^{\top}\mathbf A=\begin{bmatrix}14&6\\6&4\end{bmatrix}\)（\(\sum x^2=14,\ \sum x=6,\ n=4\)）`, $`\(\mathbf A^{\top}\mathbf b=(0+1+6+12,\ 1+1+3+4)=(19,9)\)`, $`行列式 \(56-36=20\)：\(a=(4\cdot19-6\cdot9)/20=1.1\)，\(b=(14\cdot9-6\cdot19)/20=0.6\)`], a: $`\(y=1.1x+0.6\)` },
-      { q: $`证明：若 \(\mathbf R\in O(n)\)，则对任意 \(\mathbf A\)，\(\mathbf R\mathbf A\) 和 \(\mathbf A\) 的奇异值相同。`, s: [$`\((\mathbf R\mathbf A)^{\top}(\mathbf R\mathbf A)=\mathbf A^{\top}\mathbf R^{\top}\mathbf R\mathbf A=\mathbf A^{\top}\mathbf A\)`, '两者的 AᵀA 完全一样，特征值相同，开方后奇异值相同'], a: $`得证。第 7 章会用它说明本质矩阵 \(\hat{\mathbf T}\mathbf R\) 的奇异值只和 \(\mathbf T\) 有关` },
-      { q: $`\(\mathbf A=\begin{bmatrix}1&2\\2&4\end{bmatrix}\)。求伪逆 \(\mathbf A^{+}\)。`, s: [$`秩 1：\(\mathbf A=\begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}1&2\end{bmatrix}\)，两个因子的长度都是 \(\sqrt5\)，所以 \(\sigma_1=5\)，\(\mathbf u_1=\mathbf v_1=\tfrac1{\sqrt5}(1,2)\)`, $`\(\mathbf A^{+}=\tfrac1{\sigma_1}\mathbf v_1\mathbf u_1^{\top}=\tfrac1{25}\begin{bmatrix}1&2\\2&4\end{bmatrix}\)`], a: $`\(\mathbf A^{+}=\begin{bmatrix}0.04&0.08\\0.08&0.16\end{bmatrix}\)，普通的逆不存在` }
+      { en: $`Compute the singular values of \(\mathbf A=\begin{bmatrix}3&0\\4&5\end{bmatrix}\), as well as \(\mathbf v_1,\mathbf u_1\).`, q: $`求 \(\mathbf A=\begin{bmatrix}3&0\\4&5\end{bmatrix}\) 的奇异值，以及 \(\mathbf v_1,\mathbf u_1\)。`, s: [$`\(\mathbf A^{\top}\mathbf A=\begin{bmatrix}25&20\\20&25\end{bmatrix}\)，特征值 \(25\pm20=45,\,5\)`, $`\(\sigma_1=\sqrt{45}=3\sqrt5\approx6.71,\ \sigma_2=\sqrt5\approx2.24\)；检查：\(\sigma_1\sigma_2=15=|\det\mathbf A|\)`, $`\(\mathbf v_1=\tfrac1{\sqrt2}(1,1)\)，\(\mathbf A\mathbf v_1=\tfrac1{\sqrt2}(3,9)\)`, $`除以 \(3\sqrt5\)：\(\mathbf u_1=\tfrac1{\sqrt{10}}(1,3)\)`], a: $`\(\sigma=(3\sqrt5,\sqrt5)\)，\(\mathbf v_1=\tfrac1{\sqrt2}(1,1)\)，\(\mathbf u_1=\tfrac1{\sqrt{10}}(1,3)\)` },
+      { en: $`Fit \(y=ax+b\) to the points (0,1), (1,1), (2,3), (3,4).`, q: $`用 \(y=ax+b\) 拟合 (0,1)、(1,1)、(2,3)、(3,4)。`, s: [$`\(\mathbf A^{\top}\mathbf A=\begin{bmatrix}14&6\\6&4\end{bmatrix}\)（\(\sum x^2=14,\ \sum x=6,\ n=4\)）`, $`\(\mathbf A^{\top}\mathbf b=(0+1+6+12,\ 1+1+3+4)=(19,9)\)`, $`行列式 \(56-36=20\)：\(a=(4\cdot19-6\cdot9)/20=1.1\)，\(b=(14\cdot9-6\cdot19)/20=0.6\)`], a: $`\(y=1.1x+0.6\)` },
+      { en: $`Show that if \(\mathbf R\in O(n)\), then for every \(\mathbf A\) the matrices \(\mathbf R\mathbf A\) and \(\mathbf A\) have the same singular values.`, q: $`证明：若 \(\mathbf R\in O(n)\)，则对任意 \(\mathbf A\)，\(\mathbf R\mathbf A\) 和 \(\mathbf A\) 的奇异值相同。`, s: [$`\((\mathbf R\mathbf A)^{\top}(\mathbf R\mathbf A)=\mathbf A^{\top}\mathbf R^{\top}\mathbf R\mathbf A=\mathbf A^{\top}\mathbf A\)`, '两者的 AᵀA 完全一样，特征值相同，开方后奇异值相同'], a: $`得证。第 7 章会用它说明本质矩阵 \(\hat{\mathbf T}\mathbf R\) 的奇异值只和 \(\mathbf T\) 有关` },
+      { en: $`\(\mathbf A=\begin{bmatrix}1&2\\2&4\end{bmatrix}\). Compute the pseudoinverse \(\mathbf A^{+}\).`, q: $`\(\mathbf A=\begin{bmatrix}1&2\\2&4\end{bmatrix}\)。求伪逆 \(\mathbf A^{+}\)。`, s: [$`秩 1：\(\mathbf A=\begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}1&2\end{bmatrix}\)，两个因子的长度都是 \(\sqrt5\)，所以 \(\sigma_1=5\)，\(\mathbf u_1=\mathbf v_1=\tfrac1{\sqrt5}(1,2)\)`, $`\(\mathbf A^{+}=\tfrac1{\sigma_1}\mathbf v_1\mathbf u_1^{\top}=\tfrac1{25}\begin{bmatrix}1&2\\2&4\end{bmatrix}\)`], a: $`\(\mathbf A^{+}=\begin{bmatrix}0.04&0.08\\0.08&0.16\end{bmatrix}\)，普通的逆不存在` }
     ],
     summary: [
       { t: '特征分解', d: '对称矩阵：正交的主轴 + 实特征值', f: '\\mathbf S=\\mathbf V\\boldsymbol\\Lambda\\mathbf V^{\\top}' },
@@ -169,6 +169,10 @@
       { t: '最小二乘', d: '残差垂直于像；伪逆给最短解', f: '\\mathbf A^{\\top}\\mathbf A\\mathbf x=\\mathbf A^{\\top}\\mathbf b' },
       { t: '齐次最小二乘', d: '单位长度约束下，取 V 的最后一列', f: '\\min_{\\|\\mathbf x\\|=1}\\|\\mathbf A\\mathbf x\\|=\\sigma_n' },
       { t: '矩阵群', d: 'SO ⊂ O ⊂ GL；SE ⊂ E ⊂ 仿射', f: '\\begin{bmatrix}\\mathbf R&\\mathbf T\\\\\\mathbf 0^{\\top}&1\\end{bmatrix}\\in SE(3)' }
+    ],
+    read: [
+      { b: 'm', s: '附录 A.2、A.7', t: '矩阵群和 SVD 的推导与几何意义。' },
+      { b: 'h', s: '附录 5', t: '用 SVD 解各种最小二乘问题。' }
     ]
   });
 })();

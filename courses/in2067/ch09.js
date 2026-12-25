@@ -14,7 +14,7 @@
         why: ['牛顿–欧拉要画受力图、逐杆换坐标系，容易出错。', '能量只是一个数，没有方向，不用换坐标系。', '日常：荡秋千，高处慢、低处快，两种能量来回换｜工业现场：液压臂下放重物时回收势能，就是按这本账算的'],
         q: '不画受力图，能不能只用能量描述运动？',
         body: R`<b>动能</b> \(K\)：因为在动而有的能量。一根杆分两份：质心移动 + 绕质心转动：\[K=\tfrac12mv_C^2+\tfrac12I_C\omega^2\]<b>势能</b> \(U\)：因为在高处而有的能量，\(U=mgh\)，\(h\) 是质心高度，零点任选。<br>没有摩擦、没有电机时，\(K+U\) 不变。<br>推导方程用的却是两者之<b>差</b>，叫<b>拉格朗日函数</b>（Lagrangian）：\[\mathcal L=K-U\]多根杆就把每根的 \(K\)、\(U\) 直接相加。`,
-        bodyS: '摆从高处荡下来，"高度的钱"（<b>绿</b>）慢慢换成"速度的钱"（<b>蓝</b>）；荡上去又换回来。两叠钱加起来一直一样多。<br>看右边的柱子此消彼长，黑线标出的总数不动。拖动起始角度，钱的总数才会变。',
+        bodyS: '摆从高处荡下来，"高度的钱"（<b>绿</b>）慢慢换成"速度的钱"（<b>蓝</b>）；荡上去又换回来。两叠钱加起来一直一样多。<br>看右边的柱子此消彼长，那道横线标出的总数不动。拖动起始角度，钱的总数才会变。',
         one: R`\(K\) 是运动的账，\(U\) 是高度的账，\(\mathcal L=K-U\)。`, next: '有了 K 和 U，怎样得到力矩？',
         ex: { q: R`均匀杆 \(m=2\) kg、\(l=1\) m，一端铰接，从水平位置松手。落到最低点时角速度多大？`, s: [R`质心下降 \(l/2\)：势能减少 \(mg\tfrac l2=9.81\) J`, R`动能 \(\tfrac12\cdot\tfrac13ml^2\,\omega^2=\tfrac13\omega^2\)`, R`\(\omega^2=29.43\)`], a: R`\(\omega=5.42\) rad/s` },
         scene: '2d', view: { x: [-1.1, 1.9], y: [-1.15, .75] },
@@ -203,10 +203,10 @@
       { q: '要在控制器里每毫秒计算 6 轴机器人的力矩，通常选哪种？', o: ['拉格朗日展开式', '牛顿–欧拉递推', '只算重力项', '画受力图'], a: 1, e: '递推法的计算量只随关节数线性增长，数值计算快而稳定。拉格朗日法适合推导和理解。' }
     ],
     drills: [
-      { q: R`PR 臂：移动关节竖直升降 \(d\)，带着一个转动关节；杆长 \(l\)（质量不计），末端质点 \(m_2\)，滑块质量 \(m_1\)，\(\theta\) 从水平量起。用拉格朗日法推导两条方程。`, s: [R`末端 \((l\cos\theta,\ d+l\sin\theta)\)，\(v^2=\dot d^2+2l\dot d\dot\theta\cos\theta+l^2\dot\theta^2\)`, R`\(K=\tfrac12m_1\dot d^2+\tfrac12m_2v^2\)，\(U=(m_1+m_2)gd+m_2gl\sin\theta\)`, R`对 \(d\)：\(\frac{\partial\mathcal L}{\partial\dot d}=(m_1+m_2)\dot d+m_2l\dot\theta\cos\theta\)，再对时间求导`, R`对 \(\theta\)：\(\frac{\partial\mathcal L}{\partial\dot\theta}=m_2l\dot d\cos\theta+m_2l^2\dot\theta\)；含 \(\dot d\dot\theta\sin\theta\) 的项抵消`], a: R`\[\begin{aligned}f&=(m_1+m_2)(\ddot d+g)+m_2l\,(c_\theta\ddot\theta-s_\theta\dot\theta^2)\\\tau&=m_2l^2\ddot\theta+m_2l\,c_\theta(\ddot d+g)\end{aligned}\]` },
-      { q: R`把上题写成 \(\mathbf M\ddot{\mathbf q}+\mathbf V+\mathbf G\)，\(\mathbf q=(d,\theta)\)。检查 \(\mathbf M\) 是否对称，指出离心项。`, s: [R`\(\ddot d,\ddot\theta\) 的系数：第 1 行 \((m_1+m_2,\ m_2lc_\theta)\)，第 2 行 \((m_2lc_\theta,\ m_2l^2)\)`, '不含加速度、含速度的归 V，含 g 的归 G'], a: R`\(\mathbf M=\begin{bmatrix}m_1+m_2&m_2lc_\theta\\m_2lc_\theta&m_2l^2\end{bmatrix}\)（对称），\(\mathbf V=(-m_2ls_\theta\dot\theta^2,\ 0)\)，\(\mathbf G=((m_1+m_2)g,\ m_2glc_\theta)\)；离心项是 \(-m_2ls_\theta\dot\theta^2\)` },
-      { q: R`均匀杆 2R：\(m=(3,2)\) kg，\(l=(0.5,0.4)\) m。求水平伸直时的 \(\mathbf M\) 和 \(\mathbf G\)；要从静止让两关节以 \((2,0)\) rad/s² 加速，力矩多大？`, s: [R`\(M_{11}=0.0625+0.1875+0.0267+2(0.25+0.04+0.2)=1.257\)`, R`\(M_{12}=0.0267+2(0.04+0.1)=0.307\)，\(M_{22}=0.107\)`, R`\(G_2=2\times0.2\times9.81=3.92\)，\(G_1=(0.75+1)\times9.81+3.92=21.09\)`, R`\(\tau=(2.51+21.09,\ 0.61+3.92)\)`], a: R`\(\tau=(23.6,\ 4.54)\) N·m；手肘虽然"不动"，也要多出 0.61 N·m` },
-      { q: R`某机构 \(K=\tfrac12(a+b\cos q_2)\dot q_1^2+\tfrac12c\,\dot q_2^2\)，\(U=0\)（\(a,b,c\) 为常数）。推导方程，并指出每一项的类型。`, s: [R`\(q_1\)：\(\frac{d}{dt}[(a+b\cos q_2)\dot q_1]=(a+b\cos q_2)\ddot q_1-b\sin q_2\,\dot q_2\dot q_1\)`, R`\(q_2\)：\(c\ddot q_2-\frac{\partial K}{\partial q_2}=c\ddot q_2+\tfrac12b\sin q_2\,\dot q_1^2\)`], a: R`\(\tau_1=(a+b\cos q_2)\ddot q_1-b\sin q_2\dot q_1\dot q_2\)（惯性 + 科氏）；\(\tau_2=c\ddot q_2+\tfrac12b\sin q_2\dot q_1^2\)（惯性 + 离心）` }
+      { en: R`PR arm: a prismatic joint lifts vertically by \(d\) and carries a revolute joint; the link has length \(l\) (massless), with a point mass \(m_2\) at its end; the slider has mass \(m_1\), and \(\theta\) is measured from the horizontal. Derive the two equations of motion using the Lagrangian method.`, q: R`PR 臂：移动关节竖直升降 \(d\)，带着一个转动关节；杆长 \(l\)（质量不计），末端质点 \(m_2\)，滑块质量 \(m_1\)，\(\theta\) 从水平量起。用拉格朗日法推导两条方程。`, s: [R`末端 \((l\cos\theta,\ d+l\sin\theta)\)，\(v^2=\dot d^2+2l\dot d\dot\theta\cos\theta+l^2\dot\theta^2\)`, R`\(K=\tfrac12m_1\dot d^2+\tfrac12m_2v^2\)，\(U=(m_1+m_2)gd+m_2gl\sin\theta\)`, R`对 \(d\)：\(\frac{\partial\mathcal L}{\partial\dot d}=(m_1+m_2)\dot d+m_2l\dot\theta\cos\theta\)，再对时间求导`, R`对 \(\theta\)：\(\frac{\partial\mathcal L}{\partial\dot\theta}=m_2l\dot d\cos\theta+m_2l^2\dot\theta\)；含 \(\dot d\dot\theta\sin\theta\) 的项抵消`], a: R`\[\begin{aligned}f&=(m_1+m_2)(\ddot d+g)+m_2l\,(c_\theta\ddot\theta-s_\theta\dot\theta^2)\\\tau&=m_2l^2\ddot\theta+m_2l\,c_\theta(\ddot d+g)\end{aligned}\]` },
+      { en: R`Write the result of the previous problem in the form \(\mathbf M\ddot{\mathbf q}+\mathbf V+\mathbf G\) with \(\mathbf q=(d,\theta)\). Check that \(\mathbf M\) is symmetric and identify the centrifugal term.`, q: R`把上题写成 \(\mathbf M\ddot{\mathbf q}+\mathbf V+\mathbf G\)，\(\mathbf q=(d,\theta)\)。检查 \(\mathbf M\) 是否对称，指出离心项。`, s: [R`\(\ddot d,\ddot\theta\) 的系数：第 1 行 \((m_1+m_2,\ m_2lc_\theta)\)，第 2 行 \((m_2lc_\theta,\ m_2l^2)\)`, '不含加速度、含速度的归 V，含 g 的归 G'], a: R`\(\mathbf M=\begin{bmatrix}m_1+m_2&m_2lc_\theta\\m_2lc_\theta&m_2l^2\end{bmatrix}\)（对称），\(\mathbf V=(-m_2ls_\theta\dot\theta^2,\ 0)\)，\(\mathbf G=((m_1+m_2)g,\ m_2glc_\theta)\)；离心项是 \(-m_2ls_\theta\dot\theta^2\)` },
+      { en: R`2R arm made of uniform rods: \(m=(3,2)\) kg, \(l=(0.5,0.4)\) m. Compute \(\mathbf M\) and \(\mathbf G\) for the horizontally stretched configuration. Which torques are required to accelerate the two joints from rest with \((2,0)\) rad/s²?`, q: R`均匀杆 2R：\(m=(3,2)\) kg，\(l=(0.5,0.4)\) m。求水平伸直时的 \(\mathbf M\) 和 \(\mathbf G\)；要从静止让两关节以 \((2,0)\) rad/s² 加速，力矩多大？`, s: [R`\(M_{11}=0.0625+0.1875+0.0267+2(0.25+0.04+0.2)=1.257\)`, R`\(M_{12}=0.0267+2(0.04+0.1)=0.307\)，\(M_{22}=0.107\)`, R`\(G_2=2\times0.2\times9.81=3.92\)，\(G_1=(0.75+1)\times9.81+3.92=21.09\)`, R`\(\tau=(2.51+21.09,\ 0.61+3.92)\)`], a: R`\(\tau=(23.6,\ 4.54)\) N·m；手肘虽然"不动"，也要多出 0.61 N·m` },
+      { en: R`A mechanism has \(K=\tfrac12(a+b\cos q_2)\dot q_1^2+\tfrac12c\,\dot q_2^2\) and \(U=0\) (\(a,b,c\) are constants). Derive the equations of motion and state the type of each term.`, q: R`某机构 \(K=\tfrac12(a+b\cos q_2)\dot q_1^2+\tfrac12c\,\dot q_2^2\)，\(U=0\)（\(a,b,c\) 为常数）。推导方程，并指出每一项的类型。`, s: [R`\(q_1\)：\(\frac{d}{dt}[(a+b\cos q_2)\dot q_1]=(a+b\cos q_2)\ddot q_1-b\sin q_2\,\dot q_2\dot q_1\)`, R`\(q_2\)：\(c\ddot q_2-\frac{\partial K}{\partial q_2}=c\ddot q_2+\tfrac12b\sin q_2\,\dot q_1^2\)`], a: R`\(\tau_1=(a+b\cos q_2)\ddot q_1-b\sin q_2\dot q_1\dot q_2\)（惯性 + 科氏）；\(\tau_2=c\ddot q_2+\tfrac12b\sin q_2\dot q_1^2\)（惯性 + 离心）` }
     ],
     summary: [
       { t: '拉格朗日函数', d: '所有杆的动能减去势能', f: R`\mathcal L=K-U` },
@@ -215,6 +215,10 @@
       { t: '统一形式', d: '惯性、速度、重力三堆', f: R`\boldsymbol\tau=\mathbf M\ddot{\mathbf q}+\mathbf V+\mathbf G` },
       { t: 'V 的两类', d: '平方是离心，乘积是科氏，都来自 M 随姿势变化', f: R`h=m_2l_1r_2\sin\theta_2` },
       { t: 'G 与 U', d: '重力项是势能的坡度', f: R`\mathbf G=\partial U/\partial\mathbf q` }
+    ],
+    read: [
+      { b: 'craig', s: '第 6 章（按索引查 "Lagrangian"）', t: '读拉格朗日法和状态空间方程' },
+      { b: 'mr', s: '第 8 章 8.1、8.4 节', t: '读拉格朗日法和闭式动力学方程' }
     ]
   });
 })();

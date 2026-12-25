@@ -133,7 +133,7 @@
         g: { q: '640×480 的彩色原始图像，30 Hz，录 10 分钟。大约多大？', o: ['160 MB', '1.6 GB', '16 GB'], a: 2, why: '一帧 \\(640\\times480\\times3\\approx0.92\\) MB，每秒 30 帧约 27.6 MB，600 秒约 16.6 GB。' },
         why: ['前面几步的故障，只在真车跑起来时才出现。', '录下来就能反复重放，改一次算法跑一次，不用占场地。', '日常：比赛录像回放找失误｜工业现场：每次现场故障都要求附一份录包'],
         q: '调一次算法，就要开一次真车吗？',
-        body: '<b>录包</b>把话题连同时间戳存进文件：<code>ros2 bag record -o run1 /scan /odom /tf /tf_static</code>。之后<br><code>ros2 bag play run1 --clock</code> 按原来的节奏重放，别的节点分不出真假。<code>--clock</code> 会发布录制时的时间，各节点要加参数 <code>use_sim_time:=true</code> 才会跟着它走，否则时间戳看起来都是"很久以前"。<br>图像最占地方。点画面里的话题开关，看 64 GB 够录多久。',
+        body: '<b>录包</b>把话题连同时间戳存进文件：<code>ros2 bag record -o run1 --topics /scan /odom /tf /tf_static</code>。之后<br><code>ros2 bag play run1 --clock</code> 按原来的节奏重放，别的节点分不出真假。<code>--clock</code> 会发布录制时的时间，各节点要加参数 <code>use_sim_time:=true</code> 才会跟着它走，否则时间戳看起来都是"很久以前"。<br>图像最占地方。点画面里的话题开关，看 64 GB 够录多久。',
         bodyS: '教练不会让球员为了看清一个失误，把整场球再踢一遍，他<b>看录像</b>，想看几遍看几遍。<br>录像也占空间：高清原片一会儿就把盘塞满，压缩过的能存很久。画面里每一条是一路数据，点一下决定录不录，看下面的总数。最胖的那条，一眼就能认出来。',
         one: '一次实验都录包；原始图像最占地方，先压缩。', next: '数据录了几十万条，怎么一眼看出毛病？',
         ex: { q: '激光 720 个距离，每个 4 字节，10 Hz。录 1 小时多大？', s: ['一帧 \\(720\\times4=2880\\) 字节', '每秒 \\(28.8\\) kB', '\\(28.8\\times3600\\approx104\\) MB'], a: '约 0.1 GB，比图像小三个数量级' },
@@ -213,9 +213,9 @@
       { q: 'RViz 里 Fixed Frame 选 <code>map</code>，激光点整体和墙差一个固定角度，车停着也一样。最不可能的原因是？', o: ['查变换时用错了时间戳', '激光的安装角度写错了', '定位给出的朝向有偏差', '激光装歪了却没改变换'], a: 0, e: '车停着时，过去和现在的变换相同，时间戳用错看不出来。固定的角度差来自安装角或定位。' }
     ],
     drills: [
-      { q: '车在 map 中的位姿为 (4, 1)、朝向 180°。相机装在车身前方 0.3 m、左侧 0.1 m，朝向与车一致。相机报告杯子在自己前方 1.2 m、右侧 0.4 m。求杯子在 map 中的坐标。', s: ['相机系：右侧为负 y，杯子 \\((1.2,\\,-0.4)\\)', '车身系：\\((1.2+0.3,\\ -0.4+0.1)=(1.5,\\ -0.3)\\)', '转 180°：两个数都变号，\\((-1.5,\\ 0.3)\\)', '加车的位置：\\((4-1.5,\\ 1+0.3)=(2.5,\\ 1.3)\\)'], a: '(2.5, 1.3)' },
-      { q: '一次实验要录 30 分钟：压缩图像（每帧 60 kB，15 Hz）、激光（每帧 5.8 kB，10 Hz）、里程计（0.72 kB，50 Hz）。① 总大小？② 队友想改录 1280×720 的未压缩彩色图像（15 Hz），会变成多大？你怎么建议？', s: ['图像 \\(60\\times15=900\\) kB/s；激光 58 kB/s；里程计 36 kB/s；合计 994 kB/s', '\\(0.994\\times1800\\approx1789\\) MB，约 1.8 GB', '未压缩：\\(1280\\times720\\times3\\times15=41.5\\) MB/s，30 分钟约 74.6 GB', '建议录压缩图像；确实要原图时，只录关键的一两分钟，并先确认硬盘写得动'], a: '约 1.8 GB；约 75 GB。录压缩图，别忘了 /tf 和 /tf_static' },
-      { q: '真实场景：你的笔记本和机器人连着同一个 WiFi。机器人上一切正常，笔记本上 <code>ros2 topic list</code> 只看得到自己的话题。写出排查顺序，每步说明看到什么就能排除什么。', s: ['<code>ping</code> 机器人：不通是网络问题，后面都不用查', '两边 <code>echo $ROS_DOMAIN_ID</code>：不同就改成一样', '检查有没有限制只在本机发现的环境变量（如较新版本的 <code>ROS_AUTOMATIC_DISCOVERY_RANGE</code>），以及两边用的中间件是否一致', '学校 WiFi 常屏蔽组播，节点互相发现靠它：换自己的路由器或网线验证；若有效，就用发现服务器或静态指定对端', '防火墙：临时在可信网络里验证，再放行所需端口'], a: '网络 → 域编号 → 发现范围和中间件 → 组播 → 防火墙。每次只改一项，改完用 <code>ros2 topic list</code> 验证' }
+      { q: '车在 map 中的位姿为 (4, 1)、朝向 180°。相机装在车身前方 0.3 m、左侧 0.1 m，朝向与车一致。相机报告杯子在自己前方 1.2 m、右侧 0.4 m。求杯子在 map 中的坐标。', en: 'The robot\'s pose in map is (4, 1) with heading 180°. The camera is mounted 0.3 m in front of the robot body and 0.1 m to its left, with the same orientation as the robot. The camera reports a cup 1.2 m ahead of itself and 0.4 m to its right. Determine the coordinates of the cup in map.', s: ['相机系：右侧为负 y，杯子 \\((1.2,\\,-0.4)\\)', '车身系：\\((1.2+0.3,\\ -0.4+0.1)=(1.5,\\ -0.3)\\)', '转 180°：两个数都变号，\\((-1.5,\\ 0.3)\\)', '加车的位置：\\((4-1.5,\\ 1+0.3)=(2.5,\\ 1.3)\\)'], a: '(2.5, 1.3)' },
+      { q: '一次实验要录 30 分钟：压缩图像（每帧 60 kB，15 Hz）、激光（每帧 5.8 kB，10 Hz）、里程计（0.72 kB，50 Hz）。① 总大小？② 队友想改录 1280×720 的未压缩彩色图像（15 Hz），会变成多大？你怎么建议？', en: 'An experiment is to be recorded for 30 minutes: compressed images (60 kB per frame, 15 Hz), lidar (5.8 kB per scan, 10 Hz), odometry (0.72 kB, 50 Hz). (a) Compute the total size. (b) A teammate wants to record uncompressed 1280×720 colour images (15 Hz) instead. How large does this become, and what do you recommend?', s: ['图像 \\(60\\times15=900\\) kB/s；激光 58 kB/s；里程计 36 kB/s；合计 994 kB/s', '\\(0.994\\times1800\\approx1789\\) MB，约 1.8 GB', '未压缩：\\(1280\\times720\\times3\\times15=41.5\\) MB/s，30 分钟约 74.6 GB', '建议录压缩图像；确实要原图时，只录关键的一两分钟，并先确认硬盘写得动'], a: '约 1.8 GB；约 75 GB。录压缩图，别忘了 /tf 和 /tf_static' },
+      { q: '真实场景：你的笔记本和机器人连着同一个 WiFi。机器人上一切正常，笔记本上 <code>ros2 topic list</code> 只看得到自己的话题。写出排查顺序，每步说明看到什么就能排除什么。', en: 'Real-world scenario: your laptop and the robot are connected to the same WiFi. Everything works on the robot, but on the laptop <code>ros2 topic list</code> only shows the laptop\'s own topics. Write down the troubleshooting order and state, for each step, what an observation allows you to rule out.', s: ['<code>ping</code> 机器人：不通是网络问题，后面都不用查', '两边 <code>echo $ROS_DOMAIN_ID</code>：不同就改成一样', '检查有没有限制只在本机发现的环境变量（如较新版本的 <code>ROS_AUTOMATIC_DISCOVERY_RANGE</code>），以及两边用的中间件是否一致', '学校 WiFi 常屏蔽组播，节点互相发现靠它：换自己的路由器或网线验证；若有效，就用发现服务器或静态指定对端', '防火墙：临时在可信网络里验证，再放行所需端口'], a: '网络 → 域编号 → 发现范围和中间件 → 组播 → 防火墙。每次只改一项，改完用 <code>ros2 topic list</code> 验证' }
     ],
     summary: [
       { t: '坐标换算', d: '一级一级乘上去', f: 'p_{map}=R(\\theta)\\,p_{base}+t' },
@@ -224,6 +224,10 @@
       { t: '时间戳', d: '按数据那一刻查变换', f: 'e\\approx r\\,\\omega\\,\\Delta t' },
       { t: '录包与重放', d: '带上 /tf、/tf_static；重放加 --clock 和 use_sim_time' },
       { t: '排错顺序', d: '节点 → 域 → 名字 → QoS → 频率 → 时间和坐标' }
+    ],
+    read: [
+      { b: 'ros2', s: 'Tutorials → Intermediate → tf2', t: '自己发布和查询坐标变换' },
+      { b: 'ros2', s: 'Tutorials → Beginner: CLI tools → Recording and playing back data', t: '练习录包和重放' }
     ]
   });
 })();

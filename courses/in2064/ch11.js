@@ -175,10 +175,10 @@
       { q: '数据是两条互相平行的细长带子，想自动分成两条。最合适的是？', o: ['完整协方差的 GMM，K = 2', 'k-means，K = 2，多跑几次', 'k-means，K 取很大', 'k 近邻'], a: 0, e: 'k-means 假设各方向散布相同，会横着切断长带。GMM 每个分量有自己的协方差，可以是细长椭圆。k 近邻需要标签。' }
     ],
     drills: [
-      { q: R`一维数据 \(0,1,4,5,9\)，K = 2。分别从 \(\mu=(0,4)\) 和 \(\mu=(5,9)\) 出发跑 k-means，比较最终的 J。`, s: [R`起点 \((0,4)\)，分界 2：\(\{0,1\},\{4,5,9\}\)；更新 \(\mu=(0.5,6)\)，分界 3.25，不变`, R`\(J=0.25+0.25+4+1+9=14.5\)`, R`起点 \((5,9)\)，分界 7：\(\{0,1,4,5\},\{9\}\)；更新 \(\mu=(2.5,9)\)，分界 5.75，不变`, R`\(J=6.25+2.25+2.25+6.25+0=17\)`], a: '两个都收敛，但 14.5 < 17，第二个只是局部最优' },
-      { q: R`一维 GMM：\(\pi=(0.5,0.5)\)，第 1 组 \(\mathcal N(0,1)\)，第 2 组均值 2、方差 4。求 \(x=1\) 的责任。`, s: [R`\(\mathcal N(1|0,1)=0.3989\,e^{-0.5}=0.2420\)`, R`\(\mathcal N(1|2,4)=\frac{0.3989}{2}e^{-1/8}=0.1995\times0.8825=0.1760\)`, R`先验相等，直接按密度归一化`], a: R`\(\gamma_1=0.2420/0.4180=0.579\)，\(\gamma_2=0.421\)` },
-      { q: R`证明：GMM 中若把 K 个分量的协方差都设成 \(\epsilon\mathbf I\) 且 \(\epsilon\to0\)，责任趋于 0/1，变成 k-means 的分配。`, s: [R`\(\gamma_{nk}\propto\pi_k\exp\!\big(-\frac{\|\mathbf x_n-\boldsymbol\mu_k\|^2}{2\epsilon}\big)\)，归一化常数各组相同，约掉`, R`设最近的中心是 \(j\)，对其他 \(k\)：\(\frac{\gamma_{nk}}{\gamma_{nj}}=\frac{\pi_k}{\pi_j}\exp\!\big(-\frac{d_k^2-d_j^2}{2\epsilon}\big)\)`, R`\(d_k^2-d_j^2\gt0\)，所以 \(\epsilon\to0\) 时比值趋于 0`], a: R`最近的中心责任为 1，其余为 0，与 \(\pi_k\) 无关，就是 k-means 的分配步` },
-      { q: R`N = 100 个二维点。GMM（完整协方差）的 \(\ln\hat L\)：K=1 时 \(-350\)，K=2 时 \(-310\)，K=3 时 \(-302\)。用 BIC 选 K（\(\ln100=4.605\)）。`, s: [R`\(P=6K-1\)：\(5,\ 11,\ 17\)`, R`K=1：\(700+23.0=723.0\)`, R`K=2：\(620+50.7=670.7\)`, R`K=3：\(604+78.3=682.3\)`], a: 'K = 2。第三个分量提高的似然不够付参数的罚款' }
+      { q: R`一维数据 \(0,1,4,5,9\)，K = 2。分别从 \(\mu=(0,4)\) 和 \(\mu=(5,9)\) 出发跑 k-means，比较最终的 J。`, en: R`One-dimensional data \(0,1,4,5,9\), K = 2. Run k-means starting from \(\mu=(0,4)\) and from \(\mu=(5,9)\), and compare the final values of J.`, s: [R`起点 \((0,4)\)，分界 2：\(\{0,1\},\{4,5,9\}\)；更新 \(\mu=(0.5,6)\)，分界 3.25，不变`, R`\(J=0.25+0.25+4+1+9=14.5\)`, R`起点 \((5,9)\)，分界 7：\(\{0,1,4,5\},\{9\}\)；更新 \(\mu=(2.5,9)\)，分界 5.75，不变`, R`\(J=6.25+2.25+2.25+6.25+0=17\)`], a: '两个都收敛，但 14.5 < 17，第二个只是局部最优' },
+      { q: R`一维 GMM：\(\pi=(0.5,0.5)\)，第 1 组 \(\mathcal N(0,1)\)，第 2 组均值 2、方差 4。求 \(x=1\) 的责任。`, en: R`One-dimensional GMM: \(\pi=(0.5,0.5)\), component 1 is \(\mathcal N(0,1)\), component 2 has mean 2 and variance 4. Compute the responsibilities for \(x=1\).`, s: [R`\(\mathcal N(1|0,1)=0.3989\,e^{-0.5}=0.2420\)`, R`\(\mathcal N(1|2,4)=\frac{0.3989}{2}e^{-1/8}=0.1995\times0.8825=0.1760\)`, R`先验相等，直接按密度归一化`], a: R`\(\gamma_1=0.2420/0.4180=0.579\)，\(\gamma_2=0.421\)` },
+      { q: R`证明：GMM 中若把 K 个分量的协方差都设成 \(\epsilon\mathbf I\) 且 \(\epsilon\to0\)，责任趋于 0/1，变成 k-means 的分配。`, en: R`Show that if all K components of a GMM have covariance \(\epsilon\mathbf I\) and \(\epsilon\to0\), the responsibilities tend to 0 or 1 and become the k-means assignment.`, s: [R`\(\gamma_{nk}\propto\pi_k\exp\!\big(-\frac{\|\mathbf x_n-\boldsymbol\mu_k\|^2}{2\epsilon}\big)\)，归一化常数各组相同，约掉`, R`设最近的中心是 \(j\)，对其他 \(k\)：\(\frac{\gamma_{nk}}{\gamma_{nj}}=\frac{\pi_k}{\pi_j}\exp\!\big(-\frac{d_k^2-d_j^2}{2\epsilon}\big)\)`, R`\(d_k^2-d_j^2\gt0\)，所以 \(\epsilon\to0\) 时比值趋于 0`], a: R`最近的中心责任为 1，其余为 0，与 \(\pi_k\) 无关，就是 k-means 的分配步` },
+      { q: R`N = 100 个二维点。GMM（完整协方差）的 \(\ln\hat L\)：K=1 时 \(-350\)，K=2 时 \(-310\)，K=3 时 \(-302\)。用 BIC 选 K（\(\ln100=4.605\)）。`, en: R`N = 100 two-dimensional points. The values of \(\ln\hat L\) for a GMM (full covariance) are \(-350\) for K=1, \(-310\) for K=2 and \(-302\) for K=3. Choose K using the BIC (\(\ln100=4.605\)).`, s: [R`\(P=6K-1\)：\(5,\ 11,\ 17\)`, R`K=1：\(700+23.0=723.0\)`, R`K=2：\(620+50.7=670.7\)`, R`K=3：\(604+78.3=682.3\)`], a: 'K = 2。第三个分量提高的似然不够付参数的罚款' }
     ],
     summary: [
       { t: 'k-means 目标', d: '到自己中心的距离平方和', f: R`J=\sum_{n,k}z_{nk}\|\mathbf x_n-\boldsymbol\mu_k\|^2` },
@@ -187,6 +187,10 @@
       { t: 'GMM', d: '先抽组号，再抽点', f: R`p(\mathbf x)=\sum_k\pi_k\mathcal N(\mathbf x|\boldsymbol\mu_k,\boldsymbol\Sigma_k)` },
       { t: '责任', d: '组号的后验概率，软分配', f: R`\gamma_{nk}=\frac{\pi_k\mathcal N_{nk}}{\sum_j\pi_j\mathcal N_{nj}}` },
       { t: '选 K', d: '肘部或 BIC', f: R`-2\ln\hat L+P\ln N` }
+    ],
+    read: [
+      { b: 'bishop', s: '9.1–9.2 节', t: '读 k-means 和高斯混合' },
+      { b: 'pml1', s: '21.3–21.4 节', t: '读 k-means、k-means++ 和混合模型聚类' }
     ]
   });
 })();

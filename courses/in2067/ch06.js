@@ -194,10 +194,10 @@
       { q: '六轴臂最常遇到、且就在工作空间内部的奇异是？', o: [R`底座奇异：\(\theta_1=0\)，转腰轴失效`, R`手腕奇异：\(\theta_5=0\)，两轴重合`, '工具奇异：工具装得太长，伸不开', R`末端奇异：\(\theta_6=0\)，法兰转不动`], a: 1, e: R`\(\theta_5=0\) 时轴 4 和轴 6 成一条直线，两个关节的效果相同，少了一个方向。\(\theta_1\)、\(\theta_6\) 的取值不影响奇异。` }
     ],
     drills: [
-      { q: R`平面 2R，\(l_1=l_2=1\)，\(\theta=(0^\circ,90^\circ)\)。① 写出 \({}^{0}\mathbf J\)；② \(\dot\theta=(2,-1)\) 时末端速度；③ 要让手以 \((-1,0)\) 运动，关节速度是多少？`, s: [R`\(s_1=0,\ c_1=1,\ s_{12}=1,\ c_{12}=0\)`, R`① \(\mathbf J=\begin{bmatrix}-1&-1\\1&0\end{bmatrix}\)`, R`② \((-2+1,\ 2)=(-1,\ 2)\)`, R`③ 第 2 行：\(\dot\theta_1=0\)；第 1 行：\(-\dot\theta_2=-1\)`], a: R`② \((-1,2)\)；③ \(\dot\theta=(0,\,1)\)` },
-      { q: R`平面 RP 臂：\(x=r\cos\theta,\ y=r\sin\theta\)。求 J、行列式和奇异位形。`, s: [R`对 \(\theta\) 求偏导：\((-r\sin\theta,\ r\cos\theta)\)`, R`对 \(r\) 求偏导：\((\cos\theta,\ \sin\theta)\)`, R`\(\det\mathbf J=-r\sin^2\theta-r\cos^2\theta=-r\)`], a: R`\(\mathbf J=\begin{bmatrix}-r\,s\theta&c\theta\\r\,c\theta&s\theta\end{bmatrix}\)，\(\det=-r\)，只在 \(r=0\)（手缩到转轴上）时奇异` },
-      { q: R`空间 3R（\(b=0\)）的 \(\det\mathbf J=-l_2l_3s_3(l_2c_2+l_3c_{23})\)。\(l_2=l_3=0.5\)，\(\theta_2=60^\circ\)。求全部奇异的 \(\theta_3\)（\(-180^\circ<\theta_3\le180^\circ\)），并说明含义。`, s: [R`\(s_3=0\)：\(\theta_3=0^\circ\)（伸直）、\(180^\circ\)（折叠）`, R`\(c_2+c_{23}=0\)：\(\cos(60^\circ+\theta_3)=-0.5\)，\(60^\circ+\theta_3=\pm120^\circ\)`, R`\(\theta_3=60^\circ\) 或 \(-180^\circ\)（与 \(180^\circ\) 相同）`], a: R`\(0^\circ\)：伸直；\(60^\circ\)：手在腰轴上；\(180^\circ\)：完全折叠，手回到肩关节，也在腰轴上` },
-      { q: R`用逐杆传递求平面 2R 在 \(l=(0.5,0.4)\)、\(\theta_2=0^\circ\)、\(\dot\theta=(1,-1)\) 时的 \({}^{3}\mathbf v\)，并说明结果。`, s: [R`\({}^{3}v_x=l_1s_2\dot\theta_1=0\)`, R`\({}^{3}v_y=l_1c_2\dot\theta_1+l_2(\dot\theta_1+\dot\theta_2)=0.5+0=0.5\)`], a: R`\((0,\ 0.5)\) m/s。前臂不转（角速度抵消），整根平移，手的速度就是手肘的速度；伸直时顺着手臂的分量必为 0` }
+      { en: R`Planar 2R arm with \(l_1=l_2=1\) and \(\theta=(0^\circ,90^\circ)\). (a) Write down \({}^{0}\mathbf J\). (b) Compute the end-effector velocity for \(\dot\theta=(2,-1)\). (c) Which joint velocities are required to move the hand with \((-1,0)\)?`, q: R`平面 2R，\(l_1=l_2=1\)，\(\theta=(0^\circ,90^\circ)\)。① 写出 \({}^{0}\mathbf J\)；② \(\dot\theta=(2,-1)\) 时末端速度；③ 要让手以 \((-1,0)\) 运动，关节速度是多少？`, s: [R`\(s_1=0,\ c_1=1,\ s_{12}=1,\ c_{12}=0\)`, R`① \(\mathbf J=\begin{bmatrix}-1&-1\\1&0\end{bmatrix}\)`, R`② \((-2+1,\ 2)=(-1,\ 2)\)`, R`③ 第 2 行：\(\dot\theta_1=0\)；第 1 行：\(-\dot\theta_2=-1\)`], a: R`② \((-1,2)\)；③ \(\dot\theta=(0,\,1)\)` },
+      { en: R`Planar RP arm: \(x=r\cos\theta,\ y=r\sin\theta\). Determine the Jacobian J, its determinant and the singular configurations.`, q: R`平面 RP 臂：\(x=r\cos\theta,\ y=r\sin\theta\)。求 J、行列式和奇异位形。`, s: [R`对 \(\theta\) 求偏导：\((-r\sin\theta,\ r\cos\theta)\)`, R`对 \(r\) 求偏导：\((\cos\theta,\ \sin\theta)\)`, R`\(\det\mathbf J=-r\sin^2\theta-r\cos^2\theta=-r\)`], a: R`\(\mathbf J=\begin{bmatrix}-r\,s\theta&c\theta\\r\,c\theta&s\theta\end{bmatrix}\)，\(\det=-r\)，只在 \(r=0\)（手缩到转轴上）时奇异` },
+      { en: R`For a spatial 3R arm (\(b=0\)), \(\det\mathbf J=-l_2l_3s_3(l_2c_2+l_3c_{23})\). Let \(l_2=l_3=0.5\) and \(\theta_2=60^\circ\). Find all singular values of \(\theta_3\) (\(-180^\circ<\theta_3\le180^\circ\)) and explain their meaning.`, q: R`空间 3R（\(b=0\)）的 \(\det\mathbf J=-l_2l_3s_3(l_2c_2+l_3c_{23})\)。\(l_2=l_3=0.5\)，\(\theta_2=60^\circ\)。求全部奇异的 \(\theta_3\)（\(-180^\circ<\theta_3\le180^\circ\)），并说明含义。`, s: [R`\(s_3=0\)：\(\theta_3=0^\circ\)（伸直）、\(180^\circ\)（折叠）`, R`\(c_2+c_{23}=0\)：\(\cos(60^\circ+\theta_3)=-0.5\)，\(60^\circ+\theta_3=\pm120^\circ\)`, R`\(\theta_3=60^\circ\) 或 \(-180^\circ\)（与 \(180^\circ\) 相同）`], a: R`\(0^\circ\)：伸直；\(60^\circ\)：手在腰轴上；\(180^\circ\)：完全折叠，手回到肩关节，也在腰轴上` },
+      { en: R`Use link-by-link velocity propagation to compute \({}^{3}\mathbf v\) of a planar 2R arm with \(l=(0.5,0.4)\), \(\theta_2=0^\circ\), \(\dot\theta=(1,-1)\), and interpret the result.`, q: R`用逐杆传递求平面 2R 在 \(l=(0.5,0.4)\)、\(\theta_2=0^\circ\)、\(\dot\theta=(1,-1)\) 时的 \({}^{3}\mathbf v\)，并说明结果。`, s: [R`\({}^{3}v_x=l_1s_2\dot\theta_1=0\)`, R`\({}^{3}v_y=l_1c_2\dot\theta_1+l_2(\dot\theta_1+\dot\theta_2)=0.5+0=0.5\)`], a: R`\((0,\ 0.5)\) m/s。前臂不转（角速度抵消），整根平移，手的速度就是手肘的速度；伸直时顺着手臂的分量必为 0` }
     ],
     summary: [
       { t: '角速度', d: '沿转轴的箭头，点的速度是叉乘', f: R`\mathbf v=\boldsymbol\omega\times\mathbf p` },
@@ -206,6 +206,10 @@
       { t: '看图写列', d: '转轴叉乘力臂；移动关节就是轴向', f: R`\begin{bmatrix}\hat{\mathbf z}_i\times(\mathbf p_e-\mathbf p_i)\\\hat{\mathbf z}_i\end{bmatrix}` },
       { t: '奇异', d: '两列平行，丢一个方向；2R 在伸直和折叠时', f: R`\det\mathbf J=l_1l_2\sin\theta_2=0` },
       { t: '反求关节速度', d: '接近奇异时暴涨，用阻尼压住', f: R`\dot{\mathbf q}=\mathbf J^{\top}(\mathbf J\mathbf J^{\top}+\lambda^2\mathbf I)^{-1}\mathbf v` }
+    ],
+    read: [
+      { b: 'craig', s: '第 5 章（按索引查 "Jacobian"）', t: '读速度逐杆传递、雅可比和奇异位形' },
+      { b: 'mr', s: '第 5 章 5.1、5.3 节', t: '读雅可比矩阵和奇异分析' }
     ]
   });
 })();

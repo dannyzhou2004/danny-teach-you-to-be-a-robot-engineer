@@ -190,10 +190,10 @@
       { q: '换了一把更长的焊枪，正运动学里要改哪一部分？', o: [R`只改工具矩阵 \({}^{W}_{T}\mathbf T\)`, R`改 DH 表的第一行`, R`改所有 \(\alpha_{i-1}\)`, R`改 \({}^{0}_{S}\mathbf T\)`], a: 0, e: 'DH 表描述的是手臂本身，工具在最后一根轴之后，只体现在最右边那个常数矩阵里。' }
     ],
     drills: [
-      { q: R`平面 3R 臂，\(l=(1,\ 1,\ 0.5)\)，\(\theta=(0^\circ,\ 90^\circ,\ -90^\circ)\)。求末端位置、朝向，并写出 3×3 的平面齐次矩阵。`, s: [R`绝对朝向：\(0^\circ,\ 90^\circ,\ 0^\circ\)`, R`\(x=1+0+0.5=1.5,\quad y=0+1+0=1\)`, R`\(\phi=0^\circ\)，旋转部分是单位矩阵`], a: R`\(\begin{bmatrix}1&0&1.5\\0&1&1\\0&0&1\end{bmatrix}\)` },
-      { q: R`平面 RP 臂（极坐标臂）：手臂方向与 x 轴夹角 \(\theta\)，伸长 \(r\)，手与手臂同向。写出末端位姿，并求 \(\theta=120^\circ,\ r=0.8\) 时的位置。`, s: [R`位置就是极坐标：\(x=r\cos\theta,\ y=r\sin\theta\)，朝向 \(\phi=\theta\)`, R`\(x=0.8\times(-0.5)=-0.4\)`, R`\(y=0.8\times0.866=0.693\)`], a: R`\(\begin{bmatrix}c\theta&-s\theta&r\,c\theta\\s\theta&c\theta&r\,s\theta\\0&0&1\end{bmatrix}\)；位置 \((-0.40,\ 0.69)\)` },
-      { q: R`空间 3R：表为 \((0,0,h,\theta_1)\)、\((90^\circ,0,0,\theta_2)\)、\((0,l_2,0,\theta_3)\)、\((0,l_3,0,0)\)，\(h=0.4,\ l_2=0.5,\ l_3=0.4\)。求 \(\theta=(180^\circ,\ 90^\circ,\ -90^\circ)\) 时的末端位置。`, s: [R`\(\theta_2+\theta_3=0^\circ\)`, R`\(r=0.5\cos90^\circ+0.4\cos0^\circ=0.4\)`, R`\(z=0.4+0.5\sin90^\circ+0.4\sin0^\circ=0.9\)`, R`\(x=0.4\cos180^\circ=-0.4,\ y=0\)`], a: R`\((-0.4,\ 0,\ 0.9)\)` },
-      { q: R`2R 臂 \(l_1=0.4\) m。要求工作空间外圈半径 0.7 m。① \(l_2\) 取多少？② 内圈半径是多少？③ 若想让内圈消失而外圈不变，两根杆各多长？`, s: [R`① \(l_2=0.7-0.4=0.3\)`, R`② \(|0.4-0.3|=0.1\)`, R`③ 两杆等长：\(0.7/2=0.35\)`], a: R`① 0.3 m；② 0.1 m；③ 都取 0.35 m` }
+      { en: R`Planar 3R arm with \(l=(1,\ 1,\ 0.5)\) and \(\theta=(0^\circ,\ 90^\circ,\ -90^\circ)\). Compute the position and orientation of the end effector, and write down the 3×3 planar homogeneous matrix.`, q: R`平面 3R 臂，\(l=(1,\ 1,\ 0.5)\)，\(\theta=(0^\circ,\ 90^\circ,\ -90^\circ)\)。求末端位置、朝向，并写出 3×3 的平面齐次矩阵。`, s: [R`绝对朝向：\(0^\circ,\ 90^\circ,\ 0^\circ\)`, R`\(x=1+0+0.5=1.5,\quad y=0+1+0=1\)`, R`\(\phi=0^\circ\)，旋转部分是单位矩阵`], a: R`\(\begin{bmatrix}1&0&1.5\\0&1&1\\0&0&1\end{bmatrix}\)` },
+      { en: R`Planar RP arm (polar arm): the arm direction makes an angle \(\theta\) with the x-axis, its extension is \(r\), and the hand points in the same direction as the arm. Write down the end-effector pose and compute the position for \(\theta=120^\circ,\ r=0.8\).`, q: R`平面 RP 臂（极坐标臂）：手臂方向与 x 轴夹角 \(\theta\)，伸长 \(r\)，手与手臂同向。写出末端位姿，并求 \(\theta=120^\circ,\ r=0.8\) 时的位置。`, s: [R`位置就是极坐标：\(x=r\cos\theta,\ y=r\sin\theta\)，朝向 \(\phi=\theta\)`, R`\(x=0.8\times(-0.5)=-0.4\)`, R`\(y=0.8\times0.866=0.693\)`], a: R`\(\begin{bmatrix}c\theta&-s\theta&r\,c\theta\\s\theta&c\theta&r\,s\theta\\0&0&1\end{bmatrix}\)；位置 \((-0.40,\ 0.69)\)` },
+      { en: R`Spatial 3R arm with the table \((0,0,h,\theta_1)\), \((90^\circ,0,0,\theta_2)\), \((0,l_2,0,\theta_3)\), \((0,l_3,0,0)\), where \(h=0.4,\ l_2=0.5,\ l_3=0.4\). Compute the end-effector position for \(\theta=(180^\circ,\ 90^\circ,\ -90^\circ)\).`, q: R`空间 3R：表为 \((0,0,h,\theta_1)\)、\((90^\circ,0,0,\theta_2)\)、\((0,l_2,0,\theta_3)\)、\((0,l_3,0,0)\)，\(h=0.4,\ l_2=0.5,\ l_3=0.4\)。求 \(\theta=(180^\circ,\ 90^\circ,\ -90^\circ)\) 时的末端位置。`, s: [R`\(\theta_2+\theta_3=0^\circ\)`, R`\(r=0.5\cos90^\circ+0.4\cos0^\circ=0.4\)`, R`\(z=0.4+0.5\sin90^\circ+0.4\sin0^\circ=0.9\)`, R`\(x=0.4\cos180^\circ=-0.4,\ y=0\)`], a: R`\((-0.4,\ 0,\ 0.9)\)` },
+      { en: R`2R arm with \(l_1=0.4\) m. The outer radius of the workspace is required to be 0.7 m. (a) How large should \(l_2\) be? (b) What is the inner radius? (c) If the inner circle is to vanish while the outer circle stays the same, how long should each link be?`, q: R`2R 臂 \(l_1=0.4\) m。要求工作空间外圈半径 0.7 m。① \(l_2\) 取多少？② 内圈半径是多少？③ 若想让内圈消失而外圈不变，两根杆各多长？`, s: [R`① \(l_2=0.7-0.4=0.3\)`, R`② \(|0.4-0.3|=0.1\)`, R`③ 两杆等长：\(0.7/2=0.35\)`], a: R`① 0.3 m；② 0.1 m；③ 都取 0.35 m` }
     ],
     summary: [
       { t: '正运动学', d: '给关节角求末端位姿，照表连乘，答案唯一', f: R`{}^{0}_{n}\mathbf T={}^{0}_{1}\mathbf T\,{}^{1}_{2}\mathbf T\cdots{}^{n-1}_{n}\mathbf T` },
@@ -202,6 +202,10 @@
       { t: '六轴臂', d: '前三关节定腕心，后三关节定朝向', f: R`{}^{0}_{6}\mathbf T={}^{0}_{3}\mathbf T\;{}^{3}_{6}\mathbf T` },
       { t: '三个空间', d: '电机角、关节角、末端位姿', f: R`\theta_{\text{电机}}\xrightarrow{\div N}\mathbf q\xrightarrow{\text{FK}}\mathbf x` },
       { t: '工作空间', d: '可达：至少一种朝向；灵巧：任意朝向', f: R`|l_1-l_2|\le\sqrt{x^2+y^2}\le l_1+l_2` }
+    ],
+    read: [
+      { b: 'craig', s: '第 3 章（按索引查 "actuator space"）', t: '读正运动学例题和三种状态空间' },
+      { b: 'mr', s: '第 4 章 4.1 节', t: '看另一种正运动学写法：指数积' }
     ]
   });
 })();

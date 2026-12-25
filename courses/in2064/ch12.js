@@ -163,10 +163,10 @@
       { q: '什么条件下 GMM 的 EM 会退化成 k-means？', o: ['分量个数 K 正好等于 2 时', '数据事先做过标准化处理时', '各个分量的混合比例相等时', R`协方差都是 \(\epsilon\mathbf I\)，\(\epsilon\to0\)`], a: 3, e: R`此时责任只认最近的中心，变成 0/1；加权平均变成组内平均。混合比例 \(\pi_k\) 不再起作用。` }
     ],
     drills: [
-      { q: R`数据 \(x=2,4,6\)，E 步得到 \(\gamma_{\cdot1}=(1,\,0.5,\,0)\)。求 M 步之后两组的 \(\mu,\sigma^2,\pi\)。`, s: [R`\(N_1=1.5,\ N_2=1.5\)`, R`\(\mu_1=(2+2)/1.5=2.667\)，\(\mu_2=(2+6)/1.5=5.333\)`, R`\(\sigma_1^2=\frac{1\cdot(-0.667)^2+0.5\cdot(1.333)^2}{1.5}=\frac{0.444+0.889}{1.5}\)`, '第 2 组由对称性相同'], a: R`\(\mu=(2.667,\,5.333)\)，\(\sigma^2=(0.889,\,0.889)\)，\(\pi=(0.5,0.5)\)` },
-      { q: R`用拉格朗日乘子推导 \(\pi_k=N_k/N\)：最大化 \(\sum_kN_k\ln\pi_k\)，满足 \(\sum_k\pi_k=1\)。`, s: [R`\(\mathcal L=\sum_kN_k\ln\pi_k+\lambda\big(\sum_k\pi_k-1\big)\)`, R`\(\partial\mathcal L/\partial\pi_k=N_k/\pi_k+\lambda=0\Rightarrow\pi_k=-N_k/\lambda\)`, R`对 k 求和：\(1=-\frac1\lambda\sum_kN_k=-\frac N\lambda\Rightarrow\lambda=-N\)`], a: R`\(\pi_k=N_k/N\)。目标是凹函数，约束是线性的，所以这是最大值；\(\pi_k\ge0\) 自动满足` },
-      { q: R`两枚硬币，\(\theta_A=0.8,\ \theta_B=0.5\)，每次抛 10 下，两次的正面数是 6 和 9。算一轮 EM。`, s: [R`\(h=6\)：\(0.8^6\,0.2^4=4.19\times10^{-4}\)，\(0.5^{10}=9.77\times10^{-4}\)，\(\gamma_1=0.300\)`, R`\(h=9\)：\(0.8^9\,0.2=2.68\times10^{-2}\)，\(\gamma_2=0.965\)`, R`\(\theta_A=\frac{0.300\cdot6+0.965\cdot9}{10\times1.265}=\frac{10.49}{12.65}\)`, R`\(\theta_B=\frac{0.700\cdot6+0.035\cdot9}{10\times0.735}=\frac{4.51}{7.35}\)`], a: R`\(\theta_A=0.829,\ \theta_B=0.614\)` },
-      { q: '证明：一轮 EM 之后，对数似然不会下降。', s: [R`对任意 \(q\)：\(\ln p(x|\theta)=\mathrm{ELBO}(q,\theta)+\mathrm{KL}(q\|p(z|x,\theta))\)，且 \(\mathrm{KL}\ge0\)`, R`E 步取 \(q=p(z|x,\theta_{\text{旧}})\)，所以 \(\ln p(x|\theta_{\text{旧}})=\mathrm{ELBO}(q,\theta_{\text{旧}})\)`, R`M 步：\(\mathrm{ELBO}(q,\theta_{\text{新}})\ge\mathrm{ELBO}(q,\theta_{\text{旧}})\)`, R`下界性质：\(\ln p(x|\theta_{\text{新}})\ge\mathrm{ELBO}(q,\theta_{\text{新}})\)`], a: R`串起来：\(\ln p(x|\theta_{\text{新}})\ge\ln p(x|\theta_{\text{旧}})\)。M 步只要让 ELBO 提高（不必最大），结论仍成立` }
+      { q: R`数据 \(x=2,4,6\)，E 步得到 \(\gamma_{\cdot1}=(1,\,0.5,\,0)\)。求 M 步之后两组的 \(\mu,\sigma^2,\pi\)。`, en: R`Data \(x=2,4,6\); the E-step yields \(\gamma_{\cdot1}=(1,\,0.5,\,0)\). Compute \(\mu,\sigma^2,\pi\) of both components after the M-step.`, s: [R`\(N_1=1.5,\ N_2=1.5\)`, R`\(\mu_1=(2+2)/1.5=2.667\)，\(\mu_2=(2+6)/1.5=5.333\)`, R`\(\sigma_1^2=\frac{1\cdot(-0.667)^2+0.5\cdot(1.333)^2}{1.5}=\frac{0.444+0.889}{1.5}\)`, '第 2 组由对称性相同'], a: R`\(\mu=(2.667,\,5.333)\)，\(\sigma^2=(0.889,\,0.889)\)，\(\pi=(0.5,0.5)\)` },
+      { q: R`用拉格朗日乘子推导 \(\pi_k=N_k/N\)：最大化 \(\sum_kN_k\ln\pi_k\)，满足 \(\sum_k\pi_k=1\)。`, en: R`Derive \(\pi_k=N_k/N\) using a Lagrange multiplier: maximise \(\sum_kN_k\ln\pi_k\) subject to \(\sum_k\pi_k=1\).`, s: [R`\(\mathcal L=\sum_kN_k\ln\pi_k+\lambda\big(\sum_k\pi_k-1\big)\)`, R`\(\partial\mathcal L/\partial\pi_k=N_k/\pi_k+\lambda=0\Rightarrow\pi_k=-N_k/\lambda\)`, R`对 k 求和：\(1=-\frac1\lambda\sum_kN_k=-\frac N\lambda\Rightarrow\lambda=-N\)`], a: R`\(\pi_k=N_k/N\)。目标是凹函数，约束是线性的，所以这是最大值；\(\pi_k\ge0\) 自动满足` },
+      { q: R`两枚硬币，\(\theta_A=0.8,\ \theta_B=0.5\)，每次抛 10 下，两次的正面数是 6 和 9。算一轮 EM。`, en: R`Two coins with \(\theta_A=0.8,\ \theta_B=0.5\). Each experiment consists of 10 tosses, and two experiments give 6 and 9 heads. Perform one EM iteration.`, s: [R`\(h=6\)：\(0.8^6\,0.2^4=4.19\times10^{-4}\)，\(0.5^{10}=9.77\times10^{-4}\)，\(\gamma_1=0.300\)`, R`\(h=9\)：\(0.8^9\,0.2=2.68\times10^{-2}\)，\(\gamma_2=0.965\)`, R`\(\theta_A=\frac{0.300\cdot6+0.965\cdot9}{10\times1.265}=\frac{10.49}{12.65}\)`, R`\(\theta_B=\frac{0.700\cdot6+0.035\cdot9}{10\times0.735}=\frac{4.51}{7.35}\)`], a: R`\(\theta_A=0.829,\ \theta_B=0.614\)` },
+      { q: '证明：一轮 EM 之后，对数似然不会下降。', en: R`Show that the log-likelihood does not decrease after one EM iteration.`, s: [R`对任意 \(q\)：\(\ln p(x|\theta)=\mathrm{ELBO}(q,\theta)+\mathrm{KL}(q\|p(z|x,\theta))\)，且 \(\mathrm{KL}\ge0\)`, R`E 步取 \(q=p(z|x,\theta_{\text{旧}})\)，所以 \(\ln p(x|\theta_{\text{旧}})=\mathrm{ELBO}(q,\theta_{\text{旧}})\)`, R`M 步：\(\mathrm{ELBO}(q,\theta_{\text{新}})\ge\mathrm{ELBO}(q,\theta_{\text{旧}})\)`, R`下界性质：\(\ln p(x|\theta_{\text{新}})\ge\mathrm{ELBO}(q,\theta_{\text{新}})\)`], a: R`串起来：\(\ln p(x|\theta_{\text{新}})\ge\ln p(x|\theta_{\text{旧}})\)。M 步只要让 ELBO 提高（不必最大），结论仍成立` }
     ],
     summary: [
       { t: 'E 步', d: '固定参数，算后验（责任）', f: R`\gamma_{nk}=p(z_n=k\mid\mathbf x_n)` },
@@ -175,6 +175,10 @@
       { t: 'ELBO', d: '似然 = 下界 + KL', f: R`\ln p(x)=\mathrm{ELBO}+\mathrm{KL}(q\|p(z|x))` },
       { t: '单调上升', d: '贴紧，再爬；只到局部最优', f: R`\ln p(\theta_{\text{新}})\ge\ln p(\theta_{\text{旧}})` },
       { t: '极限', d: 'ε → 0 就是 k-means', f: R`\boldsymbol\Sigma_k=\epsilon\mathbf I,\ \epsilon\to0` }
+    ],
+    read: [
+      { b: 'bishop', s: '9.3–9.4 节', t: '读 EM 的一般形式和下界分解' },
+      { b: 'murphy', s: '11.4 节', t: '读 GMM 的 EM 推导和它的理论依据' }
     ]
   });
   function i0(i) { return i < 14 ? .55 : .25; }

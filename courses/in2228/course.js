@@ -1,8 +1,13 @@
 RCI.course({
   id: 'in2228', code: 'IN2228', title: '计算机视觉 II：多视图几何（3D 计算机视觉）', en: 'Computer Vision II: Multiple View Geometry (3D Computer Vision)', color: '#0f8f6b', version: 1,
   intro: '给你几张照片，要算出两件事：相机当时在哪里，照片里的东西在三维空间长什么样。从矩阵的秩讲起，走到对极几何、八点算法、光束法平差，最后到视觉 SLAM 和稠密重建。',
-  exam: '笔试 120 分钟，夏季学期，8 ECTS，英文授课。考核对"由多张图像重建三维几何与相机运动"的理解，包含核心概念的数学证明和关于 Matlab 实现的问题',
+  exam: '笔试 120 分钟，夏季学期，8 ECTS，英文授课。考核对"由多张图像重建三维几何与相机运动"的理解，包含核心概念的数学证明和关于 Matlab 实现的问题。2025 夏季学期的考试说明：不许带小抄和计算器，可带一本纸质词典；不要求写代码，会考读伪代码；讲义第 9、10 章（本课第 13、14 章）不考。以当年公告为准',
   source: { name: 'TUMonline 模块描述 IN2228；章节对照 TUM 计算机视觉组公开课程页（2025 夏季学期）', url: 'https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=608655' },
+  books: {
+    m: { a: 'Y. Ma, S. Soatto, J. Košecká, S. S. Sastry', t: 'An Invitation to 3-D Vision', e: 'Springer，2004', url: 'https://link.springer.com/book/10.1007/978-0-387-21779-6' },
+    h: { a: 'R. Hartley, A. Zisserman', t: 'Multiple View Geometry in Computer Vision', e: '第 2 版，Cambridge University Press', url: 'https://www.robots.ox.ac.uk/~vgg/hzbook/' },
+    z: { a: 'R. Szeliski', t: 'Computer Vision: Algorithms and Applications', e: '第 2 版，Springer，2022', url: 'https://szeliski.org/Book/', free: true }
+  },
   chapters: [
     { title: '从两张照片到三维', en: 'From Photos to 3D: Vector Spaces, Rank, Kernel' },
     { title: 'SVD、最小二乘与矩阵群', en: 'Eigenvalues, SVD, Least Squares, Matrix Groups' },

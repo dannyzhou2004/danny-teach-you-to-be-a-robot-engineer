@@ -130,7 +130,7 @@ RCI.gloss([
 ]);
 RCI.gloss([
   { k: ['自由度'], t: '自由度', en: 'degree of freedom (DOF)', de: 'Freiheitsgrad', d: '确定机器人姿态需要的独立数字个数。平面刚体 3 个，空间刚体 6 个。' },
-  { k: ['非完整'], t: '非完整', en: 'nonholonomic', de: 'nichtholonom', d: '能直接控制的速度比构型自由度少，例如汽车不能横着走。' },
+  { k: ['非完整'], t: '非完整', en: 'nonholonomic', de: 'nichtholonom', d: '限制速度、却积分不出位置限制的约束：哪儿都到得了，但不能随时朝任意方向动，例如汽车不能横移。' },
   { k: ['构型空间'], t: '构型空间', en: 'configuration space', de: 'Konfigurationsraum', d: '每个坐标是一个自由度的空间。机器人的一种姿态就是其中一个点。' },
   { k: ['扩展卡尔曼滤波', 'EKF'], t: '扩展卡尔曼滤波 EKF', en: 'extended Kalman filter', de: 'erweitertes Kalman-Filter', d: '用一个高斯分布表示信念的滤波方法，把非线性模型在当前估计处近似成线性。' },
   { k: ['SLAM'], t: 'SLAM', en: 'simultaneous localization and mapping', de: 'simultane Lokalisierung und Kartierung', d: '地图未知时，一边定位一边建图。' },

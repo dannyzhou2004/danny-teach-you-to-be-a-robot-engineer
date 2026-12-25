@@ -205,10 +205,10 @@
       { q: '损失函数是一段黑盒仿真程序，只能给出一个带噪声的分数，参数有 8 个。先试哪种方法？', o: ['牛顿法', '进化策略', '梯度下降', '正规方程'], a: 1, e: '没有梯度、有噪声、维数不高，适合只比较好坏的随机搜索方法。另外几种都需要导数或特殊结构。' }
     ],
     drills: [
-      { q: R`\(f(\mathbf w)=w_1^2+2w_2^2\)，起点 \((4,-2)\)。(a) \(\eta=0.25\)，走两步；(b) 学习率的上限是多少？`, s: [R`\(\nabla f=(2w_1,4w_2)=(8,-8)\)，第 1 步：\((4-2,\ -2+2)=(2,0)\)`, R`第 2 步：\(\nabla f=(4,0)\)，得 \((1,0)\)`, R`(b) 海森矩阵 \(\operatorname{diag}(2,4)\)，最大曲率 4，上限 \(2/4\)`], a: R`(a) \((1,0)\)；(b) 0.5` },
-      { q: R`\(f(w)=\frac14w^4-w\)。求最低点，并从 \(w=2\) 出发做两步牛顿法。`, s: [R`\(f'=w^3-1=0\Rightarrow w=1\)；\(f''=3w^2\ge0\)，凸`, R`第 1 步：\(2-\frac{8-1}{12}=1.4167\)`, R`第 2 步：\(1.4167-\frac{2.843-1}{6.021}=1.1105\)`], a: R`最低点 \(w=1\)；两步后 1.1105` },
-      { q: R`模拟退火，\(T=1\) 不变，当前损失 5。依次提出损失为 4、6、4.5 的新位置，对应的均匀随机数 \(u\) 为 0.9、0.3、0.5（\(u\lt\) 接受概率则接受）。最后停在哪个损失？`, s: [R`4：变好，接受，当前 4`, R`6：\(\Delta E=2\)，\(e^{-2}=0.135\)，\(u=0.3\) 更大，拒绝`, R`4.5：\(\Delta E=0.5\)，\(e^{-0.5}=0.607\)，\(u=0.5\) 更小，接受`], a: '4.5。虽然比 4 差，但按规则接受了' },
-      { q: '证明：凸函数的局部最低点一定是全局最低点。', s: [R`反证：设 \(\mathbf a\) 是局部最低点，但存在 \(\mathbf b\) 使 \(f(\mathbf b)\lt f(\mathbf a)\)`, R`在连线上取 \(\mathbf w=(1-\lambda)\mathbf a+\lambda\mathbf b\)，\(0\lt\lambda\le1\)`, R`由凸性：\(f(\mathbf w)\le(1-\lambda)f(\mathbf a)+\lambda f(\mathbf b)\lt f(\mathbf a)\)`, R`让 \(\lambda\to0\)，\(\mathbf w\) 可以任意靠近 \(\mathbf a\)，却总比它低，和"局部最低"矛盾`], a: '所以不存在更低的点，局部最低即全局最低' }
+      { q: R`\(f(\mathbf w)=w_1^2+2w_2^2\)，起点 \((4,-2)\)。(a) \(\eta=0.25\)，走两步；(b) 学习率的上限是多少？`, en: R`\(f(\mathbf w)=w_1^2+2w_2^2\), starting point \((4,-2)\). (a) With \(\eta=0.25\), perform two steps. (b) What is the upper limit of the learning rate?`, s: [R`\(\nabla f=(2w_1,4w_2)=(8,-8)\)，第 1 步：\((4-2,\ -2+2)=(2,0)\)`, R`第 2 步：\(\nabla f=(4,0)\)，得 \((1,0)\)`, R`(b) 海森矩阵 \(\operatorname{diag}(2,4)\)，最大曲率 4，上限 \(2/4\)`], a: R`(a) \((1,0)\)；(b) 0.5` },
+      { q: R`\(f(w)=\frac14w^4-w\)。求最低点，并从 \(w=2\) 出发做两步牛顿法。`, en: R`\(f(w)=\frac14w^4-w\). Find the minimum, and perform two steps of Newton's method starting from \(w=2\).`, s: [R`\(f'=w^3-1=0\Rightarrow w=1\)；\(f''=3w^2\ge0\)，凸`, R`第 1 步：\(2-\frac{8-1}{12}=1.4167\)`, R`第 2 步：\(1.4167-\frac{2.843-1}{6.021}=1.1105\)`], a: R`最低点 \(w=1\)；两步后 1.1105` },
+      { q: R`模拟退火，\(T=1\) 不变，当前损失 5。依次提出损失为 4、6、4.5 的新位置，对应的均匀随机数 \(u\) 为 0.9、0.3、0.5（\(u\lt\) 接受概率则接受）。最后停在哪个损失？`, en: R`Simulated annealing with constant \(T=1\); the current loss is 5. New positions with losses 4, 6 and 4.5 are proposed in this order, with uniform random numbers \(u\) equal to 0.9, 0.3 and 0.5 (a proposal is accepted if \(u\lt\) the acceptance probability). At which loss do you end up?`, s: [R`4：变好，接受，当前 4`, R`6：\(\Delta E=2\)，\(e^{-2}=0.135\)，\(u=0.3\) 更大，拒绝`, R`4.5：\(\Delta E=0.5\)，\(e^{-0.5}=0.607\)，\(u=0.5\) 更小，接受`], a: '4.5。虽然比 4 差，但按规则接受了' },
+      { q: '证明：凸函数的局部最低点一定是全局最低点。', en: R`Show that a local minimum of a convex function is always a global minimum.`, s: [R`反证：设 \(\mathbf a\) 是局部最低点，但存在 \(\mathbf b\) 使 \(f(\mathbf b)\lt f(\mathbf a)\)`, R`在连线上取 \(\mathbf w=(1-\lambda)\mathbf a+\lambda\mathbf b\)，\(0\lt\lambda\le1\)`, R`由凸性：\(f(\mathbf w)\le(1-\lambda)f(\mathbf a)+\lambda f(\mathbf b)\lt f(\mathbf a)\)`, R`让 \(\lambda\to0\)，\(\mathbf w\) 可以任意靠近 \(\mathbf a\)，却总比它低，和"局部最低"矛盾`], a: '所以不存在更低的点，局部最低即全局最低' }
     ],
     summary: [
       { t: '梯度下降', d: '沿负梯度走，学习率小于 2/曲率', f: R`\mathbf w\leftarrow\mathbf w-\eta\nabla f` },
@@ -217,6 +217,10 @@
       { t: 'SGD', d: '小批量给出无偏、便宜的梯度估计', f: R`\tfrac1{|\mathcal B|}\sum_{n\in\mathcal B}\nabla f_n` },
       { t: '动量 / Adam', d: '攒速度；按参数配步长', f: R`\mathbf v\leftarrow\beta\mathbf v+\nabla f` },
       { t: '随机搜索', d: '重启、退火、进化：不怕坑，不需要梯度', f: R`P(\text{接受})=e^{-\Delta E/T}` }
+    ],
+    read: [
+      { b: 'pml1', s: '8.2–8.4 节', t: '读梯度下降、牛顿法、动量和随机梯度' },
+      { b: 'murphy', s: '24.6 节', t: '读模拟退火' }
     ]
   });
   void sum; void solve; void seg;

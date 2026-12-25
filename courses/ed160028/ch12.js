@@ -211,10 +211,10 @@
       { q: '在 C 空间里规划六轴机械臂，机器人被表示成？', o: ['六条首尾相接的线段', '六维空间里的一个点', '一串首尾相接的胶囊体', '末端处的一个三维点'], a: 1, e: '六个关节角就是六个坐标，一组值就是一个点。连杆外形只在碰撞检查时才用到。' }
     ],
     drills: [
-      { q: R`连杆从 (0,0) 到 (1,0) m，半径 0.08 m。障碍球半径 0.15 m，球心分别在 (0.4,0.5) 和 (1.3,0.4)。求两个净距。`, s: [R`第一个：\(u=0.4\)，\(d=0.5\)，净距 \(0.5-0.23=0.27\)`, R`第二个：\(u=1.3\to\) 截到 1，最近点 (1,0)`, R`\(d=\sqrt{0.09+0.16}=0.5\)，净距 0.27`], a: '都是 0.27 m；第二个若忘了截断，会错算成 0.4 − 0.23 = 0.17 m' },
-      { q: R`图：S–A 边长 2，S–B 5，A–B 2，A–G 7，B–G 3。启发值 \(h(S)=6,\ h(A)=5,\ h(B)=2,\ h(G)=0\)。用 A* 求处理顺序和最短路。`, s: [R`S：\(g=0,f=6\)。更新 A：\(g=2,f=7\)；B：\(g=5,f=7\)`, R`\(f\) 相同取 \(g\) 大的，处理 B：更新 G：\(g=8,f=8\)；A 不更新`, R`处理 A（\(f=7\)）：B 改为 \(g=4,f=6\)，重新放进表；G 经 A 是 9，不更新`, R`处理 B（\(f=6\)）：G 改为 \(g=7,f=7\)；处理 G，结束`], a: R`最短路 S–A–B–G，长 7。\(h\) 从不高估（B 到 G 真实是 3，\(h=2\)；A 真实 5；S 真实 7），所以保证最短；但 \(h\) 不满足"一致性"时节点可能要重新处理` },
-      { q: R`势场：目标在 (3,0)，\(k_a=1\) N/m；障碍点在 (1.5,0)，\(k_r=0.05\) N·m³，\(d_0=0.6\) m。机器人在 (1.2,0)。合力朝哪边？说明什么？`, s: [R`吸引：\(1\times(3-1.2)=1.8\) N，向右`, R`\(d=0.3\)：\(\big(\tfrac1{0.3}-\tfrac1{0.6}\big)/0.09=1.667/0.09=18.5\)，乘 0.05 得 0.926 N，向左`, '合力 0.87 N 向右，还会继续靠近；再近一点排斥就会超过吸引'], a: '0.87 N 向右。正对障碍时，两力在某处抵消，机器人停在障碍前：直线上的局部平衡点' },
-      { q: '（概念）给一台七轴协作臂做"从料箱抓取再放进机床"的规划，机床门洞很窄。你会怎么组合本章的方法？', s: ['固定的机床和料箱用几何体建模，料箱里的工件用相机点云', '七维不能切格子；狭窄门洞让 PRM 难采样，可以从门内外两头同时长 RRT', '先抄近路，再做轨迹优化，加大安全距离的权重', '最后按力矩上限安排时间；人伸手时用势场或减速处理'], a: '几何体 + 点云 → 双向 RRT → 抄近路和优化 → 时间安排 → 实时避让。说出每步的理由即可' }
+      { q: R`连杆从 (0,0) 到 (1,0) m，半径 0.08 m。障碍球半径 0.15 m，球心分别在 (0.4,0.5) 和 (1.3,0.4)。求两个净距。`, en: R`A link runs from (0,0) to (1,0) m and has a radius of 0.08 m. A spherical obstacle of radius 0.15 m is centred at (0.4,0.5) in one case and at (1.3,0.4) in the other. Compute both clearances.`, de: R`Ein Glied reicht von (0,0) bis (1,0) m und hat den Radius 0,08 m. Ein kugelförmiges Hindernis mit Radius 0,15 m liegt einmal bei (0.4,0.5) und einmal bei (1.3,0.4). Berechnen Sie beide lichten Abstände.`, s: [R`第一个：\(u=0.4\)，\(d=0.5\)，净距 \(0.5-0.23=0.27\)`, R`第二个：\(u=1.3\to\) 截到 1，最近点 (1,0)`, R`\(d=\sqrt{0.09+0.16}=0.5\)，净距 0.27`], a: '都是 0.27 m；第二个若忘了截断，会错算成 0.4 − 0.23 = 0.17 m' },
+      { q: R`图：S–A 边长 2，S–B 5，A–B 2，A–G 7，B–G 3。启发值 \(h(S)=6,\ h(A)=5,\ h(B)=2,\ h(G)=0\)。用 A* 求处理顺序和最短路。`, en: R`Graph with edge lengths S–A 2, S–B 5, A–B 2, A–G 7, B–G 3 and heuristic values \(h(S)=6,\ h(A)=5,\ h(B)=2,\ h(G)=0\). Apply A* and give the order in which nodes are processed and the shortest path.`, de: R`Graph mit den Kantenlängen S–A 2, S–B 5, A–B 2, A–G 7, B–G 3 und den Heuristikwerten \(h(S)=6,\ h(A)=5,\ h(B)=2,\ h(G)=0\). Wenden Sie A* an und geben Sie die Reihenfolge der bearbeiteten Knoten und den kürzesten Weg an.`, s: [R`S：\(g=0,f=6\)。更新 A：\(g=2,f=7\)；B：\(g=5,f=7\)`, R`\(f\) 相同取 \(g\) 大的，处理 B：更新 G：\(g=8,f=8\)；A 不更新`, R`处理 A（\(f=7\)）：B 改为 \(g=4,f=6\)，重新放进表；G 经 A 是 9，不更新`, R`处理 B（\(f=6\)）：G 改为 \(g=7,f=7\)；处理 G，结束`], a: R`最短路 S–A–B–G，长 7。\(h\) 从不高估（B 到 G 真实是 3，\(h=2\)；A 真实 5；S 真实 7），所以保证最短；但 \(h\) 不满足"一致性"时节点可能要重新处理` },
+      { q: R`势场：目标在 (3,0)，\(k_a=1\) N/m；障碍点在 (1.5,0)，\(k_r=0.05\) N·m³，\(d_0=0.6\) m。机器人在 (1.2,0)。合力朝哪边？说明什么？`, en: R`Potential field: goal at (3,0), \(k_a=1\) N/m; point obstacle at (1.5,0), \(k_r=0.05\) N·m³, \(d_0=0.6\) m. The robot is at (1.2,0). In which direction does the resultant force point? What does this show?`, de: R`Potentialfeld: Ziel bei (3,0), \(k_a=1\) N/m; punktförmiges Hindernis bei (1.5,0), \(k_r=0.05\) N·m³, \(d_0=0.6\) m. Der Roboter befindet sich bei (1.2,0). In welche Richtung zeigt die resultierende Kraft? Was folgt daraus?`, s: [R`吸引：\(1\times(3-1.2)=1.8\) N，向右`, R`\(d=0.3\)：\(\big(\tfrac1{0.3}-\tfrac1{0.6}\big)/0.09=1.667/0.09=18.5\)，乘 0.05 得 0.926 N，向左`, '合力 0.87 N 向右，还会继续靠近；再近一点排斥就会超过吸引'], a: '0.87 N 向右。正对障碍时，两力在某处抵消，机器人停在障碍前：直线上的局部平衡点' },
+      { q: '（概念）给一台七轴协作臂做"从料箱抓取再放进机床"的规划，机床门洞很窄。你会怎么组合本章的方法？', en: R`(Conceptual) Plan the motion of a seven-axis collaborative arm that picks parts from a bin and loads them into a machine tool with a very narrow door opening. How would you combine the methods of this chapter?`, de: R`(Verständnisfrage) Planen Sie für einen siebenachsigen kollaborativen Arm die Bewegung „Teil aus der Kiste greifen und in die Werkzeugmaschine einlegen“; die Türöffnung der Maschine ist sehr eng. Wie würden Sie die Methoden dieses Kapitels kombinieren?`, s: ['固定的机床和料箱用几何体建模，料箱里的工件用相机点云', '七维不能切格子；狭窄门洞让 PRM 难采样，可以从门内外两头同时长 RRT', '先抄近路，再做轨迹优化，加大安全距离的权重', '最后按力矩上限安排时间；人伸手时用势场或减速处理'], a: '几何体 + 点云 → 双向 RRT → 抄近路和优化 → 时间安排 → 实时避让。说出每步的理由即可' }
     ],
     summary: [
       { t: '环境模型', d: '点云、栅格、几何体、距离场；未知当障碍', f: '' },
@@ -223,6 +223,10 @@
       { t: 'A*', d: '已走 + 估计还剩，h 不高估', f: R`f=g+h` },
       { t: '随机采样', d: 'PRM 建图多次用；RRT 一次长到底', f: '' },
       { t: '优化', d: '代价往下走，注意局部极小', f: R`J=J_{\text{长}}+w\,J_{\text{安全}}` }
+    ],
+    read: [
+      { b: 'mr', s: '第 10 章 10.4–10.8 节', t: '读栅格、采样、势场、优化和平滑。' },
+      { b: 'sic', s: '第 12 章 Motion Planning', t: '读构型空间和概率方法。' }
     ]
   });
 })();

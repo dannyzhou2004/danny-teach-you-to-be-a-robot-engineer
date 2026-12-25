@@ -26,8 +26,8 @@
         sec: 'A 第三张图', title: '第三张图：x₃ 还能在哪儿',
         q: '两张图只能把对应点限制在一条线上。多一张图，情况会好多少？',
         why: ['两张图时，"在极线上"不等于"是同一点"，总有漏网的错误。', '第三张图能把这种漏网的错误抓出来。', '日常：两个人指认"在那条街上"，第三个人从另一条街看过来，能看出更多｜工程里：手机全景、无人机测绘都是几十到几千张图一起用'],
-        g: { q: '三台相机的位置都已知，光心不共线。知道 x₁ 和 x₂，x₃ 在哪里？', o: ['在一条线上的某处', '整张图都有可能', '唯一的一个点'], a: 2, why: 'x₁ 在图 3 里给出一条极线，x₂ 给出另一条，两条线的交点就是 x₃。等价的说法：前两张图先三角化出 X，再投影到第三张图。' },
-        body: $`\(\mathbf x_1\) 和 \(\mathbf x_2\) 各在图 3 里画出一条极线（蓝、橙）：\[\mathbf x_3^{\top}\mathbf E_{13}\mathbf x_1=0,\qquad \mathbf x_3^{\top}\mathbf E_{23}\mathbf x_2=0\]两条方程，两个未知数，交点就是 \(\mathbf x_3\)。<br>但是切到"光心共线"，两条极线<b>重合</b>了：此时点和三个光心落在同一个平面里，两两之间的对极约束全都满足，却仍然定不出 \(\mathbf x_3\)。所以只把图像两两配对是不够的，需要一个把所有图放在一起的条件。`,
+        g: { q: '三台相机位置已知、光心不共线，点也不在三光心所在平面上。知道 x₁ 和 x₂，x₃ 在哪里？', o: ['在一条线上的某处', '整张图都有可能', '唯一的一个点'], a: 2, why: 'x₁ 在图 3 里给出一条极线，x₂ 给出另一条，两条线的交点就是 x₃。例外：点落在三个光心所在的平面上时，两条极线重合，靠交点定不出 x₃，得改用 x₁、x₂ 先三角化出 X，再投影到图 3。' },
+        body: $`\(\mathbf x_1\) 和 \(\mathbf x_2\) 各在图 3 里画出一条极线（蓝、橙）：\[\mathbf x_3^{\top}\mathbf E_{13}\mathbf x_1=0,\qquad \mathbf x_3^{\top}\mathbf E_{23}\mathbf x_2=0\]两条方程，两个未知数，交点就是 \(\mathbf x_3\)。<br>但当点和三个光心同在一个平面时，两条极线<b>重合</b>（切到"光心共线"，任何点都是这样）：图 3 里这条线上的点都满足两个约束，靠它们定不出 \(\mathbf x_3\)。所以只把图像两两配对是不够的，需要一个把所有图放在一起的条件。`,
         bodyS: '有人喊救命。第一个人说"声音在这个方向"，第二个人说"在那个方向"，地图上两条线一交叉，<b>位置就定了</b>。<br>可要是两个人站在同一条直线上往前指，两条线叠在一起，就交不出点来。切换相机的摆法，看紫色图里的两条线怎么变。',
         one: '前两张图定下 X，也就定下第三张图里的点。', next: '怎样用一个式子，把任意多张图的条件全写进去？',
         scene: '3d', cam: { target: [0, 1.4, 1.1], r: 6.4, th: -1.25, ph: .42 },
@@ -154,10 +154,10 @@
       { q: '增量式重建为什么会漂移？', o: ['照片越来越多，内存装不下', '八点算法全程只能用一次', '靠旧点定位，误差传下去', '像点误差的平均值本来就不为零'], a: 2, e: '每一步的误差都成为下一步的输入。即使噪声均值为零，累积起来也会越来越大。' }
     ],
     drills: [
-      { q: $`\(\mathbf R_2=\mathbf R_3=\mathbf I\)，\(\mathbf T_2=(-1,0,0)\)，\(\mathbf T_3=(-2,0,0)\)，\(\mathbf x_1=(0.5,0.25)\)，\(\mathbf x_2=(0.25,0.25)\)，\(\mathbf x_3=(0,0.25)\)。写出 \(\mathbf M_p\)，求秩和 \(\lambda_1\)。`, s: [$`\(\hat{\mathbf x}_2\mathbf x_1=(0,0.25,-0.0625)\)，\(\hat{\mathbf x}_2\mathbf T_2=(0,-1,0.25)\)`, $`\(\hat{\mathbf x}_3\mathbf x_1=(0,0.5,-0.125)\)，\(\hat{\mathbf x}_3\mathbf T_3=(0,-2,0.5)\)`, '四个非零行的 −b/a 全是 4，两列成比例'], a: $`秩 1，\(\lambda_1=4\)，\(\mathbf X_1=(2,1,4)\)` },
-      { q: $`由 \(\mathrm{rank}\,\mathbf M_p\le1\) 推出两视图的对极约束。`, s: [$`取第 \(i\) 块的 3 行：\([\hat{\mathbf x}_i\mathbf R_i\mathbf x_1\ \ \hat{\mathbf x}_i\mathbf T_i]\) 秩也 ≤ 1，两列线性相关`, $`于是存在不全为 0 的 \(\mu,\nu\)：\(\hat{\mathbf x}_i(\mu\mathbf R_i\mathbf x_1+\nu\mathbf T_i)=\mathbf 0\)，即括号里的向量平行于 \(\mathbf x_i\)（或为零）`, $`所以 \(\mathbf x_i,\mathbf R_i\mathbf x_1,\mathbf T_i\) 线性相关，三者的混合积为 0`], a: $`\(\mathbf x_i^{\top}(\mathbf T_i\times\mathbf R_i\mathbf x_1)=\mathbf x_i^{\top}\hat{\mathbf T}_i\mathbf R_i\mathbf x_1=0\)` },
-      { q: '说明：三台相机光心共线时，为什么两两之间的对极约束不足以确定 x₃？举出具体的数。', s: [$`沿用第 1 题：\(\mathbf R=\mathbf I\)，光心都在 x 轴上，所有极线都是水平线 \(y=0.25\)`, $`\(\mathbf x_1\) 和 \(\mathbf x_2\) 在图 3 里的极线都是 \(y=0.25\)，重合`, $`例如 \(\mathbf x_3'=(0.1,0.25)\) 满足全部对极约束，但图 3 报的深度是 \(2/(0.5-0.1)=5\)，和图 2 报的 4 矛盾`], a: '两条极线重合就没有交点；只有三线性约束（深度一致）能把 0 和 0.1 分开' },
-      { q: $`每张图 6 个以上的点。多视图分解里，为什么 \(\hat{\mathbf x}_i^j\mathbf R_i\mathbf x_1^j+\alpha^j\hat{\mathbf x}_i^j\mathbf T_i=\mathbf 0\) 至少要 6 个点？解出的 \(\tilde{\mathbf R}\) 怎样变成旋转矩阵？`, s: ['每个点 3 条方程，但 x̂ 的秩是 2，只有 2 条独立', '未知数 9 + 3 = 12 个，差一个倍数，要 11 条独立方程，6 个点给 12 条', $`SVD：\(\tilde{\mathbf R}=\mathbf U\mathbf S\mathbf V^{\top}\)，取 \(\mathbf R=\mathrm{sign}(\det\mathbf U\mathbf V^{\top})\,\mathbf U\mathbf V^{\top}\)`], a: $`\(\mathbf T\) 用同一个符号，并除以 \(\sqrt[3]{\det\mathbf S}\) 来统一尺度` }
+      { en: $`\(\mathbf R_2=\mathbf R_3=\mathbf I\), \(\mathbf T_2=(-1,0,0)\), \(\mathbf T_3=(-2,0,0)\), \(\mathbf x_1=(0.5,0.25)\), \(\mathbf x_2=(0.25,0.25)\), \(\mathbf x_3=(0,0.25)\). State \(\mathbf M_p\), and compute its rank and \(\lambda_1\).`, q: $`\(\mathbf R_2=\mathbf R_3=\mathbf I\)，\(\mathbf T_2=(-1,0,0)\)，\(\mathbf T_3=(-2,0,0)\)，\(\mathbf x_1=(0.5,0.25)\)，\(\mathbf x_2=(0.25,0.25)\)，\(\mathbf x_3=(0,0.25)\)。写出 \(\mathbf M_p\)，求秩和 \(\lambda_1\)。`, s: [$`\(\hat{\mathbf x}_2\mathbf x_1=(0,0.25,-0.0625)\)，\(\hat{\mathbf x}_2\mathbf T_2=(0,-1,0.25)\)`, $`\(\hat{\mathbf x}_3\mathbf x_1=(0,0.5,-0.125)\)，\(\hat{\mathbf x}_3\mathbf T_3=(0,-2,0.5)\)`, '四个非零行的 −b/a 全是 4，两列成比例'], a: $`秩 1，\(\lambda_1=4\)，\(\mathbf X_1=(2,1,4)\)` },
+      { en: $`Derive the two-view epipolar constraint from \(\mathrm{rank}\,\mathbf M_p\le1\).`, q: $`由 \(\mathrm{rank}\,\mathbf M_p\le1\) 推出两视图的对极约束。`, s: [$`取第 \(i\) 块的 3 行：\([\hat{\mathbf x}_i\mathbf R_i\mathbf x_1\ \ \hat{\mathbf x}_i\mathbf T_i]\) 秩也 ≤ 1，两列线性相关`, $`于是存在不全为 0 的 \(\mu,\nu\)：\(\hat{\mathbf x}_i(\mu\mathbf R_i\mathbf x_1+\nu\mathbf T_i)=\mathbf 0\)，即括号里的向量平行于 \(\mathbf x_i\)（或为零）`, $`所以 \(\mathbf x_i,\mathbf R_i\mathbf x_1,\mathbf T_i\) 线性相关，三者的混合积为 0`], a: $`\(\mathbf x_i^{\top}(\mathbf T_i\times\mathbf R_i\mathbf x_1)=\mathbf x_i^{\top}\hat{\mathbf T}_i\mathbf R_i\mathbf x_1=0\)` },
+      { en: $`Explain why the pairwise epipolar constraints are not sufficient to determine x₃ when the optical centers of three cameras are collinear. Give specific numbers.`, q: '说明：三台相机光心共线时，为什么两两之间的对极约束不足以确定 x₃？举出具体的数。', s: [$`沿用第 1 题：\(\mathbf R=\mathbf I\)，光心都在 x 轴上，所有极线都是水平线 \(y=0.25\)`, $`\(\mathbf x_1\) 和 \(\mathbf x_2\) 在图 3 里的极线都是 \(y=0.25\)，重合`, $`例如 \(\mathbf x_3'=(0.1,0.25)\) 满足全部对极约束，但图 3 报的深度是 \(2/(0.5-0.1)=5\)，和图 2 报的 4 矛盾`], a: '两条极线重合就没有交点；只有三线性约束（深度一致）能把 0 和 0.1 分开' },
+      { en: $`Each image contains at least 6 points. In the multiple-view factorization, why does \(\hat{\mathbf x}_i^j\mathbf R_i\mathbf x_1^j+\alpha^j\hat{\mathbf x}_i^j\mathbf T_i=\mathbf 0\) require at least 6 points? How is the computed \(\tilde{\mathbf R}\) turned into a rotation matrix?`, q: $`每张图 6 个以上的点。多视图分解里，为什么 \(\hat{\mathbf x}_i^j\mathbf R_i\mathbf x_1^j+\alpha^j\hat{\mathbf x}_i^j\mathbf T_i=\mathbf 0\) 至少要 6 个点？解出的 \(\tilde{\mathbf R}\) 怎样变成旋转矩阵？`, s: ['每个点 3 条方程，但 x̂ 的秩是 2，只有 2 条独立', '未知数 9 + 3 = 12 个，差一个倍数，要 11 条独立方程，6 个点给 12 条', $`SVD：\(\tilde{\mathbf R}=\mathbf U\mathbf S\mathbf V^{\top}\)，取 \(\mathbf R=\mathrm{sign}(\det\mathbf U\mathbf V^{\top})\,\mathbf U\mathbf V^{\top}\)`], a: $`\(\mathbf T\) 用同一个符号，并除以 \(\sqrt[3]{\det\mathbf S}\) 来统一尺度` }
     ],
     summary: [
       { t: '点的秩条件', d: '所有图共用同一个 λ₁', f: '\\mathbf M_p\\begin{bmatrix}\\lambda_1\\\\1\\end{bmatrix}=\\mathbf 0,\\ \\mathrm{rank}\\le1' },
@@ -166,6 +166,10 @@
       { t: '直线', d: '两张图无约束，三张图起才能检验', f: '\\mathrm{rank}\\,\\mathbf M_l\\le1' },
       { t: '点转移', d: '视线穿过 ℓ₂ 的平面，直接得到 x₃', f: '\\mathbf x_3\\sim(\\boldsymbol\\ell_2^{\\top}\\mathbf R_2\\mathbf x_1)\\mathbf T_3-(\\boldsymbol\\ell_2^{\\top}\\mathbf T_2)\\mathbf R_3\\mathbf x_1' },
       { t: '算法', d: '固定深度解运动，固定运动解深度；增量式会漂移', f: '\\alpha^j\\leftrightarrow(\\mathbf R_i,\\mathbf T_i)' }
+    ],
+    read: [
+      { b: 'm', s: '第 8 章 8.1–8.4 节', t: '多视图矩阵、秩条件和直线，本章主要依据。' },
+      { b: 'h', s: '第 15 章', t: '从三焦点张量的角度看点转移；官网可免费看本章样章。' }
     ]
   });
 })();

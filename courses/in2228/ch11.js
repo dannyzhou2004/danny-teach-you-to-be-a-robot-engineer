@@ -173,10 +173,10 @@
       { q: '更新旋转时用 e^{ω̂}R，而不是 R + ΔR，原因是？', o: ['计算起来更快更省', '整个过程不用再求导数', '能让代价函数变成凸的', '结果仍是旋转矩阵'], a: 3, e: '两个旋转矩阵相加一般不再正交。指数映射把 3 个数变成旋转，相乘后仍在 SO(3) 里，也没有多余的参数。' }
     ],
     drills: [
-      { q: $`由"残差独立，服从 \(N(0,\sigma^2)\)"推导光束法平差的代价函数。`, s: [$`似然：\(\prod_{i,j}\tfrac1{2\pi\sigma^2}\exp\!\big(-\tfrac{\|\mathbf x_i^j-\pi_i(\mathbf X_j)\|^2}{2\sigma^2}\big)\)`, '取负对数：常数 + 每项 ‖·‖² / 2σ² 之和', 'σ 对所有观测相同，不影响最小点的位置，去掉'], a: $`\(\min\sum_{i,j}\theta_{ij}\|\mathbf x_i^j-\pi_i(\mathbf X_j)\|^2\)。若各观测的方差不同，则每项除以各自的 \(\sigma_{ij}^2\)` },
-      { q: $`最小化 \(E(t)=\big(\tfrac{2}{2+t}-0.5\big)^2+\big(\tfrac{4}{4+t}-0.75\big)^2\)。从 \(t=1\) 做一步高斯–牛顿（保留 4 位小数）。`, s: [$`\(\mathbf r=(0.6667-0.5,\ 0.8-0.75)=(0.1667,\ 0.05)\)`, $`\(\mathbf J=(-2/9,\ -4/25)=(-0.2222,\ -0.16)\)`, $`\(\mathbf J^{\top}\mathbf J=0.0494+0.0256=0.0750\)，\(\mathbf J^{\top}\mathbf r=-0.0370-0.0080=-0.0450\)`, $`\(\Delta=0.0450/0.0750=0.6006\)（用未舍入的数算）`], a: $`\(t=1.6006\)，E 从 0.0303 降到 0.0044` },
-      { q: $`用 Schur 补解 \[\begin{bmatrix}5&1&2\\1&1&0\\2&0&2\end{bmatrix}\begin{bmatrix}c\\p_1\\p_2\end{bmatrix}=\begin{bmatrix}13\\3\\8\end{bmatrix}\]`, s: [$`\(S=5-1\cdot1\cdot1-2\cdot\tfrac12\cdot2=2\)`, $`右边：\(13-1\cdot3-2\cdot\tfrac12\cdot8=2\)`, $`\(c=1\)，\(p_1=3-1=2\)，\(p_2=(8-2)/2=3\)`], a: $`\(c=1,\ p_1=2,\ p_2=3\)。检验第 1 行：5 + 2 + 6 = 13 ✓` },
-      { q: $`证明 LM 的更新方向一定是下降方向（\(\lambda>0\)，\(\mathbf J^{\top}\mathbf r\ne\mathbf 0\)）。`, s: [$`记 \(\mathbf g=\mathbf J^{\top}\mathbf r\)（梯度的一半），\(\mathbf A=\mathbf J^{\top}\mathbf J+\lambda\mathbf I\)`, $`对任意 \(\mathbf v\ne\mathbf 0\)：\(\mathbf v^{\top}\mathbf A\mathbf v=\|\mathbf J\mathbf v\|^2+\lambda\|\mathbf v\|^2>0\)，所以 \(\mathbf A\) 正定，\(\mathbf A^{-1}\) 也正定`, $`\(\boldsymbol\Delta^{\top}\mathbf g=-\mathbf g^{\top}\mathbf A^{-1}\mathbf g<0\)`], a: '更新方向与梯度夹角大于 90°，步子足够小时代价必然下降；LM 正是靠增大 λ 来缩短步子' }
+      { en: $`Derive the cost function of bundle adjustment from the assumption that the residuals are independent and distributed as \(N(0,\sigma^2)\).`, q: $`由"残差独立，服从 \(N(0,\sigma^2)\)"推导光束法平差的代价函数。`, s: [$`似然：\(\prod_{i,j}\tfrac1{2\pi\sigma^2}\exp\!\big(-\tfrac{\|\mathbf x_i^j-\pi_i(\mathbf X_j)\|^2}{2\sigma^2}\big)\)`, '取负对数：常数 + 每项 ‖·‖² / 2σ² 之和', 'σ 对所有观测相同，不影响最小点的位置，去掉'], a: $`\(\min\sum_{i,j}\theta_{ij}\|\mathbf x_i^j-\pi_i(\mathbf X_j)\|^2\)。若各观测的方差不同，则每项除以各自的 \(\sigma_{ij}^2\)` },
+      { en: $`Minimize \(E(t)=\big(\tfrac{2}{2+t}-0.5\big)^2+\big(\tfrac{4}{4+t}-0.75\big)^2\). Perform one Gauss–Newton step starting from \(t=1\) (keep 4 decimal places).`, q: $`最小化 \(E(t)=\big(\tfrac{2}{2+t}-0.5\big)^2+\big(\tfrac{4}{4+t}-0.75\big)^2\)。从 \(t=1\) 做一步高斯–牛顿（保留 4 位小数）。`, s: [$`\(\mathbf r=(0.6667-0.5,\ 0.8-0.75)=(0.1667,\ 0.05)\)`, $`\(\mathbf J=(-2/9,\ -4/25)=(-0.2222,\ -0.16)\)`, $`\(\mathbf J^{\top}\mathbf J=0.0494+0.0256=0.0750\)，\(\mathbf J^{\top}\mathbf r=-0.0370-0.0080=-0.0450\)`, $`\(\Delta=0.0450/0.0750=0.6006\)（用未舍入的数算）`], a: $`\(t=1.6006\)，E 从 0.0303 降到 0.0044` },
+      { en: $`Solve the following system using the Schur complement: \[\begin{bmatrix}5&1&2\\1&1&0\\2&0&2\end{bmatrix}\begin{bmatrix}c\\p_1\\p_2\end{bmatrix}=\begin{bmatrix}13\\3\\8\end{bmatrix}\]`, q: $`用 Schur 补解 \[\begin{bmatrix}5&1&2\\1&1&0\\2&0&2\end{bmatrix}\begin{bmatrix}c\\p_1\\p_2\end{bmatrix}=\begin{bmatrix}13\\3\\8\end{bmatrix}\]`, s: [$`\(S=5-1\cdot1\cdot1-2\cdot\tfrac12\cdot2=2\)`, $`右边：\(13-1\cdot3-2\cdot\tfrac12\cdot8=2\)`, $`\(c=1\)，\(p_1=3-1=2\)，\(p_2=(8-2)/2=3\)`], a: $`\(c=1,\ p_1=2,\ p_2=3\)。检验第 1 行：5 + 2 + 6 = 13 ✓` },
+      { en: $`Show that the Levenberg–Marquardt update is always a descent direction (\(\lambda>0\), \(\mathbf J^{\top}\mathbf r\ne\mathbf 0\)).`, q: $`证明 LM 的更新方向一定是下降方向（\(\lambda>0\)，\(\mathbf J^{\top}\mathbf r\ne\mathbf 0\)）。`, s: [$`记 \(\mathbf g=\mathbf J^{\top}\mathbf r\)（梯度的一半），\(\mathbf A=\mathbf J^{\top}\mathbf J+\lambda\mathbf I\)`, $`对任意 \(\mathbf v\ne\mathbf 0\)：\(\mathbf v^{\top}\mathbf A\mathbf v=\|\mathbf J\mathbf v\|^2+\lambda\|\mathbf v\|^2>0\)，所以 \(\mathbf A\) 正定，\(\mathbf A^{-1}\) 也正定`, $`\(\boldsymbol\Delta^{\top}\mathbf g=-\mathbf g^{\top}\mathbf A^{-1}\mathbf g<0\)`], a: '更新方向与梯度夹角大于 90°，步子足够小时代价必然下降；LM 正是靠增大 λ 来缩短步子' }
     ],
     summary: [
       { t: '代价', d: '所有照片上重投影误差的平方和', f: 'E=\\sum\\theta_{ij}\\|\\mathbf x_i^j-\\pi_i(\\mathbf X_j)\\|^2' },
@@ -185,6 +185,10 @@
       { t: 'LM', d: '变好减小 λ，变坏退回并增大 λ', f: '(\\mathbf J^{\\top}\\mathbf J+\\lambda\\mathbf I)\\boldsymbol\\Delta=-\\mathbf J^{\\top}\\mathbf r' },
       { t: '位姿更新', d: '在李代数上走一步；平移列带 1/Z，旋转列不带', f: 'g\\leftarrow e^{\\hat{\\boldsymbol\\xi}}g' },
       { t: 'Schur 补', d: '先消去互不相关的点；更大时用幂级数', f: '\\mathbf S=\\mathbf U-\\mathbf W\\mathbf V^{-1}\\mathbf W^{\\top}' }
+    ],
+    read: [
+      { b: 'm', s: '第 5 章 5.2.3 节、附录 C', t: '带噪声时的最优位姿和结构，以及非线性优化基础。' },
+      { b: 'h', s: '第 18 章 18.1 节、附录 6', t: '光束法平差，以及 LM 和稀疏分块解法。' }
     ]
   });
 })();

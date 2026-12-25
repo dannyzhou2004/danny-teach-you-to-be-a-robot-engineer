@@ -204,9 +204,9 @@
       { q: '正式试验 20 次，有 2 次丢线，你怀疑"那两次电池快没电了"。报告里怎么写？', o: ['照实报 18/20，写明电压和改进建议', '重跑两次，直到凑满 20 次都成功为止', '剔掉那两次，如实写成 18/18 全部成功', '不提这两次，只放成功那些次的演示视频'], a: 0, e: '失败也是结果。把原因和改进写出来，比一个漂亮的 100% 更有价值。' }
     ],
     drills: [
-      { q: '小车稳稳地跑，但总偏在一边。测试记录：① 车正对线时读数 +0.1 cm；② 关掉控制直走 20 cm，车头左转了 20°；③ 延迟 140 ms，频率 50 Hz。轮距 5 cm。判断原因，算出两轮大约差百分之几，给出两种修法。', s: ['① 排除传感器零点，③ 排除延迟和断流；② 说明不加控制时自己会左转，左轮走得少', '两轮行程差 = 转角 × 轮距 \\(=0.349\\times5=1.75\\) cm', '相对平均行程 20 cm，差 \\(1.75/20\\approx8.7\\%\\)', '修法一：检查左轮（胎、齿轮、电压），再标定，把左轮指令乘约 1.09', '修法二：控制里加积分项，把长期不为零的偏差慢慢补掉；它治标，左轮仍要检查'], a: '左轮偏慢，约慢 8.7%；先修和标定左轮，再考虑积分项' },
-      { q: '把迷你项目改成"到点导航"：差速小车从 (0, 0)、朝向 0° 开到 (2, 2) m，途中可能有障碍。① 写出用距离 \\(\\rho\\) 和方位差 \\(\\alpha\\) 的控制律，并算出第一步的指令（\\(v_{max}=0.6\\)，\\(k_\\rho=0.5\\)，\\(k_\\alpha=1.5\\)）。② 列出状态机的状态。③ 写三条可测的验收标准。', s: ['\\(\\rho=\\sqrt{4+4}=2.83\\) m，\\(\\alpha=45°=0.785\\) rad', '\\(v=\\min(0.6,\\ 0.5\\times2.83)=0.6\\)；朝向没对准时要慢，乘 \\(\\cos\\alpha\\)：\\(0.42\\) m/s', '\\(\\omega=1.5\\times0.785=1.18\\) rad/s（α 先归一到 ±180°，第 8 章）', '状态：待命、转向目标、行驶、等待障碍、绕行、到达、求助；急停随处可进', '验收：20 次中至少 18 次到达；停车误差小于 5 cm；与障碍始终保持 30 cm 以上'], a: 'v ≈ 0.42 m/s，ω ≈ 1.18 rad/s；关键是角度归一、对不准就慢、有等待超时和求助出口' },
-      { q: '距离交付还有 5 天。现状：小车 10 次里成功 7 次，README 没写，报告只有大纲，演示视频没有。4 个人，每人每天 5 小时。请排一个计划，并说明你会放弃什么。', s: ['总量 \\(4\\times5\\times5=100\\) 小时，留 15% 缓冲，可用 85 小时', '第 1 天：全员排错半天，按录包找出 3 次失败的共同原因；同时录一段成功的视频保底', '第 2 天：修最常见的一个原因，冻结功能；一人写 README 并找外人试', '第 3 天：按写好的方案跑 20 次正式试验，当天出表和图', '第 4 天：每人写自己负责的报告部分，互相审阅；完整排练演示', '第 5 天：打标签、交付、最后排练，不改代码', '放弃：新功能、更高速度、重构'], a: '先保底（视频、可运行版本），再修最大的一个问题，然后冻结。重点是第 2 天后不再加功能' }
+      { q: '小车稳稳地跑，但总偏在一边。测试记录：① 车正对线时读数 +0.1 cm；② 关掉控制直走 20 cm，车头左转了 20°；③ 延迟 140 ms，频率 50 Hz。轮距 5 cm。判断原因，算出两轮大约差百分之几，给出两种修法。', en: 'The robot drives steadily but is always offset to one side. Test record: (a) with the robot exactly centred on the line, the reading is +0.1 cm; (b) with control switched off, after driving straight for 20 cm the heading has turned 20° to the left; (c) the delay is 140 ms and the frequency 50 Hz. The wheel track is 5 cm. Determine the cause, compute by roughly what percentage the two wheels differ, and give two ways to fix it.', s: ['① 排除传感器零点，③ 排除延迟和断流；② 说明不加控制时自己会左转，左轮走得少', '两轮行程差 = 转角 × 轮距 \\(=0.349\\times5=1.75\\) cm', '相对平均行程 20 cm，差 \\(1.75/20\\approx8.7\\%\\)', '修法一：检查左轮（胎、齿轮、电压），再标定，把左轮指令乘约 1.09', '修法二：控制里加积分项，把长期不为零的偏差慢慢补掉；它治标，左轮仍要检查'], a: '左轮偏慢，约慢 8.7%；先修和标定左轮，再考虑积分项' },
+      { q: '把迷你项目改成"到点导航"：差速小车从 (0, 0)、朝向 0° 开到 (2, 2) m，途中可能有障碍。① 写出用距离 \\(\\rho\\) 和方位差 \\(\\alpha\\) 的控制律，并算出第一步的指令（\\(v_{max}=0.6\\)，\\(k_\\rho=0.5\\)，\\(k_\\alpha=1.5\\)）。② 列出状态机的状态。③ 写三条可测的验收标准。', en: 'Turn the mini project into "go-to-goal navigation": a differential-drive robot drives from (0, 0) with heading 0° to (2, 2) m, possibly with obstacles on the way. (a) Write down a control law using the distance \\(\\rho\\) and the bearing error \\(\\alpha\\), and compute the first command (\\(v_{max}=0.6\\), \\(k_\\rho=0.5\\), \\(k_\\alpha=1.5\\)). (b) List the states of the state machine. (c) Write three testable acceptance criteria.', s: ['\\(\\rho=\\sqrt{4+4}=2.83\\) m，\\(\\alpha=45°=0.785\\) rad', '\\(v=\\min(0.6,\\ 0.5\\times2.83)=0.6\\)；朝向没对准时要慢，乘 \\(\\cos\\alpha\\)：\\(0.42\\) m/s', '\\(\\omega=1.5\\times0.785=1.18\\) rad/s（α 先归一到 ±180°，第 8 章）', '状态：待命、转向目标、行驶、等待障碍、绕行、到达、求助；急停随处可进', '验收：20 次中至少 18 次到达；停车误差小于 5 cm；与障碍始终保持 30 cm 以上'], a: 'v ≈ 0.42 m/s，ω ≈ 1.18 rad/s；关键是角度归一、对不准就慢、有等待超时和求助出口' },
+      { q: '距离交付还有 5 天。现状：小车 10 次里成功 7 次，README 没写，报告只有大纲，演示视频没有。4 个人，每人每天 5 小时。请排一个计划，并说明你会放弃什么。', en: 'There are 5 days left until delivery. Current status: the robot succeeds in 7 out of 10 runs, no README has been written, the report exists only as an outline, and there is no demo video. There are 4 people, each with 5 hours per day. Make a plan and state what you would give up.', s: ['总量 \\(4\\times5\\times5=100\\) 小时，留 15% 缓冲，可用 85 小时', '第 1 天：全员排错半天，按录包找出 3 次失败的共同原因；同时录一段成功的视频保底', '第 2 天：修最常见的一个原因，冻结功能；一人写 README 并找外人试', '第 3 天：按写好的方案跑 20 次正式试验，当天出表和图', '第 4 天：每人写自己负责的报告部分，互相审阅；完整排练演示', '第 5 天：打标签、交付、最后排练，不改代码', '放弃：新功能、更高速度、重构'], a: '先保底（视频、可运行版本），再修最大的一个问题，然后冻结。重点是第 2 天后不再加功能' }
     ],
     summary: [
       { t: 'README', d: '七段；写给外人和全新的电脑；让人照做来检验' },
@@ -215,6 +215,10 @@
       { t: '循线控制', d: 'P 看大小，D 看变化；延迟限制增益', f: '\\omega=K_p e+K_d\\dot e' },
       { t: '排错', d: '症状 → 假设 → 只测一环 → 修 → 再验证' },
       { t: '试验与复盘', d: '先定方案，失败也报；改进要有人、有时间、有标准' }
+    ],
+    read: [
+      { b: 'progit', s: '2.6 节 Tagging', t: '交付前给版本打标签并推送' },
+      { b: 'somm', s: '第 24 章 Quality management', t: '看交付物和代码怎样做评审' }
     ]
   });
 })();

@@ -177,10 +177,10 @@
       { q: '四个三维向量两两不平行，它们一定线性无关吗？', o: ['无关，两两不平行就谁也凑不出谁', '相关，三维里最多 3 个无关', '要看它们的长度是否相等', '无关，只要其中没有零向量'], a: 1, e: '三维空间的维数是 3，任何 4 个向量必然相关。"两两不平行"只能保证任取两个是无关的。' }
     ],
     drills: [
-      { q: $`\(\mathbf A=\begin{bmatrix}1&0&2&1\\0&1&1&1\\1&1&3&2\end{bmatrix}\)。求秩、核的一组基，并检查维数公式。`, s: ['第 3 行 = 第 1 行 + 第 2 行，多余；前两行线性无关，秩为 2', $`方程：\(x_1=-2x_3-x_4,\ \ x_2=-x_3-x_4\)，\(x_3,x_4\) 可以任取`, $`取 \((x_3,x_4)=(1,0)\) 得 \((-2,-1,1,0)\)；取 \((0,1)\) 得 \((-1,-1,0,1)\)`, $`检查：\(2+2=4\) = 列数`], a: $`秩 2；核的基：\((-2,-1,1,0)\) 和 \((-1,-1,0,1)\)` },
-      { q: $`证明：对任意实矩阵 \(\mathbf A\)，\(\ker(\mathbf A^{\top}\mathbf A)=\ker(\mathbf A)\)。`, s: [$`先证 ⊇：若 \(\mathbf A\mathbf x=\mathbf 0\)，左乘 \(\mathbf A^{\top}\) 得 \(\mathbf A^{\top}\mathbf A\mathbf x=\mathbf 0\)`, $`再证 ⊆：若 \(\mathbf A^{\top}\mathbf A\mathbf x=\mathbf 0\)，左乘 \(\mathbf x^{\top}\)：\(\mathbf x^{\top}\mathbf A^{\top}\mathbf A\mathbf x=\|\mathbf A\mathbf x\|^2=0\)`, $`长度为 0 的向量只有零向量，所以 \(\mathbf A\mathbf x=\mathbf 0\)`], a: $`两个集合互相包含，所以相等。推论：\(\mathrm{rank}(\mathbf A^{\top}\mathbf A)=\mathrm{rank}(\mathbf A)\)，最小二乘和结构张量都要用它` },
-      { q: $`\(\mathbf A=\begin{bmatrix}2&1\\0&3\end{bmatrix}\)，新基 \(\mathbf b_1=(1,0),\ \mathbf b_2=(1,1)\)。求 \(\mathbf A\) 在新基下的矩阵。`, s: [$`\(\mathbf B=\begin{bmatrix}1&1\\0&1\end{bmatrix}\)，\(\mathbf B^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}\)`, $`\(\mathbf A\mathbf B=\begin{bmatrix}2&3\\0&3\end{bmatrix}\)`, $`\(\mathbf B^{-1}(\mathbf A\mathbf B)=\begin{bmatrix}2&0\\0&3\end{bmatrix}\)`], a: $`\(\mathbf A'=\begin{bmatrix}2&0\\0&3\end{bmatrix}\)。选对了基，矩阵变成对角的：这组基就是下一章的特征向量` },
-      { q: $`证明：\(\ker(\mathbf A)\) 是子空间。`, s: [$`\(\mathbf A\mathbf 0=\mathbf 0\)，所以零向量在核里`, $`取 \(\mathbf x,\mathbf y\in\ker(\mathbf A)\) 和实数 \(a,b\)：\(\mathbf A(a\mathbf x+b\mathbf y)=a\mathbf A\mathbf x+b\mathbf A\mathbf y=\mathbf 0\)`], a: '含零向量，且对线性组合封闭，所以是子空间' }
+      { en: $`\(\mathbf A=\begin{bmatrix}1&0&2&1\\0&1&1&1\\1&1&3&2\end{bmatrix}\). Compute the rank and a basis of the kernel, and check the rank–nullity theorem.`, q: $`\(\mathbf A=\begin{bmatrix}1&0&2&1\\0&1&1&1\\1&1&3&2\end{bmatrix}\)。求秩、核的一组基，并检查维数公式。`, s: ['第 3 行 = 第 1 行 + 第 2 行，多余；前两行线性无关，秩为 2', $`方程：\(x_1=-2x_3-x_4,\ \ x_2=-x_3-x_4\)，\(x_3,x_4\) 可以任取`, $`取 \((x_3,x_4)=(1,0)\) 得 \((-2,-1,1,0)\)；取 \((0,1)\) 得 \((-1,-1,0,1)\)`, $`检查：\(2+2=4\) = 列数`], a: $`秩 2；核的基：\((-2,-1,1,0)\) 和 \((-1,-1,0,1)\)` },
+      { en: $`Show that \(\ker(\mathbf A^{\top}\mathbf A)=\ker(\mathbf A)\) for every real matrix \(\mathbf A\).`, q: $`证明：对任意实矩阵 \(\mathbf A\)，\(\ker(\mathbf A^{\top}\mathbf A)=\ker(\mathbf A)\)。`, s: [$`先证 ⊇：若 \(\mathbf A\mathbf x=\mathbf 0\)，左乘 \(\mathbf A^{\top}\) 得 \(\mathbf A^{\top}\mathbf A\mathbf x=\mathbf 0\)`, $`再证 ⊆：若 \(\mathbf A^{\top}\mathbf A\mathbf x=\mathbf 0\)，左乘 \(\mathbf x^{\top}\)：\(\mathbf x^{\top}\mathbf A^{\top}\mathbf A\mathbf x=\|\mathbf A\mathbf x\|^2=0\)`, $`长度为 0 的向量只有零向量，所以 \(\mathbf A\mathbf x=\mathbf 0\)`], a: $`两个集合互相包含，所以相等。推论：\(\mathrm{rank}(\mathbf A^{\top}\mathbf A)=\mathrm{rank}(\mathbf A)\)，最小二乘和结构张量都要用它` },
+      { en: $`\(\mathbf A=\begin{bmatrix}2&1\\0&3\end{bmatrix}\), new basis \(\mathbf b_1=(1,0),\ \mathbf b_2=(1,1)\). Compute the matrix of \(\mathbf A\) with respect to the new basis.`, q: $`\(\mathbf A=\begin{bmatrix}2&1\\0&3\end{bmatrix}\)，新基 \(\mathbf b_1=(1,0),\ \mathbf b_2=(1,1)\)。求 \(\mathbf A\) 在新基下的矩阵。`, s: [$`\(\mathbf B=\begin{bmatrix}1&1\\0&1\end{bmatrix}\)，\(\mathbf B^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}\)`, $`\(\mathbf A\mathbf B=\begin{bmatrix}2&3\\0&3\end{bmatrix}\)`, $`\(\mathbf B^{-1}(\mathbf A\mathbf B)=\begin{bmatrix}2&0\\0&3\end{bmatrix}\)`], a: $`\(\mathbf A'=\begin{bmatrix}2&0\\0&3\end{bmatrix}\)。选对了基，矩阵变成对角的：这组基就是下一章的特征向量` },
+      { en: $`Show that \(\ker(\mathbf A)\) is a subspace.`, q: $`证明：\(\ker(\mathbf A)\) 是子空间。`, s: [$`\(\mathbf A\mathbf 0=\mathbf 0\)，所以零向量在核里`, $`取 \(\mathbf x,\mathbf y\in\ker(\mathbf A)\) 和实数 \(a,b\)：\(\mathbf A(a\mathbf x+b\mathbf y)=a\mathbf A\mathbf x+b\mathbf A\mathbf y=\mathbf 0\)`], a: '含零向量，且对线性组合封闭，所以是子空间' }
     ],
     summary: [
       { t: '丢掉的深度', d: '一张照片只给出视线方向；两条视线相交才有三维点', f: '(X,Y,Z)\\to(x,y)' },
@@ -189,6 +189,10 @@
       { t: '秩', d: '输出剩几维 = 独立方程条数', f: '\\mathrm{rank}(\\mathbf{AB})\\le\\min' },
       { t: '核与像', d: '被压没的方向；能碰到的输出', f: '\\dim\\ker(\\mathbf A)+\\mathrm{rank}(\\mathbf A)=n' },
       { t: '内积', d: '长度、夹角、正交', f: '\\mathbf u^{\\top}\\mathbf v=\\|\\mathbf u\\|\\|\\mathbf v\\|\\cos\\theta' }
+    ],
+    read: [
+      { b: 'm', s: '附录 A.1、A.4', t: '基、内积、秩和核的定义与性质，对照本章的记号读。' },
+      { b: 'h', s: '附录 4', t: '矩阵性质与分解的速查，需要时翻。' }
     ]
   });
 })();

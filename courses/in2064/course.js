@@ -19,6 +19,12 @@ RCI.course({
     { title: '降维与表示', en: 'Dimensionality Reduction' },
     { title: '学习理论与综合', en: 'Learning Theory and Wrap-up' }
   ],
+  books: {
+    bishop: { a: 'Christopher M. Bishop', t: 'Pattern Recognition and Machine Learning', e: 'Springer，2006（课程官网列出）', url: 'https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/', free: true },
+    murphy: { a: 'Kevin P. Murphy', t: 'Machine Learning: A Probabilistic Perspective', e: 'MIT Press，2012（课程官网列出）', url: 'https://probml.github.io/pml-book/book0.html' },
+    pml1: { a: 'Kevin P. Murphy', t: 'Probabilistic Machine Learning: An Introduction', e: 'MIT Press，2022', url: 'https://probml.github.io/pml-book/book1.html', free: true },
+    uml: { a: 'Shai Shalev-Shwartz, Shai Ben-David', t: 'Understanding Machine Learning: From Theory to Algorithms', e: 'Cambridge University Press，2014', url: 'https://www.cambridge.org/universitypress/subjects/computer-science/pattern-recognition-and-machine-learning/understanding-machine-learning-theory-algorithms' }
+  },
   syllabus: [
     { off: 'Wahrscheinlichkeitstheorie / probability theory', zh: '概率论', ch: [1, 3, 4] },
     { off: 'kNN', zh: 'k 近邻', ch: [2] },
