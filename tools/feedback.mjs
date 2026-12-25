@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 汇总学习记录：node tools/feedback.mjs <放记录的文件夹，或学习记录.json…> [--min 3] [--course in2064]
-   输入是学生在「今日复习」页导出的文件，可以一次给很多份。输出按"最该改"排序：
+   输入是学生在首页「存档」里下载的文件（旧版叫学习记录），可以一次给很多份。输出按"最该改"排序：
    哪一步最多人没看懂、哪题错得最多、错的人都选了哪一项。同一处至少 --min 人作答才下结论，人少时只当线索。
    记录里的键用章号和题号定位，所以题目增删或调换顺序以后，旧记录就对不上了：先汇总，再改题。 */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';

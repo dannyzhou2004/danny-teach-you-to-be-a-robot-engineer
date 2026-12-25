@@ -39,7 +39,7 @@
 - **考前页**：整门课的公式表可以打印；五门笔试课各有一套自编模拟考，计时、中英文题面，做完自己打分，告诉你先补哪几章。
 - **搜索**：按 `/`，输入中文、英文或德文，直接跳到讲它的那一步。
 - **今日复习**：答过的题隔 1、3、7、16、35、80 天回来，各门课混着出。
-- 键盘 `←` `→` 翻页，`1` `2` `3` 选答案，空格暂停。默认深色，「更多」里能换浅色。进度只存在本机浏览器。
+- 键盘 `←` `→` 翻页，`1` `2` `3` 选答案，空格暂停。默认深色，「更多」里能换浅色。进度只存在本机浏览器；换电脑、换手机时，用首页的「存档」带走，读取时两边进度会合并。
 
 这样设计的依据和局限：[docs/LEARNING-SCIENCE.md](docs/LEARNING-SCIENCE.md)。
 
@@ -63,7 +63,7 @@ node tools/validate.mjs            # 全部课程：字段、公式、答案下�
 node tools/validate.mjs in2067 3   # 只查一章
 node tools/audit.mjs in2067 --list # 教学质量：能不能靠猜、没解释的缩写、先猜时可能露答案
 node tools/walk.mjs in2067 1 2     # 真浏览器点一遍（要 Edge 或 Chrome）
-node tools/feedback.mjs 记录文件夹  # 汇总学生从「今日复习」导出的学习记录
+node tools/feedback.mjs 记录文件夹  # 汇总学生的存档文件
 node tools/curriculum.mjs          # 重新生成课标对照和选修清单
 node tools/search-index.mjs        # 重新生成搜索索引（改了标题、结论、术语以后）
 node tools/prepublish.mjs          # 发布前检查，全部通过才发

@@ -93,3 +93,4 @@ body:has(.hero.d3){overflow-x:clip}.wrap:has(.hero.d3){padding-top:0}
 #mback{display:none}
 @media (min-width:901px){.hero.d3 #mback:not([hidden]){display:block;position:absolute;left:28px;top:20px;z-index:8;padding:13px 22px;border-radius:12px;border:2px solid var(--gold);background:var(--gold);color:#241800;font-size:19px;font-weight:800;cursor:pointer}.hero.d3 #mback:hover{background:#ffdc96;border-color:#fff}}
 .mfind{margin-left:auto;padding:7px 16px;border-radius:99px;border:1px solid #3b5077;background:rgba(19,31,54,.8);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.mfind:hover{border-color:#ffc65a}.hero.d3 .mhint .mfind+a{margin-left:0}
+@media (min-width:901px){.mfind:not([data-save]){margin-left:auto}.mfind+.mfind{margin:0 14px 0 10px}}

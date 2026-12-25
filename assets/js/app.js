@@ -18,7 +18,7 @@
     due: () => { const d = store.get('srs', {}), t = Date.now(); return Object.keys(d).filter(k => d[k].due <= t); }
   };
   /* 学习记录（只存在本机浏览器）：第一次作答的对错、错选了哪一项、哪一步标了"没看懂"。
-     导出后用 tools/feedback.mjs 汇总，就知道该改哪一步。 */
+     存档文件用 tools/feedback.mjs 汇总，就知道该改哪一步。 */
   RCI.log = {
     all: () => store.get('log', { q: {}, g: {}, u: {} }),
     pick(kind, key, j, a) { const d = RCI.log.all(), x = d[kind][key] = d[kind][key] || { n: 0, ok: 0, w: {} }; x.n++; if (j === a) x.ok++; else x.w[j] = (x.w[j] || 0) + 1; store.set('log', d); },
@@ -183,7 +183,7 @@
       });
     }
     function url() { if (!SHOT) try { history.replaceState({ ch: CH }, '', location.pathname + '?step=' + (idx + 1) + '#ch' + CH); } catch (e) { } }
-    function go(i, b) { idx = LA.clamp(i, 0, steps.length - 1); st = steps[idx]; if (!prog[CH].seen.includes(idx)) prog[CH].seen.push(idx); prog[CH].at = idx; saveProg(); document.body.classList.remove('cardmin'); beat = b || (SHOT ? Q.get('beat') || 'main' : beats()[0]); g2.S.fk = bigK(); enter(); render(); cut(); $('card').scrollTop = 0; if (!film() && locked() && !SHOT) seeGuess(); url(); }
+    function go(i, b) { idx = LA.clamp(i, 0, steps.length - 1); st = steps[idx]; if (!prog[CH].seen.includes(idx)) prog[CH].seen.push(idx); prog[CH].at = idx; saveProg(); store.set('now', { c: C.id, ch: CH, t: Date.now() }); document.body.classList.remove('cardmin'); beat = b || (SHOT ? Q.get('beat') || 'main' : beats()[0]); g2.S.fk = bigK(); enter(); render(); cut(); $('card').scrollTop = 0; if (!film() && locked() && !SHOT) seeGuess(); url(); }
     /* 换幕的淡入；选项飘上来 */
     function cut() { const c = $('card'); if (SHOT || calm) return; c.classList.remove('cut'); void c.offsetWidth; c.classList.add('cut'); }
     function setBeat(b) { beat = b; render(); cut(); $('card').scrollTop = 0; }
@@ -233,6 +233,7 @@
     /* 考前页（公式表、模拟考）、搜索、报错。报错只带课程和步骤号，不带任何个人信息；仓库地址写在 <html data-repo> */
     const REPO = document.documentElement.dataset.repo, menu = [];
     { const a = document.createElement('a'); a.className = 'btn'; a.id = 'bExam'; a.href = '../../exam.html?c=' + C.id; a.textContent = '考前公式表'; menu.push(a); }
+    { const a = document.createElement('a'); a.className = 'btn'; a.id = 'bSave'; a.href = '../../index.html#save'; a.textContent = '存档 / 换电脑'; menu.push(a); }
     if (REPO) { const a = document.createElement('a'); a.className = 'btn'; a.id = 'bBug'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '这里有错'; a.title = '到 GitHub 上告诉作者（要有 GitHub 账号）'; a.href = REPO + '/issues/new'; a.addEventListener('click', () => { const w = `${C.code} 第 ${CH} 章第 ${idx + 1} 步`; a.href = `${REPO}/issues/new?title=${encodeURIComponent('[内容] ' + w + '：')}&body=${encodeURIComponent(`位置：${w}「${st.title.replace(/<[^>]+>/g, '')}」（${level === 'easy' ? '软核' : '硬核'}）\n\n哪里不对：\n\n应该是什么，依据是哪本书或哪个网页：\n`)}`; }); menu.push(a); }
     { const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.id = 'bFind'; b.textContent = '搜索'; b.title = '在全部课程里找一个概念（快捷键 /）'; const open = () => RCI.find ? RCI.find('../../') : (() => { const x = document.createElement('script'); x.src = '../../assets/js/search.js'; x.onload = () => RCI.find('../../'); document.body.appendChild(x); })(); b.onclick = open; document.querySelector('.tb').prepend(b); addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && !document.querySelector('.modal,#tour,#find')) { e.preventDefault(); open(); } }); }
     $('bMap').onclick = map; $('bQuiz').onclick = quiz; $('bDrill').onclick = drills; $('bDrill').hidden = !ch.drills; $('bGloss').onclick = glossList;

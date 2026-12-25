@@ -30,7 +30,7 @@
   <div class="mview" id="mview" role="group" aria-label="地图样子"><button type="button" data-view="3d">立体</button><button type="button" data-view="2d">平面</button></div>
   <button class="mback" id="mback" type="button" hidden>← 返回</button>
   <div id="map" aria-label="知识地图"></div>
-  <div class="mhint"><div class="mzoom" id="mzoom"><button type="button" data-z="-1" aria-label="放大">＋</button><button type="button" data-z="1" aria-label="缩小">－</button><button type="button" data-z="0">看整台</button></div><span>拖动旋转，滚轮放大，点部位进去</span><button class="mfind" type="button" data-find>搜索课程</button><a href="#today">往下：复习、选课、课标 ↓</a></div>
+  <div class="mhint"><div class="mzoom" id="mzoom"><button type="button" data-z="-1" aria-label="放大">＋</button><button type="button" data-z="1" aria-label="缩小">－</button><button type="button" data-z="0">看整台</button></div><span>拖动旋转，滚轮放大，点部位进去</span><button class="mfind" type="button" data-find>搜索课程</button><button class="mfind" type="button" data-save>存档</button><a href="#today">往下：复习、选课、课标 ↓</a></div>
   </div>
 
   <button class="findbar" type="button" data-find><span>搜索全部课程：雅可比、Kalman、过拟合……</span><kbd>/</kbd></button>
@@ -39,6 +39,7 @@
     <div class="num" id="dueN">0</div>
     <div><b id="dueT">今日复习</b><span id="dueD"></span></div>
     <a class="go" id="dueGo" href="review.html"><span>开始复习</span><span aria-hidden="true">→</span></a>
+    <button class="go sub" type="button" data-save><span>存档</span></button>
   </section>
 
   <section class="sec" id="path">
@@ -81,7 +82,7 @@
 
   <footer>
     <p>学生自制教程，与慕尼黑工业大学没有隶属关系，也未经其审核。课标依据：<a id="src" href="#">FPSO</a> 与 TUMonline 模块描述。考试形式、日期和内容以官方公告为准。</p>
-    <p>所有进度只存在你这台设备的浏览器里，不上传。</p>
+    <p>所有进度只存在你这台设备的浏览器里，不上传。换电脑前先<a href="#save">存档</a>。</p>
     <p>© 2026 <a href="https://github.com/dannyzhou2004">dannyzhou2004</a>，按 <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans">CC BY-NC-ND 4.0</a> 发布：可以学习和转发原版，要署名，不能商用，不能发布修改版。</p>
   </footer>
 </main>
@@ -91,6 +92,7 @@
 <script src="assets/js/map.js"></script>
 <script src="assets/js/home.js"></script>
 <script src="assets/js/search.js"></script>
+<script src="assets/js/save.js"></script>
 <script>(function () { document.querySelectorAll("[data-find]").forEach(function (b) { b.onclick = function () { RCI.find(""); }; }); addEventListener("keydown", function (e) { if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && !document.getElementById("find")) { e.preventDefault(); RCI.find(""); } }); })();</script>
 </body>
 </html>

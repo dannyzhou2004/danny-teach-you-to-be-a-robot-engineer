@@ -10,6 +10,7 @@ const text = files.filter(f => /\.(html|js|mjs|css|md|json|yml|txt|svg)$/.test(f
 for (const [n, r] of RULE) step(`没有混进${n}`, text.flatMap(f => { const L = fs.readFileSync(f, 'utf8').split('\n'), i = L.findIndex(l => r.test(l)); return i < 0 ? [] : [`${rel(f)}:${i + 1}  ${(r.exec(L[i])[0]).slice(0, 50)}`]; }));
 step('没有超过 10 MB 的文件', files.filter(f => fs.statSync(f).size > 1e7).map(rel));
 if (fs.existsSync(path.join(ROOT, 'tools/map-check.mjs'))) step('知识地图和课程对得上', (await import('./map-check.mjs')).mapCheck().bad);
+if (fs.existsSync(path.join(ROOT, 'tools/save-check.mjs'))) step('存档的合并和清洗都对', (await import('./save-check.mjs')).saveCheck());
 if (fs.existsSync(path.join(ROOT, 'tools/search-index.mjs'))) step('搜索索引是最新的', (await import('./search-index.mjs')).fresh() ? [] : ['跑一次 node tools/search-index.mjs']);
 step('必要文件都在', ['index.html', 'review.html', 'exam.html', 'README.md', 'THIRD-PARTY-NOTICES.md', '.nojekyll', '.github/workflows/pages.yml'].filter(f => !fs.existsSync(path.join(ROOT, f))));
 step('网页里没有断链，也没有引用网上的脚本', files.filter(f => f.endsWith('.html') && !/_template|[\\/]tools[\\/]/.test(f)).flatMap(f => [...fs.readFileSync(f, 'utf8').matchAll(/<(script|link|img|a)\b[^>]*?\b(?:src|href)="([^"#?]*)[^"]*"/g)].flatMap(([, tag, u]) => !u || /^(mailto|data):/.test(u) ? [] : /^(https?:)?\/\//.test(u) ? tag === 'a' ? [] : [`${rel(f)} 引用了 ${u}`] : fs.existsSync(path.join(path.dirname(f), decodeURIComponent(u))) ? [] : [`${rel(f)} → ${u}`])));

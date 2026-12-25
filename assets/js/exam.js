@@ -25,7 +25,7 @@
   }
   const sum = (m, s) => m.probs.reduce((a, p, i) => a + p.parts.reduce((b, _, j) => b + (s.sc[i + '.' + j] || 0), 0), 0);
   function paper(k) {
-    const m = RCI.mocks[k], s = store.get(key(k), null) || { left: m.min * 60, done: 0, sc: {} }, save = () => store.set(key(k), s); let en = store.get('qlang', 'q') === 'en', stop = false; save();
+    const m = RCI.mocks[k], s = store.get(key(k), null) || { left: m.min * 60, done: 0, sc: {} }, save = () => { s.at = Date.now(); store.set(key(k), s); }; let en = store.get('qlang', 'q') === 'en', stop = false; save();
     const T = (zh, e) => H(en ? e || zh : zh);
     function draw() {
       const y = scrollY; $('lead').textContent = s.done ? '对着解答给自己打分：步骤对、算错数，给一部分分。打完看最下面先补哪几章。' : '写在纸上，不用在这里输入。做完点"交卷"，才会出现解答。';

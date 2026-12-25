@@ -28,16 +28,5 @@
     }
     show();
   }
-  /* 学习记录：导出 / 导入。文件只存在本机，换浏览器前先导出一份。 */
-  const SITE = RCI.SITE, KEYS = /^(prog\.|srs$|log$|last\.)/, dump = () => Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith(SITE) && KEYS.test(k.slice(SITE.length))).map(k => [k.slice(SITE.length), JSON.parse(localStorage.getItem(k))]));
-  const sane = (k, v) => KEYS.test(k) && (k.startsWith('last.') ? Number.isInteger(v) : v && typeof v === 'object' && !Array.isArray(v)); /* 导入的文件不可信：只收认识的键和类型 */
-  const tell = s => { $('recMsg').textContent = s; };
-  $('recOut').onclick = () => { const d = new Date(), day = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'visual-course', site: SITE.slice(0, -1), v: 1, day, data: dump() }, null, 1)], { type: 'application/json' })); a.download = '学习记录-' + day + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); tell('已导出。文件里只有答题和进度，没有个人信息。'); };
-  $('recIn').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return; try {
-      const j = JSON.parse(await f.text()); if (j.app !== 'visual-course' || j.site !== SITE.slice(0, -1) || !j.data) throw 0; let n = 0;
-      for (const [k, v] of Object.entries(j.data)) if (sane(k, v)) { localStorage.setItem(SITE + k, JSON.stringify(v)); n++; } tell('已恢复 ' + n + ' 项，正在刷新……'); setTimeout(() => location.reload(), 900);
-    } catch (_) { tell('这个文件不是本课程导出的学习记录，没有改动任何内容。'); } e.target.value = '';
-  };
   main();
 })();
