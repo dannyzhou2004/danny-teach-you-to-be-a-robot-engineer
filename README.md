@@ -8,8 +8,6 @@
 
 学生自制，与 TUM 没有隶属关系，也未经其审核。考试形式、日期和内容以官方公告为准。
 
-> **发布状态**：作者已同意，提交后可以公开（2026-12-25）。
-
 在线看：<https://dannyzhou2004.github.io/danny-teach-you-to-be-a-robot-engineer/>
 
 ## 打开
