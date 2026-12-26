@@ -10,6 +10,12 @@
 
 在线看：<https://dannyzhou2004.github.io/danny-teach-you-to-be-a-robot-engineer/>
 
+## 52 秒看懂
+
+[![宣传片预览：拖动滑块让机械臂端平一杯水，再转一转首页的立体机器人](docs/promo.gif)](https://dannyzhou2004.github.io/danny-teach-you-to-be-a-robot-engineer/docs/promo.mp4)
+
+点上面的动图看完整宣传片（有声音，约 4 MB）。旁白是 AI 合成的声音。
+
 ## 打开
 
 双击 `index.html` 就能用，不用联网、不用安装。放到 GitHub Pages 也可以，`.github/workflows/pages.yml` 已写好。
