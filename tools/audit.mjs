@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* 教学质量体检：node tools/audit.mjs [课程id…] [--list | --json]    不带课程 = 全部；--list 列出要改的每一处；--json 给脚本用
    validate.mjs 查"会不会坏"，这里查"教得好不好"里能用数字看出来的部分：
-   测验能不能靠猜（最长的就是对的 / 答案扎堆 / 绝对化用词露馅）、动手比例、阅读量、没解释的缩写、连续重复的画面、空话。
+   测验能不能靠猜（最长的就是对的 / 答案扎堆 / 答案按字母轮流 / 绝对化用词露馅）、动手比例、阅读量、没解释的缩写、连续重复的画面、空话。
    "选最长/最短能对%"：什么都不懂，每题都挑最长（或最短）的选项能对多少。两个数都该接近"瞎猜应为%"（测验/猜题）；最长压下去、最短冒上来就是改过头了。
    数字只用来找线索，改不改由人判断。 */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
@@ -33,7 +33,7 @@ for (const id of COURSES) {
     q.o.forEach((o, i) => { if (ABS.test(plain(o))) i === q.a ? m.absR++ : m.absW++; }); if (kind === 'q') pos[q.a] = (pos[q.a] || 0) + 1;
   };
   for (const [n, c] of Object.entries(D.ch)) {
-    let prev = '', chLen = 0; (c.quiz || []).forEach((q, i) => opt(`第${n}章 测验${i + 1}`, q, 'q'));
+    let prev = '', chLen = 0; { const Q = c.quiz || []; for (let i = 1; i < Q.length; i++) { m.seqN = (m.seqN || 0) + 1; if (Q[i].a === (Q[i - 1].a + 1) % Q[i].o.length) m.seq = (m.seq || 0) + 1; } } (c.quiz || []).forEach((q, i) => opt(`第${n}章 测验${i + 1}`, q, 'q'));
     c.steps.forEach((s, i) => {
       const w = `第${n}章 第${i + 1}步`; m.steps++; if (s.knobs || s.drag) m.act++; if (s.ex) m.ex++; if (s.why) m.why++; if (s.g) opt(w + ' 先猜', s.g, 'g');
       const vis = String(s.draw || '') + String(s.build || '') + String(s.tick || ''); if (s.g && !/locked/.test(vis + String(s.init || ''))) { m.lock++; notes.push(`${id} ${w} 有先猜，但画面没处理锁定状态（s.locked）：去看锁定时的截图，确认没露答案`); }
@@ -49,6 +49,7 @@ for (const id of COURSES) {
   const nCh = Object.keys(D.ch).length, unused = D.terms.filter(t => !(t.k || [t.t]).some(k => allText.some(x => x.toLowerCase().includes(plain(k).toLowerCase())))).map(t => plain(t.t));
   rows.push({ 课程: id, 章: nCh, 步: m.steps, '可动手%': pct(m.act, m.steps), '有例题%': pct(m.ex, m.steps), '测验最长即对%': pct(m.qLong, m.qn), '猜题最长即对%': pct(m.gLong, m.gn), '测验选最长/最短能对%': `${pct(m.qMax, m.qn)}/${pct(m.qMin, m.qn)}`, '猜题选最长/最短能对%': `${pct(m.gMax, m.gn)}/${pct(m.gMin, m.gn)}`, '瞎猜应为%': `${pct(m.qShare, m.qn)}/${pct(m.gShare, m.gn)}`, '答案位置': [0, 1, 2, 3].map(i => pct(pos[i] || 0, m.qn)).join('/'), '绝对词 错/对': `${m.absW}/${m.absR}`, '每章千字': +(m.read / nCh / 1000).toFixed(1), 可能露答案: m.lock, 先猜标题像结论: m.claim, 重复画面: m.same, 空话: m.fill, 缩写: m.abbr.size, 闲置术语: unused.length });
   { const over = (k, w) => { const n = m[k + 'n']; if (n < 20) return; const base = pct(m[k + 'Share'], n); [['Max', '最长'], ['Min', '最短']].forEach(([s, t]) => { const v = pct(m[k + s], n); if (v > base + 10) notes.push(`${id} ${w}每题都选${t}的能对 ${v}%，瞎猜应为 ${base}%：长短在露馅，差一两个字也算`); }); }; over('q', '测验'); over('g', '先猜题'); }
+  if (m.seqN >= 20 && pct(m.seq, m.seqN) >= 50) notes.push(`${id} 测验答案按 A、B、C、D 轮着排：相邻两题 ${pct(m.seq, m.seqN)}% 是"下一个字母"（随机约 25%），看几章就能猜中`);
   if (m.out >= 10) { const r = pct(m.outR, m.out); if (r >= 60 || r <= 8) notes.push(`${id} 有一项明显最长的题 ${m.out} 道，其中 ${r}% 最长的就是对的：${r >= 60 ? '看到长的就能选' : '看到长的就能排除'}`); }
   if (m.abbr.size) notes.push(`${id} 没登记进术语表的缩写（首次出现 章-步）：${[...m.abbr].map(x => x.join('@')).join(' ')}`); if (unused.length) notes.push(`${id} 正文里没出现的术语：${unused.join('、')}`);
 }

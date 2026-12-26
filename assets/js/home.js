@@ -13,6 +13,9 @@
     tree: S('<path d="M43 14L20 38M43 14l23 24M20 38L10 62M20 38l12 24M66 38v24"/>' + dot(43, 14) + dot(20, 38) + dot(66, 38) + dot(10, 62) + dot(32, 62) + '<circle cx="66" cy="62" r="6" fill="currentColor"/>'),
     fit: S('<path d="M10 8v58h68"/><path d="M14 58C34 56 40 22 76 16"/>' + dot(22, 48, 4) + dot(36, 50, 4) + dot(46, 26, 4) + dot(62, 26, 4)),
     paper: S('<path d="M22 8h30l14 14v46H22z" fill="#fffaf2"/><path d="M52 8v14h14M31 34h26M31 44h26M31 54h16"/>'),
+    net: S('<path d="M16 20L43 14M16 20L43 38M16 20L43 62M16 56L43 14M16 56L43 38M16 56L43 62M43 14L72 38M43 38h29M43 62l29-24" stroke-width="2.5"/>' + dot(16, 20) + dot(16, 56) + dot(43, 14) + dot(43, 38) + dot(43, 62) + dot(72, 38, 7)),
+    route: S('<path d="M26 26h16v26H26zM56 8h14v26H56z" fill="currentColor" fill-opacity=".18"/><path d="M10 66L20 18 48 20 50 44 78 46" stroke-dasharray="1 7"/>' + dot(10, 66) + dot(78, 46, 7)),
+    ctrl: S('<path d="M8 38h70" stroke-width="2.5" stroke-dasharray="4 6"/><path d="M8 68C18 68 20 14 34 14S48 50 58 50 66 38 78 38"/>' + dot(34, 14) + dot(78, 38)),
     proj: S('<path d="M10 20h30M26 38h32M42 56h34"/><path d="M10 8v60" stroke-width="3"/><circle cx="76" cy="20" r="6" fill="currentColor"/>')
   };
   const prog = c => { const d = D[c.id], p = get('prog.' + c.id, {}); if (!d) return { n: 0, v: 0, done: [] }; let v = 0; const done = []; d.chapters.forEach((_, i) => { const x = p[i + 1]; if (x && x.n) { const q = Math.min(1, x.seen.length / x.n); v += q; if (q >= 1) done.push(i + 1); } }); return { n: d.chapters.length, v, done }; };
@@ -23,14 +26,14 @@
       <div class="tags"><span>${c.code}</span><span>${c.ects} 学分</span>${c.either ? '<span class="alt">二选一</span>' : ''}</div>
       <h3>${esc(c.t)}</h3><p class="en">${esc(c.en)}</p><p class="desc">${esc(c.d)}</p>
       <ul>${c.li.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p class="facts">${SEM[c.sem]}学期 · ${c.sws} SWS · ${esc(c.exam)} · ${esc(c.lang)}</p>
+      <p class="facts">${SEM[c.sem]}学期 · ${c.sws ? c.sws + ' SWS · ' : ''}${esc(c.exam)} · ${esc(c.lang)}</p>
       ${d ? `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div><p class="barl">${d.chapters.length} 章 · 已完成 ${p.done.length} 章（${pct}%）</p>
       <details class="chs"><summary>章节目录</summary><ol>${d.chapters.map((x, i) => `<li><a href="${url(c)}#ch${i + 1}"${p.done.includes(i + 1) ? ' class="done"' : ''}>${i + 1} ${esc(x.title)}</a></li>`).join('')}</ol></details>` : ''}
       <a class="go" href="${url(c)}${last ? '#ch' + last : ''}"><span>${last ? `${last > L ? '接着学' : '继续'}第 ${last} 章${at ? ` · 第 ${at} 步` : ''}` : '从第 1 章开始'}</span><span aria-hidden="true">→</span></a>${d ? `<p class="xl"><a href="exam.html?c=${c.id}">考前公式表</a>${/笔试/.test(d.exam) ? `<a href="exam.html?c=${c.id}#mock">模拟考</a>` : ''}</p>` : ''}</article>`;
   }
   const EL = K.courses.filter(c => c.areas), more = {};
   const fact = c => { const f = K.facts && K.facts[c.code]; return f ? [{ W: '冬', S: '夏', WS: '冬夏都开', '?': '不定期' }[f[0]], { E: '英语', D: '德语', DE: '德 / 英' }[f[1]]].filter(Boolean).map(x => ' · ' + x).join('') : ''; };
-  const wip = c => { const in_ = `<b>${esc(c.t)}</b><small>${c.code}${c.ects ? ` · ${c.ects} 学分` : ''}${fact(c)}${c.areas.length > 1 ? ` · ${c.areas.split('').join('、')} 两区都列` : ''}<br>${esc(c.en)}</small>${c.why ? `<small class="why">${esc(c.why)}</small>` : ''}${c.mark === 'x' ? '<small class="why">只在规章附件里，2026/27 在线目录没有</small>' : ''}`; return c.status === 'ready' ? `<a class="wip open" id="${c.id}" style="--c:${c.color || 'var(--blue)'}" href="${url(c)}">${in_}</a>` : `<div class="wip">${in_}</div>`; };
+  const wip = c => { const in_ = `<b>${esc(c.t)}</b><small>${c.code}${c.ects ? ` · ${c.ects} 学分` : ''}${fact(c)}${c.areas.length > 1 ? ` · ${c.areas.split('').join('、')} 两区都列` : ''}<br>${esc(c.en)}</small>${c.why ? `<small class="why">${esc(c.why)}</small>` : ''}${c.mark === 'x' ? '<small class="why">只在规章附件里，2026/27 在线目录没有</small>' : ''}`; return c.status === 'ready' ? `<a class="wip open" style="--c:${c.color || 'var(--blue)'}" href="${url(c)}">${in_}</a>` : `<div class="wip">${in_}</div>`; };
   const wips = l => `<div class="wips">${l.map(wip).join('')}</div>`, rank = c => (c.status === 'ready' ? 0 : c.why ? 1 : c.mark === 'x' ? 3 : 2);
   function elective() {
     const q = $('elq').value.trim().toLowerCase(), hit = c => (c.code + ' ' + c.t + ' ' + c.en + ' ' + c.topic).toLowerCase().includes(q); let n = 0;
@@ -55,6 +58,7 @@
   function draw() {
     const must = K.courses.filter(c => 'ABCDE'.includes(c.area)), th = by.in2320;
     $('cards').innerHTML = must.map(card).join('') + `<article class="wip thesis"><img src="assets/img/wip-truck.svg" width="92" height="88" alt=""><div><b>${th.t}</b><small>${th.code} · ${th.ects} 学分 · ${esc(th.en)}<br>${esc(th.d)}</small></div></article>`;
+    const op = Object.keys(K.open).map(id => by[id]); $('opened').innerHTML = op.map(card).join(''); $('opened').hidden = $('openedT').hidden = !op.length;
     $('elN').textContent = EL.length; $('elJ').textContent = K.electivesSource.totalJ; $('elSrc').href = K.electivesSource.url; $('elSrc').textContent = K.electivesSource.name; elective();
   }
   function syllabus() {

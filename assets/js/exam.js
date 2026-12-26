@@ -1,6 +1,6 @@
 /* 考前页 exam.html?c=<课程id>（#mock 直接看模拟考）
    公式表：把每章的 summary 和教材指路汇成一页，可打印。
-   模拟考：courses/<id>/mock.js。计时、中英文题面；交卷后才看得到解答，自己对着打分，再告诉你先补哪几章。 */
+   模拟考：courses/<id>/mock.js。计时、中英文题面（写了 de / dde / tde 的卷子还有德语）；交卷后才看得到解答，自己对着打分，再告诉你先补哪几章。 */
 (function () {
   const K = window.CATALOG, $ = id => document.getElementById(id), H = s => TEX.html(s), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), store = RCI.store;
   const list = K.courses.filter(c => c.status === 'ready'), id = (list.find(c => c.id === new URLSearchParams(location.search).get('c')) || list[0]).id;
@@ -25,12 +25,12 @@
   }
   const sum = (m, s) => m.probs.reduce((a, p, i) => a + p.parts.reduce((b, _, j) => b + (s.sc[i + '.' + j] || 0), 0), 0);
   function paper(k) {
-    const m = RCI.mocks[k], s = store.get(key(k), null) || { left: m.min * 60, done: 0, sc: {} }, save = () => { s.at = Date.now(); store.set(key(k), s); }; let en = store.get('qlang', 'q') === 'en', stop = false; save();
-    const T = (zh, e) => H(en ? e || zh : zh);
+    const m = RCI.mocks[k], s = store.get(key(k), null) || { left: m.min * 60, done: 0, sc: {} }, save = () => { s.at = Date.now(); store.set(key(k), s); }; const hasDe = m.probs.some(p => p.parts.some(q => q.de)); let lg = store.get('qlang', 'q'), stop = false; if (lg === 'de' && !hasDe) lg = 'q'; save();
+    const T = (zh, e, d) => H(lg === 'en' ? e || zh : lg === 'de' ? d || e || zh : zh), say = (zh, e, d) => lg === 'en' ? e : lg === 'de' ? d : zh;
     function draw() {
       const y = scrollY; $('lead').textContent = s.done ? '对着解答给自己打分：步骤对、算错数，给一部分分。打完看最下面先补哪几章。' : '写在纸上，不用在这里输入。做完点"交卷"，才会出现解答。';
-      $('box').innerHTML = `<div class="tbar np${s.done ? ' dn' : ''}"><b id="clk">${s.done ? '已交卷' : mm(s.left)}</b>${s.done ? `<span>自评 <b id="tot"></b> / ${m.pts}</span>` : `<button type="button" class="more" data-stop>${stop ? '继续' : '暂停'}</button>`}<span class="pill"><button type="button" data-en="0" aria-pressed="${!en}">中文</button><button type="button" data-en="1" aria-pressed="${en}">English</button></span><button type="button" class="more" data-print>打印</button>${s.done ? '<button type="button" class="more" data-quit>返回</button>' : '<button type="button" class="more" data-done>交卷</button>'}</div>
-      <div class="paper" lang="${en ? 'en' : 'zh-CN'}"><header><h2>${esc(C.code)} ${esc(en ? C.en : C.title)}</h2><p>${en ? `Mock exam (written for practice, not a past paper) · ${m.min} minutes · ${m.pts} points` : `${esc(m.title)}（自编，不是真题）· ${m.min} 分钟 · ${m.pts} 分`}</p></header>${m.probs.map((p, i) => `<section class="pb"><h3>${en ? 'Problem' : '第'} ${i + 1}${en ? '' : ' 题'}　${esc(en ? p.te : p.t)} <small>${p.parts.reduce((a, q) => a + q.pts, 0)} ${en ? 'points' : '分'}</small></h3>${p.d ? `<div class="stem">${T(p.d, p.den)}</div>` : ''}${p.parts.map((q, j) => `<div class="pt"><div class="pq"><b>(${ABC[j]})</b><div>${T(q.q, q.en)}</div><small>${q.pts} ${en ? 'P' : '分'}</small></div>${s.done ? `<div class="sol" lang="zh-CN"><ol>${q.s.map(x => `<li>${H(x)}</li>`).join('')}</ol><p class="ans">答：${H(q.a)}</p><div class="sc np" role="group" aria-label="给这一小题打分"><span>我得</span>${LA.range(q.pts + 1, v => v).map(v => `<button type="button" data-sc="${i}.${j}" data-v="${v}" aria-pressed="${s.sc[i + '.' + j] === v}">${v}</button>`).join('')}</div></div>` : ''}</div>`).join('')}</section>`).join('')}</div><div id="rep" class="np"></div>`;
+      $('box').innerHTML = `<div class="tbar np${s.done ? ' dn' : ''}"><b id="clk">${s.done ? '已交卷' : mm(s.left)}</b>${s.done ? `<span>自评 <b id="tot"></b> / ${m.pts}</span>` : `<button type="button" class="more" data-stop>${stop ? '继续' : '暂停'}</button>`}<span class="pill">${[['q', '中文'], ['en', 'English']].concat(hasDe ? [['de', 'Deutsch']] : []).map(([k, n]) => `<button type="button" data-lg="${k}" aria-pressed="${lg === k}">${n}</button>`).join('')}</span><button type="button" class="more" data-print>打印</button>${s.done ? '<button type="button" class="more" data-quit>返回</button>' : '<button type="button" class="more" data-done>交卷</button>'}</div>
+      <div class="paper" lang="${say('zh-CN', 'en', 'de')}"><header><h2>${esc(C.code)} ${esc(say(C.title, C.en, C.de || C.en))}</h2><p>${say(`${esc(m.title)}（自编，不是真题）· ${m.min} 分钟 · ${m.pts} 分`, `Mock exam (written for practice, not a past paper) · ${m.min} minutes · ${m.pts} points`, `Übungsklausur (selbst erstellt, keine Altklausur) · ${m.min} Minuten · ${m.pts} Punkte`)}</p></header>${m.probs.map((p, i) => `<section class="pb"><h3>${say('第', 'Problem', 'Aufgabe')} ${i + 1}${say(' 题', '', '')}　${esc(say(p.t, p.te, p.tde || p.te))} <small>${p.parts.reduce((a, q) => a + q.pts, 0)} ${say('分', 'points', 'Punkte')}</small></h3>${p.d ? `<div class="stem">${T(p.d, p.den, p.dde)}</div>` : ''}${p.parts.map((q, j) => `<div class="pt"><div class="pq"><b>(${ABC[j]})</b><div>${T(q.q, q.en, q.de)}</div><small>${q.pts} ${say('分', 'P', 'P')}</small></div>${s.done ? `<div class="sol" lang="zh-CN"><ol>${q.s.map(x => `<li>${H(x)}</li>`).join('')}</ol><p class="ans">答：${H(q.a)}</p><div class="sc np" role="group" aria-label="给这一小题打分"><span>我得</span>${LA.range(q.pts + 1, v => v).map(v => `<button type="button" data-sc="${i}.${j}" data-v="${v}" aria-pressed="${s.sc[i + '.' + j] === v}">${v}</button>`).join('')}</div></div>` : ''}</div>`).join('')}</section>`).join('')}</div><div id="rep" class="np"></div>`;
       if (s.done) report(); scrollTo(0, y);
     }
     function report() {
@@ -41,7 +41,7 @@
     }
     $('box').onclick = e => {
       const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-      if (d.en !== undefined) { en = d.en === '1'; store.set('qlang', en ? 'en' : 'q'); draw(); }
+      if (d.lg) { lg = d.lg; store.set('qlang', lg); draw(); }
       else if ('stop' in d) { stop = !stop; b.textContent = stop ? '继续' : '暂停'; }
       else if ('done' in d) { if (d.done !== '1') { d.done = '1'; b.textContent = '确定交卷？'; setTimeout(() => { if (b.isConnected) { d.done = ''; b.textContent = '交卷'; } }, 4000); return; } clearInterval(tick); s.done = 1; save(); draw(); scrollTo(0, 0); }
       else if ('quit' in d) { $('box').onclick = click; mock(); scrollTo(0, 0); } else if (d.sc) { s.sc[d.sc] = +d.v; save(); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); report(); } else if ('print' in d) print();

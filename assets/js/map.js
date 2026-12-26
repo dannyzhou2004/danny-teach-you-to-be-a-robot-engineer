@@ -7,11 +7,13 @@ window.RobotMap = { start({ D, by, get, set, url }) {
   for (const z in Z) Z[z].lines.forEach(l => span(l).forEach(id => { zoneOf[id] = z; }));
 
   /* ---------- 进度：看完全部步骤亮一半，小测验答对八成全亮 ---------- */
-  const prog = {}; Object.keys(M.stops).forEach(c => { prog[c] = get('prog.' + c, {}); });
-  const info = id => { const { c, n } = at(id), p = prog[c][n] || {}, seen = p.n ? Math.min(1, (p.seen || []).length / p.n) : 0, lv = (p.quiz || 0) >= .8 ? 1 : seen >= 1 ? .5 : 0; return { seen, lv, quiz: p.quiz, n: p.n, k: (p.seen || []).length, at: p.at }; };
+  const prog = {}, read = () => [...Object.keys(M.stops), ...Object.keys(M.extra)].forEach(c => { prog[c] = get('prog.' + c, {}); }); read();
+  const info = id => { const [c, n] = id.split('-'), p = prog[c][n] || {}, seen = p.n ? Math.min(1, (p.seen || []).length / p.n) : 0, lv = (p.quiz || 0) >= .8 ? 1 : seen >= 1 ? .5 : 0; return { seen, lv, quiz: p.quiz, n: p.n, k: (p.seen || []).length, at: p.at }; };
   const touched = c => Object.values(prog[c]).reduce((s, p) => s + (p.seen || []).length, 0);
   let arm = get('robLine', null); if (!M.either.includes(arm)) arm = touched(M.either[1]) > touched(M.either[0]) ? M.either[1] : M.either[0];
   const off = c => M.either.includes(c) && c !== arm, need = z => Z[z].lines.filter(l => !off(l[0])).flatMap(span), share = ids => ids.reduce((s, id) => s + info(id).lv, 0) / ids.length, pct = v => Math.round(v * 100) + '%';
+  /* 选修课补上的零件：那门课上线了才有 id 和进度 */
+  const gear = k => { const x = M.missing[k], c = Object.values(by).find(c => c.code === x.code), rd = !!c && c.status === 'ready' && !!M.extra[c.id], ids = rd ? M.extra[c.id].map((_, i) => `${c.id}-${i + 1}`) : []; return { x, c, rd, ids, v: rd ? share(ids) : 0 }; };
   /* 推荐的下一站：先接着上次学的那门，再按建议顺序 */
   function next() { const order = [arm, 'in2406', 'in2064', 'in2228', 'in2106', 'in2107'], begun = order.filter(c => { const l = get('last.' + c, 0); return l && touched(c); }), list = [...begun, ...order].flatMap(c => { const l = begun.includes(c) ? get('last.' + c, 1) : 1, ids = M.stops[c].map((_, i) => `${c}-${i + 1}`); return [...ids.slice(l - 1), ...ids.slice(0, l - 1)]; }); return list.find(id => info(id).lv < .5) || list.find(id => info(id).lv < 1); }
 
@@ -28,6 +30,7 @@ window.RobotMap = { start({ D, by, get, set, url }) {
     <rect class="sh" x="62" y="132" width="100" height="128" rx="20"/>
     <g data-part="power" class="ext"><rect x="88" y="168" width="48" height="66" rx="8"/><rect x="102" y="161" width="20" height="7" rx="2"/><path d="M115 180l-12 22h9l-3 20 13-25h-9z"/></g>
     <g data-part="shop"><path class="sh" d="M92 260h40v84H92z"/><rect class="f" data-f="shop" x="48" y="344" width="128" height="40" rx="14"/><circle class="sh" cx="74" cy="394" r="17"/><circle class="sh" cx="150" cy="394" r="17"/></g>
+    <g data-part="road" class="miss"><path d="M98 344v-14h28v14z"/><path d="M88 330q24-20 48 0"/></g>
     <g class="armL"><path class="lk" data-part="move" d="M48 150L28 216"/><path class="lk in" data-part="move" data-f="move" d="M48 150L28 216"/><path class="lk" data-part="move" d="M28 216L40 278"/><path class="lk in" data-part="move" data-f="move" d="M28 216L40 278"/><path class="gr" d="M34 284l-7 18 7 8M46 282l8 16-5 10"/><circle class="f jt" data-part="force" data-f="force" cx="48" cy="150" r="14"/><circle class="f jt" data-part="force" data-f="force" cx="28" cy="216" r="11"/></g>
     <g class="armR"><path class="lk" data-part="move" d="M176 150L200 212"/><path class="lk in" data-part="move" data-f="move" d="M176 150L200 212"/><g class="fore"><path class="lk" data-part="move" d="M200 212L192 270"/><path class="lk in" data-part="move" data-f="move" d="M200 212L192 270"/><path class="gr" d="M186 275l-8 17 6 9M198 275l7 17-6 9"/><g data-part="touch" class="miss"><circle cx="192" cy="292" r="19"/></g><g class="cup2"><path d="M182 286h20l-3 24h-14z"/></g><circle class="f jt" data-part="force" data-f="force" cx="200" cy="212" r="11"/></g><circle class="f jt" data-part="force" data-f="force" cx="176" cy="150" r="14"/></g>
     <g class="cup"><path d="M184 340h48M190 340v66M226 340v66" class="tb2"/><path d="M198 312h22l-3 27h-16z"/><path d="M219 318c9-1 9 13-1 13" fill="none"/></g>
@@ -41,6 +44,7 @@ window.RobotMap = { start({ D, by, get, set, url }) {
   function paint() {
     const v = { in2406: share(M.stops.in2406.map((_, i) => `in2406-${i + 1}`)), in2064: share(M.stops.in2064.map((_, i) => `in2064-${i + 1}`)) }, col = { see: EYE, move: armColor(), force: armColor(), shop: by.in2106.color, in2406: by.in2406.color, in2064: by.in2064.color }; for (const z of ['see', 'move', 'force', 'shop']) v[z] = share(need(z)); col.see = by.in2228.color;
     root.querySelectorAll('[data-f]').forEach(e => { const k = e.dataset.f; e.style.setProperty('--f', mix(col[k], v[k])); e.style.setProperty('--k', col[k]); });
+    Object.keys(M.missing).forEach(k => { const g = gear(k), e = root.querySelector(`#bot [data-part=${k}]`); e.classList.toggle('got', g.rd); if (g.rd) { e.style.setProperty('--f', mix(g.c.color, g.v)); e.style.setProperty('--k', g.c.color); } });
     root.classList.toggle('done', ['see', 'move', 'force', 'shop', 'in2406', 'in2064'].every(k => v[k] >= 1));
     const nx = next(); for (const id in stop) { const x = info(id), b = stop[id]; b.dataset.lv = x.lv; b.classList.toggle('some', !x.lv && x.seen > 0); b.classList.toggle('next', id === nx); b.setAttribute('aria-label', `${by[at(id).c].t} 第 ${at(id).n} 章 ${at(id).t}，${x.lv === 1 ? '全亮' : x.lv ? '半亮' : x.k ? '学了一部分' : '还没学'}${id === nx ? '，推荐的下一站' : ''}`); }
     root.querySelectorAll('.ml[data-c]').forEach(l => l.classList.toggle('off', off(l.dataset.c))); if (r3) r3.paint();
@@ -78,9 +82,9 @@ window.RobotMap = { start({ D, by, get, set, url }) {
     sel = v; hot = []; root.classList.remove('dim'); Object.values(stop).forEach(b => b.classList.remove('on', 'near')); root.querySelectorAll('[data-part].on').forEach(e => e.classList.remove('on')); let h; const back = '<button type="button" class="mback" data-home>← 回到总览</button>';
     if (!v) {
       const nx = next(), P = [['see'], ['think'], ['move'], ['force'], ['shop']].map(([z]) => [z, share(need(z))]);
-      h = `<h3>学一站，机器人就多会一样</h3><p>五个区合起来，就是一台会干活的机器人。圆点是一章，点一下看它让机器人多会了什么。</p>${nx ? `<div class="mnx"><small>${touched(at(nx).c) ? '接着学' : '从这里开始'}</small><b>${esc(at(nx).t)}</b><span>${esc(at(nx).plain)}</span>${start(nx)}</div>` : '<div class="mnx"><b>全亮了。</b><span>必修课的部分造完了。灰色的零件要靠选修课补上。</span></div>'}
+      h = `<h3>学一站，机器人就多会一样</h3><p>五个区合起来，就是一台会干活的机器人。圆点是一章，点一下看它让机器人多会了什么。</p>${nx ? `<div class="mnx"><small>${touched(at(nx).c) ? '接着学' : '从这里开始'}</small><b>${esc(at(nx).t)}</b><span>${esc(at(nx).plain)}</span>${start(nx)}</div>` : '<div class="mnx"><b>全亮了。</b><span>必修课的部分造完了。剩下的零件靠选修课补上。</span></div>'}
         <h4>拿一次杯子，每个部位做什么</h4><ul class="mparts">${P.map(([z, x]) => `<li><button type="button" data-zone="${z}"><b>${Z[z].part}</b><span class="mpc">${pct(x)}</span><small>${Z[z].job}</small><small class="mcs">${[...new Set(Z[z].lines.map(l => l[0]))].filter(c => !off(c)).map(c => `${by[c].code} ${esc(by[c].t)}`).join('<br>')}</small>${bar(x, z === 'see' ? by.in2228.color : z === 'think' ? by.in2406.color : z === 'shop' ? by.in2106.color : armColor())}</button></li>`).join('')}</ul>
-        <h4>必修课还缺的零件</h4><ul class="mparts gray">${Object.entries(M.missing).map(([k, x]) => `<li><button type="button" data-miss="${k}"><b>${x.t}</b><small>${x.job}</small></button></li>`).join('')}</ul><p class="mleg"><i></i>还没学 <i data-lv=".5"></i>看完了 <i data-lv="1"></i>小测验过了</p>`;
+        <h4>必修课还缺的零件，靠选修课补</h4><ul class="mparts">${Object.keys(M.missing).map(k => [k, gear(k)]).sort((a, b) => b[1].rd - a[1].rd).map(([k, g]) => `<li${g.rd ? '' : ' class="gray"'}><button type="button" data-miss="${k}"><b>${g.x.t}</b>${g.rd ? `<span class="mpc">${pct(g.v)}</span>` : ''}<small>${g.x.job}</small><small class="mcs">${g.x.code} ${esc(g.c.t)}${g.rd ? '' : '，还没做'}</small>${g.rd ? bar(g.v, g.c.color) : ''}</button></li>`).join('')}</ul><p class="mleg"><i></i>还没学 <i data-lv=".5"></i>看完了 <i data-lv="1"></i>小测验过了</p>`;
     } else if (v.id) {
       const id = v.id, x = at(id), L = LINKS ? M.links.filter(l => l[0] === id || l[1] === id) : []; hot = L; const other = L.map(l => l[0] === id ? l[1] : l[0]); root.classList.add('dim'); stop[id].classList.add('on'); other.forEach(o => stop[o].classList.add('near'));
       const pre = L.filter(l => l[1] === id), suc = L.filter(l => l[0] === id);
@@ -90,7 +94,7 @@ window.RobotMap = { start({ D, by, get, set, url }) {
     } else if (v.zone) {
       const z = v.zone, ids = need(z); root.classList.add('dim'); Object.keys(stop).forEach(id => { if (zoneOf[id] === z) stop[id].classList.add('near'); });
       h = `${back}<h3>${Z[z].t}<small>　${Z[z].part}</small></h3><p>${Z[z].p}</p><p><b>拿杯子时：</b>${Z[z].job}。</p>${Z[z].lines.some(l => M.either.includes(l[0])) ? `<p>这两门课二选一，学一门这一区就能全亮。你选哪门？</p>${pick()}` : ''}<p>亮了 ${pct(share(ids))}，共 ${ids.length} 站。</p>${[...new Set(ids.map(id => at(id).c))].map(c => `${course(c)}<ul>${ids.filter(id => at(id).c === c).map(id => `<li class="mc" data-lv="${info(id).lv}" style="--c:${by[at(id).c].color}"><button type="button" data-go="${id}"><i>${at(id).n}</i><b>${esc(at(id).nav)}</b><small>${esc(at(id).plain)}</small></button></li>`).join('')}</ul>`).join('')}`;
-    } else { const x = M.missing[v.miss], c = Object.values(by).find(c => c.code === x.code), rd = c.status === 'ready'; root.querySelector(`[data-part=${v.miss}]`).classList.add('on'); h = `${back}<h3>${x.t}<small>　还缺的零件</small></h3><p><b>拿杯子时：</b>${x.job}。</p><p>${x.p}</p><p class="mnote"><b>${x.code} ${esc(c.t)}</b><br>${esc(c.en)}，${c.ects} 学分，选修。${rd ? '' : '这门课还没做。'}</p>${rd ? `<a class="go" href="${url(c)}"><span>去学</span><span aria-hidden="true">→</span></a>` : '<p><a href="#elective">看全部选修课</a></p>'}`; }
+    } else { const { x, c, rd, ids, v: sh } = gear(v.miss); root.querySelector(`[data-part=${v.miss}]`).classList.add('on'); h = `${back}<h3>${x.t}<small>　${rd ? '选修课补上的零件' : '还缺的零件'}</small></h3><p><b>拿杯子时：</b>${x.job}。</p><p>${x.p}</p>${rd ? '' : `<p class="mnote"><b>${x.code} ${esc(c.t)}</b><br>${esc(c.en)}，${c.ects} 学分，选修。这门课还没做。</p>`}${rd ? `<p>亮了 ${pct(sh)}，共 ${ids.length} 章。</p>${course(c.id)}<a class="go" style="--c:${c.color}" href="${url(c)}"><span>去学</span><span aria-hidden="true">→</span></a><ul>${ids.map((id, i) => `<li class="mc" data-lv="${info(id).lv}" style="--c:${c.color}"><a href="${url(c)}#ch${i + 1}"><i>${i + 1}</i><b>${esc(M.extra[c.id][i][0])}</b><small>${esc(M.extra[c.id][i][1])}</small></a></li>`).join('')}</ul>` : '<p><a href="#elective">看全部选修课</a></p>'}`; }
     side.innerHTML = h; side.scrollTop = 0; arcs(); if (r3) r3.focus(v);
     /* 返回按钮：从一章退回这个部位，从部位退回整台机器人；和 Esc 一样 */
     const bk = $('mback'); bk.hidden = !v; bk.textContent = v && v.id ? `← 返回「${Z[zoneOf[v.id]].t}」` : '← 返回整台机器人';
@@ -100,7 +104,7 @@ window.RobotMap = { start({ D, by, get, set, url }) {
   const hero = root.closest('.hero'), stage = $('r3'), tabs = $('mview'), load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); }), wide = matchMedia('(min-width:901px)');
   const zoneColor = z => z === 'move' || z === 'force' ? armColor() : z === 'see' ? by.in2228.color : z === 'think' ? by.in2406.color : by.in2106.color;
   const enter = id => { if (r3) r3.dive(); setTimeout(() => { location.href = at(id).href; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 420); };
-  const api = { M, by, at, zoneOf, info, off, next, pct, zoneColor, zoneShare: z => share(need(z)), side: () => side, pick: v => show(v), done: () => root.classList.contains('done'), tooSlow: () => { if (!/[?&]debug\b/.test(location.search) && get('mapView', null) !== '3d') setMode('2d'); }, say: id => stop[id].getAttribute('aria-label'),
+  const api = { M, by, at, zoneOf, info, off, next, pct, zoneColor, zoneShare: z => share(need(z)), side: () => side, pick: v => show(v), done: () => root.classList.contains('done'), tooSlow: () => { if (!/[?&]debug\b/.test(location.search) && get('mapView', null) !== '3d') setMode('2d'); }, say: id => stop[id].getAttribute('aria-label'), gear,
     shares: () => { const all = c => share(M.stops[c].map((_, i) => `${c}-${i + 1}`)), o = { in2406: { v: all('in2406'), c: by.in2406.color }, in2064: { v: all('in2064'), c: by.in2064.color } }; for (const z of ['see', 'move', 'force', 'shop']) o[z] = { v: share(need(z)), c: zoneColor(z) }; return o; } };
   let loading = null;
   function setMode(m, save) {
@@ -109,7 +113,7 @@ window.RobotMap = { start({ D, by, get, set, url }) {
     loading = loading || (window.THREE ? Promise.resolve() : load('assets/vendor/three.min.js')).then(() => load('assets/js/robot3d.js')).then(() => { r3 = Robot3D.create(stage, api); r3.focus(sel); hero.classList.add('ready'); if (/[?&]debug\b/.test(location.search)) window.__r3 = r3; }).catch(e => { console.warn('立体地图打不开，改用平面图：', e); r3 = null; tabs.hidden = true; setMode('2d'); });
   }
   wide.addEventListener('change', () => setMode(get('mapView', '3d')));
-  addEventListener('pageshow', e => { if (e.persisted) { if (r3) r3.undive(); Object.keys(M.stops).forEach(c => { prog[c] = get('prog.' + c, {}); }); paint(); show(sel); } });
+  addEventListener('pageshow', e => { if (e.persisted) { if (r3) r3.undive(); read(); paint(); show(sel); } });
   tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.view) setMode(b.dataset.view, true); });
   $('mback').addEventListener('click', () => { show(sel && sel.id ? { zone: zoneOf[sel.id] } : null); if (!sel && r3) r3.reset(); });
   $('mzoom').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !r3) return; if (b.dataset.z === '0') show(null); else r3.zoom(+b.dataset.z * 260); if (b.dataset.z === '0') r3.reset(); });

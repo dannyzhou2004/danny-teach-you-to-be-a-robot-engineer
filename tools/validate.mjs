@@ -66,7 +66,7 @@ for (const id of COURSES) {
       if (st.g) { guesses++; opt(w + ' 先猜', st.g); if (!st.g.why) errs.push(w + ' 先猜缺 why'); tex(w, st.g.why); } if (st.ex) { tex(w + '.ex', st.ex.q); st.ex.s.forEach(x => tex(w + '.ex', x)); tex(w + '.ex', st.ex.a); if (!st.ex.a) errs.push(w + '.ex 缺答案'); }
       if (st.body && st.body.replace(/\\[\[(][\s\S]*?\\[\])]/g, '').replace(/<[^>]+>/g, '').length > 420) warns.push(`${w} 硬核正文偏长（>420 字），考虑拆成两步`);
       if (st.knobs || st.drag) inter++; if (!['2d', '3d'].includes(st.scene)) { errs.push(`${w} scene 必须是 '2d' 或 '3d'`); return; } if (st.scene === '2d' && !st.draw) { errs.push(`${w} 缺 draw`); return; } if (st.scene === '3d' && !st.build) { errs.push(`${w} 缺 build`); return; }
-      const kn = (st.knobs || []).filter(k => k.k), sets = [{}]; kn.forEach(k => { if (k.val === undefined) errs.push(`${w} 旋钮 ${k.k} 缺 val`); if (k.type === 'chips') k.opts.forEach(o => sets.push({ [k.k]: o[0] })); else sets.push({ [k.k]: k.min }, { [k.k]: k.max }); });
+      const kn = (st.knobs || []).filter(k => k.k), sets = [{}]; kn.forEach(k => { if (k.val === undefined) errs.push(`${w} 旋钮 ${k.k} 缺 val`); if (['t', 'lvl', 'locked', 'dragged'].includes(k.k)) errs.push(`${w} 旋钮的键名不能叫 ${k.k}，引擎自己在用`); if (k.type === 'chips') k.opts.forEach(o => sets.push({ [k.k]: o[0] })); else sets.push({ [k.k]: k.min }, { [k.k]: k.max }); });
       const issues = new Set();
       for (const lvl of ['easy', 'phys']) for (const [si, set] of sets.entries()) {
         rep.nan = null; const s = { lvl, t: 0 }; kn.forEach(k => { s[k.k] = k.val; }); Object.assign(s, set); const tag = si ? `（旋钮 ${JSON.stringify(set)}）` : '';
@@ -90,10 +90,10 @@ for (const id of COURSES) {
   if ((!sel.length || sel.includes(1)) && fs.existsSync(path.join(ROOT, dir, 'mock.js'))) {
     try { run(dir + '/mock.js'); } catch (e) { errs.push('mock.js 加载错误：' + e.message); }
     (RCI.mocks || []).forEach((m, k) => {
-      const M = `模拟考${k + 1}`; if (!m.title || !(m.min > 0) || !m.aids || !m.probs?.length) errs.push(`${M} 缺 title / min / aids / probs`); let sum = 0; const cov = new Set();
+      const M = `模拟考${k + 1}`; if (!m.title || !(m.min > 0) || !m.aids || !m.probs?.length) errs.push(`${M} 缺 title / min / aids / probs`); let sum = 0; const cov = new Set(), hasDe = (m.probs || []).some(p => (p.parts || []).some(q => q.de));
       (m.probs || []).forEach((p, i) => {
-        const w = `${M} 第${i + 1}题`; if (!p.t || !p.te || !p.ch?.length || !p.parts?.length) errs.push(`${w} 缺 t / te / ch / parts`); (p.ch || []).forEach(n => { cov.add(n); if (n < 1 || n > C.chapters.length) errs.push(`${w} 指向不存在的第 ${n} 章`); }); [p.d, p.den].forEach(x => tex(w, x)); if (!!p.d !== !!p.den) errs.push(`${w} 题干 d 和英文 den 要成对`);
-        (p.parts || []).forEach((q, j) => { const v = `${w}(${'abcdefghij'[j]})`; if (!q.q || !q.en || !q.s?.length || !q.a || !(q.pts > 0)) errs.push(`${v} 缺 q / en / s / a / pts`); sum += q.pts || 0; [q.q, q.en, q.a, ...(q.s || [])].forEach(x => tex(v, x)); if (/[\u4e00-\u9fff]/.test((q.en || '') + (p.den || '') + (p.te || ''))) errs.push(`${v} 英文题面里有中文`); });
+        const w = `${M} 第${i + 1}题`; if (!p.t || !p.te || !p.ch?.length || !p.parts?.length) errs.push(`${w} 缺 t / te / ch / parts`); (p.ch || []).forEach(n => { cov.add(n); if (n < 1 || n > C.chapters.length) errs.push(`${w} 指向不存在的第 ${n} 章`); }); [p.d, p.den].forEach(x => tex(w, x)); if (!!p.d !== !!p.den) errs.push(`${w} 题干 d 和英文 den 要成对`); if (hasDe) { tex(w, p.dde); if (!p.tde || !!p.d !== !!p.dde) errs.push(`${w} 这套卷子有德语，tde（和有题干时的 dde）也要写`); }
+        (p.parts || []).forEach((q, j) => { const v = `${w}(${'abcdefghij'[j]})`; if (!q.q || !q.en || !q.s?.length || !q.a || !(q.pts > 0)) errs.push(`${v} 缺 q / en / s / a / pts`); sum += q.pts || 0; [q.q, q.en, q.a, ...(q.s || [])].forEach(x => tex(v, x)); if (/[\u4e00-\u9fff]/.test((q.en || '') + (p.den || '') + (p.te || ''))) errs.push(`${v} 英文题面里有中文`); if (hasDe) { tex(v, q.de); if (!q.de) errs.push(`${v} 这套卷子有德语，缺 de`); if (/[\u4e00-\u9fff]/.test((q.de || '') + (p.dde || '') + (p.tde || ''))) errs.push(`${v} 德语题面里有中文`); } });
       });
       if (sum !== m.pts) errs.push(`${M} 小题分数合计 ${sum}，和 pts ${m.pts} 不一致`); const miss = C.chapters.map((_, i) => i + 1).filter(n => !cov.has(n)); if (miss.length) warns.push(`${M} 没考到第 ${miss.join('、')} 章`); console.log(`  模拟考「${m.title}」${m.min} 分钟 ${m.pts} 分，${m.probs.length} 大题`);
     });

@@ -12,6 +12,7 @@ export function mapCheck() {
   for (const c in M.stops) M.stops[c].forEach(([nav, plain], i) => { if (!seen[`${c}-${i + 1}`]) bad.push(`${c}-${i + 1} 没有放进任何区`); if (!nav || !plain) bad.push(`${c}-${i + 1} 缺短名或说明`); });
   const L = new Set(); for (const [a, b, why] of M.links) { if (!ok(a) || !ok(b)) bad.push(`连线指向不存在的站：${a} → ${b}`); if (!why) bad.push(`连线没写理由：${a} → ${b}`); if (L.has(a + b)) bad.push(`连线重复：${a} → ${b}`); L.add(a + b); }
   for (const x of Object.values(M.missing)) if (!K.courses.some(c => c.code === x.code)) bad.push(`选修清单里没有 ${x.code}`);
+  for (const c of K.courses.filter(c => 'GHI'.includes(c.area) && c.status === 'ready')) { run(`courses/${c.id}/course.js`); const e = M.extra[c.id]?.length || 0; if (e !== w.D[c.id].chapters.length) bad.push(`${c.id}：地图 extra ${e} 章，课程 ${w.D[c.id].chapters.length} 章`); if (!Object.values(M.missing).some(x => x.code === c.code)) bad.push(`${c.code} 已上线，地图上没有它补的零件`); }
   return { bad, M, D: w.D, stops: Object.keys(seen).length };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

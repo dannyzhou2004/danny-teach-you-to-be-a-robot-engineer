@@ -8,6 +8,7 @@ const c = g.CATALOG.courses.find(x => x.id === id);
 if (!c) { console.error(`catalog.js 里没有课程 "${id}"。先在 electives 清单里加一行，再运行。已有的 id：\n` + g.CATALOG.courses.map(x => x.id).join(' ')); process.exit(1); }
 const dir = path.join(ROOT, 'courses', id), J = JSON.stringify; fs.mkdirSync(dir, { recursive: true });
 const put = (f, s) => { const p = path.join(dir, f); if (fs.existsSync(p)) return console.log('已存在，跳过 ' + f); fs.writeFileSync(p, s); console.log('已生成 ' + f); };
+put('.gitignore', '*\n');   // 草稿标记：写完审过再删，删之前 git 不收、prepublish 不查
 put('index.html', fs.readFileSync(path.join(ROOT, 'courses/_template/index.html'), 'utf8'));
 put('course.js', `RCI.course({
   id: ${J(id)}, code: ${J(c.code)}, title: ${J(c.t)}, en: ${J(c.en)}, color: ${J(c.color || '#1f5fe0')}, version: 1,
@@ -49,4 +50,4 @@ put('ch01.js', `/* ${c.code} 第 1 章 */
   });
 })();
 `);
-console.log(`\n下一步：\n  1. 照 docs/AUTHORING.md 写内容\n  2. node tools/validate.mjs ${id}\n  3. 在 assets/js/catalog.js 末尾的 open 里加一行：${id}: { color: '#2f7d5b' }，首页就从灰色变成彩色`);
+console.log(`\n下一步：\n  1. 照 docs/AUTHORING.md 写内容\n  2. node tools/validate.mjs ${id}\n  3. 写完审过，删掉 courses/${id}/.gitignore（草稿标记），再在 assets/js/catalog.js 末尾的 open 里加一行：${id}: { color: '#2f7d5b' }，首页就从灰色变成彩色`);

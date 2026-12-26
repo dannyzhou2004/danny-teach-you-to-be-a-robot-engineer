@@ -35,7 +35,7 @@
 #bot{display:block;width:100%;height:auto;overflow:visible}#bot *{vector-effect:non-scaling-stroke}
 #bot .sh{fill:var(--card);stroke:var(--ink);stroke-width:2.2}#bot .f{fill:var(--f,var(--card));stroke:var(--ink);stroke-width:2.2;transition:fill .6s}
 #bot .lk{fill:none;stroke:var(--ink);stroke-width:17;stroke-linecap:round;vector-effect:none}#bot .lk.in{stroke:var(--f,var(--card));stroke-width:12.5;transition:stroke .6s}#bot .gr{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-#bot .miss *{fill:rgba(244,237,226,.5);stroke:#8b857b;stroke-width:1.8;stroke-dasharray:4 4}#bot .ext *{fill:#e9e3d8;stroke:#8b857b;stroke-width:1.8}#bot .ext path{fill:#8b857b;stroke:none}
+#bot .miss *{fill:rgba(244,237,226,.5);stroke:#8b857b;stroke-width:1.8;stroke-dasharray:4 4}#bot .miss.got *{fill:var(--f);stroke:var(--k);stroke-dasharray:none}#bot .ext *{fill:#e9e3d8;stroke:#8b857b;stroke-width:1.8}#bot .ext path{fill:#8b857b;stroke:none}
 #bot [data-part]{cursor:pointer}#bot [data-part]:hover .sh,#bot [data-part]:hover .f,#bot .f[data-part]:hover{stroke-width:3.6}#bot .miss:hover *,#bot .miss.on *,#bot .ext.on rect,#bot .ext:hover rect{stroke:var(--ink);stroke-width:2.6}
 #bot .cup path,#bot .cup2 path{fill:#fff;stroke:var(--red);stroke-width:2.4}#bot .cup .tb2{stroke:var(--mut);fill:none}#bot .cup2{display:none}
 .done #bot .cup path:not(.tb2){display:none}.done #bot .cup2{display:inline}.done #bot .fore{transform:rotate(-165deg);transform-origin:200px 212px;transition:transform 1.2s ease .4s}.done #bot .cup2 path{transform:rotate(165deg);transform-origin:192px 298px}
@@ -52,7 +52,7 @@
 .mcourse{margin:12px 0 8px;padding:6px 0 6px 11px;border-left:4px solid var(--c)}.mcourse b{font-size:15.5px;line-height:1.35;display:block}.mcs{font-weight:700;color:var(--mut)!important}.hero.d3 .mcourse{border-color:color-mix(in srgb,var(--c) 75%,#fff)}
 .mnote{padding:8px 12px;border-radius:10px;border:1px dashed #b5ab9c;font-size:13.5px}
 .mpick{display:grid;gap:6px;margin:0 0 12px}.mpick button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;text-align:left}.mpick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.mc button{display:grid!important;grid-template-columns:27px 1fr;gap:0 9px}.mc i{grid-row:span 2}
+.mc button,.mc a{display:grid!important;grid-template-columns:27px 1fr;gap:0 9px}.mc i{grid-row:span 2}
 @media (prefers-reduced-motion:reduce){.st.next i{animation:none}.done #bot .fore{transition:none}}
 
 /* ---------- 立体地图（robot3d.js）。.hero.d3 时整块变成一屏夜景，说明栏浮在右边 ---------- */

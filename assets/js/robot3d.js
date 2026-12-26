@@ -66,14 +66,15 @@ window.Robot3D = { create(host, api) {
   const cup = new T.Group(); cup.position.set(2.25, 1.13, 1.25); scene.add(cup); { const m = new T.MeshPhysicalMaterial({ color: 0xe8364f, roughness: .25, clearcoat: 1, side: T.DoubleSide }); add(new T.LatheGeometry([[0, 0], [.1, 0], [.13, .03], [.155, .28], [.145, .28], [.12, .04], [0, .04]].map(p => new T.Vector2(...p)), 40), m, null, cup); add(new T.TorusGeometry(.075, .018, 12, 32), m, V(.18, .15, 0), cup); }
 
   /* ---------- 还缺的零件：虚的 ---------- */
-  const ghost = new T.MeshBasicMaterial({ color: 0x9fb4d6, wireframe: true, transparent: true, opacity: .3, depthWrite: false }), gm = (g, p, parent, k) => { const m = add(g, ghost, p, parent, k); m.castShadow = false; return m; };
-  [-1, 1].forEach(s => { const e = gm(new T.CylinderGeometry(.2, .14, .14, 16, 2), V(s * .84, .52, 0), head, 'ear'); e.rotation.z = -s * Math.PI / 2; }); const deep = gm(new T.IcosahedronGeometry(.13, 1), V(0, .16, .34), brain, 'deep'), touch = gm(new T.IcosahedronGeometry(.33, 2), V(0, -.2, 0), parts.hand, 'touch');
+  /* 补它的选修课上线后是课程的颜色，学得越多越实 */
+  const ghosts = {}, gm = (g, p, parent, k) => { const mat = ghosts[k] = ghosts[k] || new T.MeshBasicMaterial({ color: 0x9fb4d6, wireframe: true, transparent: true, opacity: .3, depthWrite: false }), m = add(g, mat, p, parent, k); m.castShadow = false; return m; };
+  [-1, 1].forEach(s => { const e = gm(new T.CylinderGeometry(.2, .14, .14, 16, 2), V(s * .84, .52, 0), head, 'ear'); e.rotation.z = -s * Math.PI / 2; }); const deep = gm(new T.IcosahedronGeometry(.13, 1), V(0, .16, .34), brain, 'deep'), touch = gm(new T.IcosahedronGeometry(.33, 2), V(0, -.2, 0), parts.hand, 'touch'), road = new T.Group(); road.position.set(0, .96, .56); robot.add(road); gm(new T.CylinderGeometry(.12, .15, .2, 20, 2), null, road, 'road'); const scan = gm(new T.RingGeometry(.24, .8, 36, 3, -.8, 1.6), V(0, .04, 0), road, 'road'); scan.rotation.x = -Math.PI / 2; scan.rotation.z = -Math.PI / 2;
 
   /* ---------- 每个区：镜头位置，和从零件里展开的章节站 ---------- */
   const ZONES = { see: { c: V(0, 4.05, .6), from: V(0, 4.05, .6), r: 5.2, th: 0, ph: .05, y: [.92, -.92], side: -1, tip: V(-.45, 4.1, .6) }, think: { c: V(0, 4.75, .1), from: V(0, 4.75, .1), r: 5.4, th: 0, ph: .16, side: 1, tip: V(.35, 4.85, .2) },
     move: { c: V(-1.75, 2.65, .5), from: V(-1.7, 2.5, .4), r: 5.4, th: -.22, ph: .08, y: [.98, -.86, -1.24], side: -1, tip: V(-1.85, 2.35, .5) }, force: { c: V(1.75, 2.35, .4), from: V(1.6, 2.2, .3), r: 5.4, th: .22, ph: .1, y: [1.02, -.86, -1.24], side: 1, tip: V(1.68, 2.1, .2) },
     shop: { c: V(-2.4, 1.3, .2), from: V(-2.5, 1.3, .1), r: 5.6, th: -.3, ph: .16, y: [.98, -.78], side: -1, tip: V(-3.05, 1, .5) }, power: { c: V(0, 2.5, .6), from: V(0, 2.5, .6), r: 4.4, th: 0, ph: .02, side: 1, tip: V(.3, 2.45, .6) } };
-  const MISS = { ear: { c: V(.6, 4.1, .1), r: 3.6, th: .55, ph: .08 }, deep: { c: V(0, 4.75, .1), r: 3.2, th: .1, ph: .22 }, touch: { c: V(1.95, 2.1, .9), r: 3.8, th: .3, ph: .1 } }, HOME = { c: V(0, 2.55, 0), r: 10.7, th: 0, ph: .09 };
+  const MISS = { ear: { c: V(.6, 4.1, .1), r: 3.6, th: .55, ph: .08 }, deep: { c: V(0, 4.75, .1), r: 3.2, th: .1, ph: .22 }, touch: { c: V(1.95, 2.1, .9), r: 3.8, th: .3, ph: .1 }, road: { c: V(0, .95, .6), r: 4.2, th: .25, ph: .3 } }, HOME = { c: V(0, 2.55, 0), r: 10.7, th: 0, ph: .09 };
   const ortho = z => { const r = V(Math.cos(z.th), 0, -Math.sin(z.th)), f = V(Math.sin(z.th) * Math.cos(z.ph), Math.sin(z.ph), Math.cos(z.th) * Math.cos(z.ph)); return { r, u: f.clone().cross(r), f }; };
   const stations = {}, tagOf = {}, dotGeo = new T.SphereGeometry(.05, 20, 14);
   for (const z in M.zones) {
@@ -101,7 +102,7 @@ window.Robot3D = { create(host, api) {
     host.classList.toggle('in', !!v); for (const id in stations) { const s = stations[id], on = s.z === z; s.el.tabIndex = on ? 0 : -1; s.el.classList.toggle('on', !!v && v.id === id); s.el.lastElementChild.textContent = v && v.id === id ? '进去学 →' : ''; } for (const k in tagOf) tagOf[k].el.tabIndex = v ? -1 : 0;
   }
   function paint() {
-    const P = api.shares(); glows.forEach(g => { g.to = P[g.f].v; g.col.copy(lite(P[g.f].c, .06)); }); robot.userData.done = api.done(); const nx = api.next();
+    const P = api.shares(); glows.forEach(g => { g.to = P[g.f].v; g.col.copy(lite(P[g.f].c, .06)); }); for (const k in ghosts) { const q = api.gear(k), m = ghosts[k]; if (!q.rd) continue; m.color.copy(lite(q.c.color, .12)); m.opacity = .6 + .4 * q.v; m.wireframe = q.v < .5; } robot.userData.done = api.done(); const nx = api.next();
     for (const id in stations) { const s = stations[id], x = api.info(id), off = api.off(s.c); s.off = off; s.lv = x.lv; s.m.material.emissiveIntensity = (x.lv === 1 ? 2.4 : x.lv ? 1.1 : x.k ? .5 : .22) * (off ? .4 : 1); s.h.material.opacity = (x.lv === 1 ? .8 : x.lv ? .35 : 0) * (off ? .3 : 1); s.el.dataset.lv = x.lv; s.el.classList.toggle('off', off); s.el.classList.toggle('next', id === nx); s.el.setAttribute('aria-label', api.say(id)); }
     for (const z in M.zones) { ZONES[z].lines.forEach(l => { l.mat.opacity = api.off(l.c) ? .18 : .8; l.pulse.visible = !api.off(l.c); }); const v = api.zoneShare(z), t = tagOf[z].el; t.querySelector('i').style.width = v * 100 + '%'; t.querySelector('small').textContent = (M.zones[z].part === M.zones[z].t ? '动手' : M.zones[z].part) + ' · ' + api.pct(v); t.style.setProperty('--c', api.zoneColor(z)); t.querySelectorAll('.r3k').forEach(k => k.classList.toggle('off', api.off(k.dataset.c))); t.classList.toggle('next', zoneOf[nx] === z); }
   }

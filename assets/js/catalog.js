@@ -75,7 +75,7 @@ window.CATALOG.electives = {
   ],
   "控制": [
     ['MW1420', 'I', 5, '高级控制', 'Advanced Control'],
-    ['CIT4330014', 'I', 6, '机器人控制：从最优控制到强化学习', 'Control for Robotics: from Optimal Control to Reinforcement Learning', '', '把控制和强化学习接在一起'],
+    ['CIT4330014', 'I', 6, '机器人控制：从最优控制到强化学习', 'Control for Robotics: from Optimal Control to Reinforcement Learning', '', '官方有效期到 2027 夏季学期，接替它的是 EI70140'],
     ['IN2383', 'I', 5, '信息物理系统的形式化方法', 'Formale Methoden für Cyber-Physical Systems'],
     ['IN2305', 'I', 6, '信息物理系统', 'Cyber-Physical Systems', 'a'],
     ['CIT433060', 'I', 3, '模型预测控制', 'Model Predictive Control'],
@@ -84,7 +84,7 @@ window.CATALOG.electives = {
     ['MW0539', 'I', 5, '现代控制方法 2', 'Moderne Methoden der Regelungstechnik 2'],
     ['CIT433050', 'HI', 5, '非线性控制系统', 'Nichtlineare Regelungssysteme'],
     ['MW1808', 'I', 5, '非线性控制', 'Nonlinear Control'],
-    ['EI70140', 'I', 5, '最优控制与决策', 'Optimal Control and Decision Making'],
+    ['EI70140', 'I', 5, '最优控制与决策', 'Optimal Control and Decision Making', '', '把控制和强化学习接在一起'],
     ['EI5111', 'I', 5, '控制工程 2', 'Regelungs- und Steuerungstechnik 2'],
     ['ED140014', 'I', 5, '控制工程', 'Regelungstechnik'],
     ['MW1340', 'I', 4, '在微控制器上实现控制器', 'Reglerimplementierung auf Mikrocontrollern'],
@@ -255,5 +255,8 @@ window.CATALOG.electives = {
 /* 指定要做的选修课写在这里，首页的灰色卡片就变成彩色、可以点进去。例：
    in2346: { color: '#2f7d5b', sem: 'S', sws: '2+2', exam: '笔试 90–150 分钟', lang: '英' } */
 window.CATALOG.open = {
+  in2346: { color: '#a61e8c', sem: 'WS', exam: '笔试 90 分钟', lang: '英', art: 'net', d: '接着机器学习里的神经网络往下讲：怎么训练得动、怎么看图、怎么读一句话，直到让机器人认出杯子。', li: ['小网络在页面里当场训练，学习率调坏了马上看得见', '卷积、残差、注意力，每个尺寸和参数量都能手算', '每个部件写出 PyTorch 里对应的名字'] },
+  in2138: { color: '#5c7a12', sem: 'S', exam: '笔试 75 分钟，闭卷', lang: '英', art: 'route', d: '让机器人自己找一条不撞东西的路，再用概率把传感器的误差补回来，走进陌生房间也能边走边画地图。', li: ['换障碍、改步长，看每种算法哪里会卡住', '卡尔曼滤波和粒子滤波，每一步都能手算', '最后把找路、定位、建图连成一次拿杯子'] },
+  ei70140: { color: '#475b8a', sem: 'WS', exam: '笔试 90 分钟', lang: '德 / 英', art: 'ctrl', d: '算出每一刻该用多大力：动态规划、LQR、模型预测控制，再到从数据和试错里学。', li: ['全课围着一件小事：把小车停到杯子前', '每种方法都现场求解，改限制、加风，看它守不守得住', '模拟考有中文、英文、德文三种题面'] }
 };
 (K => { for (const topic in K.electives) for (const [code, areas, ects, t, en, mark = '', why = ''] of K.electives[topic]) { const id = code.toLowerCase(), o = K.open[id]; K.courses.push({ id, code, area: areas[0], areas, ects, t, en, topic, mark, why, status: o ? 'ready' : 'planned', ...o }); } })(window.CATALOG);

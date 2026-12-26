@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机器人工程师入门 · RCI 可视化教程</title>
-<meta name="description" content="面向 TUM 硕士 Robotics, Cognition, Intelligence（RCI）新生的中文可视化教程：按官方课标讲完全部必修课，卡片点击、分步讲解、可拖动的 2D / 3D 画面。">
+<meta name="description" content="面向 TUM 硕士 Robotics, Cognition, Intelligence（RCI）新生的中文可视化教程：按官方课标讲完全部必修课和三门选修课，卡片点击、分步讲解、可拖动的 2D / 3D 画面。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="造一台机器人 · TUM RCI 必修课可视化教程">
-<meta property="og:description" content="七门必修课、87 章，每学一章，机器人就多会一样本事。中文讲解，每一步都能动手。">
+<meta property="og:title" content="造一台机器人 · TUM RCI 可视化教程">
+<meta property="og:description" content="七门必修课 87 章、三门选修课 43 章，每学一章，机器人就多会一样本事。中文讲解，每一步都能动手。">
 <meta property="og:url" content="https://dannyzhou2004.github.io/danny-teach-you-to-be-a-robot-engineer/">
 <meta property="og:image" content="https://dannyzhou2004.github.io/danny-teach-you-to-be-a-robot-engineer/docs/preview.jpg">
 <meta property="og:image:width" content="1440">
@@ -24,8 +24,8 @@
   <header>
     <p class="kicker sm">Danny teach you to be a robot engineer · RCI</p>
     <h1><span class="sm">把公式<em>动起来</em>看。</span><span class="lg">造一台<em>机器人</em></span></h1>
-    <p class="lede lg">TUM 硕士 <b>Robotics, Cognition, Intelligence</b> 全部必修课，七门 87 章。每学一章，它就多会一样本事。从零讲起，每一步都能动手。</p>
-    <p class="lede sm">给慕尼黑工业大学硕士 <b>Robotics, Cognition, Intelligence</b> 新生的必修课教程。按官方课标一条一条讲，从第一个坐标系开始，不假设你学过。<b>每一步都能亲手拖一拖、点一点。</b></p>
+    <p class="lede lg">TUM 硕士 <b>Robotics, Cognition, Intelligence</b> 必修课七门 87 章，选修课三门 43 章。每学一章，它就多会一样本事。从零讲起，每一步都能动手。</p>
+    <p class="lede sm">给慕尼黑工业大学硕士 <b>Robotics, Cognition, Intelligence</b> 新生的课程：全部必修课，加三门选修课。按官方课标一条一条讲，从第一个坐标系开始，不假设你学过。<b>每一步都能亲手拖一拖、点一点。</b></p>
   </header>
   <div class="mview" id="mview" role="group" aria-label="地图样子"><button type="button" data-view="3d">立体</button><button type="button" data-view="2d">平面</button></div>
   <button class="mback" id="mback" type="button" hidden>← 返回</button>
@@ -55,8 +55,10 @@
   </section>
 
   <section class="sec" id="elective">
-    <div class="shead"><h2>选修课</h2><p>灰色 = 还没做，先列着，需要哪门再做哪门。</p></div>
+    <div class="shead"><h2>选修课</h2><p>做好的在前面。灰色 = 还没做，需要哪门再做哪门。</p></div>
     <p class="elp">共 <b id="elN"></b> 门。G、H、I 三区合计至少 41 学分，J 区至少 6 学分。G、H、I 按<a id="elSrc" href="#">官方在线目录</a>列全；J 区官方有 <span id="elJ"></span> 个模块，多为语言课和软技能课，这里只列贴近本专业的。中文名是我们的译名。学期和语言查于 2026-12-25。不知道从哪门看起，先想方向：<a href="paths.html">如果你想往这个方向</a>。</p>
+    <h3 id="openedT" class="opT" hidden>已经做好，可以学</h3>
+    <div class="cards" id="opened" hidden></div>
     <label class="elf"><span>找选修课</span><input id="elq" type="search" placeholder="编号、课名或方向，例如 IN2138、控制" autocomplete="off"><small id="eln" role="status"></small></label>
     <div id="areas"></div>
   </section>

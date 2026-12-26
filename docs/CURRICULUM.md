@@ -243,3 +243,66 @@
 | platform for collaborative work, software development environment, application specific tools | 协作平台、软件开发环境、专用工具 | 2、3、4、5、6 |
 
 官方条目之外：官方描述只规定工作方式，没有指定任何具体工具，也没有统一的知识点清单。ROS 2、Git、Docker、仿真、传感器模型、安全、实验统计这些内容，是依据公开课题列表里的机器人类课题挑出来的共同基础，属于本课程的选择，不是官方条目。你的课题若不用 ROS 2，第 5、6 章的思路（拆模块、带时间戳、分坐标系）仍然适用。旧版德文描述还要求"用报告展示中间结果"，现行版本没有这一句，但很多课题组仍会安排，所以第 9 章也讲了演示。
+
+## IN2138 机器人运动规划
+
+14 章。来源：[TUMonline 模块描述 IN2138](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=473874)
+
+| 官方条目 | 中文 | 章 |
+|---|---|---|
+| complete knowledge about the environment | 环境完全已知时的规划 | 1、3、4、5、6 |
+| partial knowledge of the local area | 只知道身边一小片时的规划 | 2、7 |
+| probabilistic sampling in high-dimensional spaces | 高维空间里的概率采样 | 8、9、10 |
+| bug-algorithms | Bug 算法 | 2 |
+| direct planning methods for planar robots | 平面机器人的直接规划方法 | 1、3、4、5、6、7 |
+| probabilistic road-maps | 概率路线图 | 8、9、10 |
+| Kalman Filter techniques … to compensate errors in the data | 用卡尔曼滤波类方法补偿数据里的误差 | 11、12 |
+| build maps of the environment based on Simultaneous Localization and Mapping (SLAM) | 用 SLAM（同时定位与建图）建环境地图 | 14 |
+| particle filtering approaches | 粒子滤波方法 | 13、14 |
+
+官方条目之外：章节顺序照课程主页大纲的几大块（表示、规划、概率路线图、扩张性、传感器融合）。构型空间、覆盖式规划、RRT 一类单次查询方法、扩张性分析、EKF 与 UKF 没有逐字写在模块描述里，它们是理解上面这些条目绕不开的部分。
+
+## EI70140 最优控制与决策
+
+15 章。来源：[TUMonline 模块描述 EI70140 与教席课程页（2026-12-25 查阅）](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=1772070)
+
+| 官方条目 | 中文 | 章 |
+|---|---|---|
+| Optimale Steuerung: Dynamic Programming (DP), Bellman Gleichung | 最优控制：动态规划与贝尔曼方程 | 1、2 |
+| Value Iteration und Policy Iteration | 价值迭代与策略迭代 | 3 |
+| Linear-quadratische Regler | 线性二次调节器 | 4 |
+| Iterative Algorithmen der optimalen Steuerung | 迭代最优控制算法 | 7 |
+| Grundlagen der Optimierung: Diskretisierung, KKT Bedingungen, Konvexität | 优化基础：离散化、KKT 条件、凸性 | 5、6 |
+| QP und SQP Methoden | QP 与 SQP 方法 | 6 |
+| Modellprädiktive Regelung (MPC): Lineares MPC | 模型预测控制：线性 MPC | 8 |
+| Stabilität und Feasibility | 稳定性与可行性 | 9 |
+| Nichtlineares und robustes MPC, Praktische Betrachtungen | 非线性与鲁棒 MPC、实际实现问题 | 10 |
+| Modell-Lernen: Deterministische Ansätze (z.B. Lineare Regression, Neuronale Netze) | 模型学习：确定性方法（线性回归、神经网络） | 11 |
+| Probabilistische Ansätze (z.B. Bayes lineare Regression, Gauss Prozesse) | 模型学习：概率方法（贝叶斯线性回归、高斯过程） | 11、12 |
+| Reinforcement Learning (RL): Markov Entscheidungsprozess, State-Value Function, Action Value Function | 强化学习：马尔可夫决策过程、状态价值与动作价值 | 13 |
+| Modellbasiertes RL | 基于模型的强化学习 | 13 |
+| Modellfreies RL (z.B. Monte Carlo, Q-Learning) | 无模型强化学习（蒙特卡洛、Q-learning） | 14 |
+| Aktuelle Forschungsfragen und Anwendungen | 当前研究问题与应用 | 15 |
+
+官方条目之外：庞特里亚金极小值原理（第 7 章）、高斯过程 MPC（第 12 章）、经验回放（第 14 章）、深度强化学习、离线强化学习、安全学习（第 15 章）不在现行模块描述里，出现在本课前身 CIT4330014（Control for Robotics: from Optimal Control to Reinforcement Learning）的官方描述中，教席页写明那门课已改为本课。
+
+## IN2346 深度学习入门
+
+14 章。来源：[TUMonline 模块描述 IN2346](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=1334293)
+
+| 官方条目 | 中文 | 章 |
+|---|---|---|
+| Introduction to the history of Deep Learning and its applications | 深度学习的历史与应用 | 1 |
+| Machine learning basics 1: linear classification, maximum likelihood | 机器学习基础一：线性分类、最大似然 | 1、2 |
+| Machine learning basics 2: logistic regression, perceptron | 机器学习基础二：逻辑回归、感知机 | 2 |
+| Introduction to neural networks and their optimization | 神经网络及其优化入门 | 3、4 |
+| Stochastic Gradient Descent (SGD) and Back-propagation | 随机梯度下降与反向传播 | 4、5 |
+| Training Neural Networks Part 1: regularization, activation functions, weight initialization, gradient flow, batch normalization, hyperparameter optimization | 训练网络（一）：正则化、激活函数、权重初始化、梯度流、批归一化、超参数优化 | 6、7、8 |
+| Training Neural Networks Part 2: parameter updates, ensembles, dropout | 训练网络（二）：参数更新、集成、dropout | 5、8 |
+| Convolutional Neural Networks, ConvLayers, Pooling, etc. | 卷积神经网络、卷积层、池化等 | 9、10 |
+| Applications of CNNs: e.g., object detection (from MNIST to ImageNet), visualizing CNN (DeepDream) | 卷积网络的应用：目标检测（从 MNIST 到 ImageNet）、可视化（DeepDream） | 10、11 |
+| Overview and introduction to Recurrent networks and LSTMs | 循环网络与 LSTM 概览 | 12 |
+| Recent developments in deep learning in the community | 深度学习的新进展 | 13、14 |
+| Overview of research and introduction to advanced deep learning lectures | 研究概览，引向进阶深度学习课程 | 14 |
+
+官方条目之外：第 1 章的最近邻、训练/验证/测试划分，第 13 章的 Transformer 细节，官方条目没有逐字列出：前两个是后面所有训练步骤的起点，后一个是"新进展"里现在用得最多的结构。
