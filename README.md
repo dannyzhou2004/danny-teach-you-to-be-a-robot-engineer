@@ -4,7 +4,7 @@
 
 ![首页：一台可以转动、放大、点进去的立体机器人，学到哪里哪里就亮](docs/preview.jpg)
 
-给慕尼黑工业大学（TUM）硕士 **Robotics, Cognition, Intelligence（RCI）** 新生的中文可视化教程。按官方课标讲完全部必修课，另有三门选修课：卡片点击、一步一问、2D / 3D 画面随手拖。是 [danny-teach-you-to-be-an-engineer](https://github.com/dannyzhou2004/danny-teach-you-to-be-an-engineer) 的机器人篇。
+给慕尼黑工业大学（TUM）硕士 **Robotics, Cognition, Intelligence（RCI）** 新生的中文可视化教程。按官方课标讲完全部必修课，另有六门选修课：卡片点击、一步一问、2D / 3D 画面随手拖。是 [danny-teach-you-to-be-an-engineer](https://github.com/dannyzhou2004/danny-teach-you-to-be-an-engineer) 的机器人篇。
 
 学生自制，与 TUM 没有隶属关系，也未经其审核。考试形式、日期和内容以官方公告为准。
 
@@ -14,7 +14,7 @@
 
 [![宣传片预览：拖动滑块让机械臂端平一杯水，再转一转首页的立体机器人](docs/promo.gif)](https://dannyzhou2004.github.io/danny-teach-you-to-be-a-robot-engineer/docs/promo.mp4)
 
-点上面的动图看完整宣传片（有声音，约 4 MB）。旁白是 AI 合成的声音。
+点上面的动图看完整宣传片（有声音，约 4 MB）。旁白是 AI 合成的声音。片中说的 10 门课、130 章是 2026 年 12 月底的数，之后又加了三门选修课。
 
 ## 打开
 
@@ -36,8 +36,11 @@
 | IN2346 | 深度学习入门（选修） | 6 | 冬 / 夏 | `courses/in2346` |
 | IN2138 | 机器人运动规划（选修） | 5 | 夏 | `courses/in2138` |
 | EI70140 | 最优控制与决策（选修） | 5 | 冬 / 夏 | `courses/ei70140` |
+| IN2375 | 计算机视觉 III：检测、分割与跟踪（选修） | 6 | 冬 | `courses/in2375` |
+| IN2068 | 基于传感器的机器人操作与行走（选修） | 3 | 夏 | `courses/in2068` |
+| IN2361 | 自然语言处理（选修） | 6 | 冬 | `courses/in2361` |
 
-官方每一条讲在哪一章：[docs/CURRICULUM.md](docs/CURRICULUM.md)。选修课清单共 181 门，做好了上面三门，其余在首页显示为灰色，内容还没写：清单见 [docs/ELECTIVES.md](docs/ELECTIVES.md)，做一门的步骤见 [docs/ADD-ELECTIVE.md](docs/ADD-ELECTIVE.md)。
+官方每一条讲在哪一章：[docs/CURRICULUM.md](docs/CURRICULUM.md)。选修课清单共 181 门，做好了上面六门，其余在首页显示为灰色，内容还没写：清单见 [docs/ELECTIVES.md](docs/ELECTIVES.md)，做一门的步骤见 [docs/ADD-ELECTIVE.md](docs/ADD-ELECTIVE.md)。
 
 ## 怎么学
 
@@ -45,7 +48,7 @@
 
 - **软核 / 硬核**：先用软核看懂直觉，再切硬核看公式和推导。
 - **小测验、考题演练**：凭记忆做，做完马上看解析。考题能切成英文题面。
-- **考前页**：整门课的公式表可以打印；八门笔试课各有一套自编模拟考，计时、中英文题面（EI70140 另有德文），做完自己打分，告诉你先补哪几章。
+- **考前页**：整门课的公式表可以打印；十一门笔试课各有一套自编模拟考，计时、中英文题面（EI70140 另有德文），做完自己打分，告诉你先补哪几章。
 - **搜索**：按 `/`，输入中文、英文或德文，直接跳到讲它的那一步。
 - **今日复习**：答过的题隔 1、3、7、16、35、80 天回来，各门课混着出。
 - 键盘 `←` `→` 翻页，`1` `2` `3` 选答案，空格暂停。默认深色，「更多」里能换浅色。进度只存在本机浏览器；换电脑、换手机时，用首页的「存档」带走，读取时两边进度会合并。

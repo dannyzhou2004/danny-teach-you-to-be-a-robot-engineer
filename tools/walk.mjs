@@ -2,7 +2,7 @@
 /* 浏览器走查：node tools/walk.mjs <课程id> [章号…] [par=4]     不带章号 = 整门课
    用本机 Edge / Chrome 无头模式真的点一遍：猜题、滑块两端、按钮、拖圆点、重播、小测验。validate 查不到的运行时问题在这里现形。 */
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import http from 'node:http'; import { fileURLToPath } from 'node:url'; import { slot } from './slot.mjs';
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), av = process.argv.slice(2), par = +(av.find(a => a.startsWith('par=')) || 'par=4').slice(4), [id, ...chs] = av.filter(a => !a.includes('='));
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), av = process.argv.slice(2), par = +(av.find(a => a.startsWith('par=')) || 'par=4').slice(4), [id, ...chs] = av.filter(a => !a.includes('=')).flatMap(a => a.split(',')).filter(Boolean);
 if (!id) { console.error('用法：node tools/walk.mjs <课程id> [章号…] [par=4]'); process.exit(1); }
 const all = fs.readdirSync(path.join(ROOT, 'courses', id)).map(f => /^ch(\d+)\.js$/.exec(f)?.[1]).filter(Boolean).map(Number).sort((a, b) => a - b), list = (chs.length ? chs.map(Number) : all).map(n => `${id}.${n}`);
 const bin = [process.env.BROWSER_BIN, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(f => f && fs.existsSync(f)); if (!bin) { console.error('没找到 Edge / Chrome，可用环境变量 BROWSER_BIN 指定'); process.exit(1); }

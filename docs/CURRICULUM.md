@@ -244,6 +244,28 @@
 
 官方条目之外：官方描述只规定工作方式，没有指定任何具体工具，也没有统一的知识点清单。ROS 2、Git、Docker、仿真、传感器模型、安全、实验统计这些内容，是依据公开课题列表里的机器人类课题挑出来的共同基础，属于本课程的选择，不是官方条目。你的课题若不用 ROS 2，第 5、6 章的思路（拆模块、带时间戳、分坐标系）仍然适用。旧版德文描述还要求"用报告展示中间结果"，现行版本没有这一句，但很多课题组仍会安排，所以第 9 章也讲了演示。
 
+## IN2068 基于传感器的机器人操作与行走
+
+12 章。来源：[TUMonline 模块描述 IN2068（2026-12-31 查阅）](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=261771)
+
+| 官方条目 | 中文 | 章 |
+|---|---|---|
+| Einführung: Manipulation und Lokomotion mit komplexen Robotersystemen | 导论：复杂机器人系统的操作与行走 | 1 |
+| Grundbegriffe der Differentialgeometrie in der Robotik: Orientierungsdarstellungen, so3, se3 | 机器人学里的微分几何基本概念：姿态表示、so(3)、se(3) | 2 |
+| Koordinatentransformationen für Vektoren, Konvektoren, Tensoren | 向量、余向量、张量的坐标变换（官网拼作 Konvektoren，指 Kovektoren） | 3 |
+| Aufgabenorientierte Regelung: Entkopplung im Task-Raum | 面向任务的控制：在任务空间里解耦 | 5 |
+| Aufstellung der Robotergleichungen und Regelung in aufgabenbezogenen Koordinaten | 在任务坐标里建立机器人方程并控制 | 4、5 |
+| Redundante Systeme, Mikro-/Makromanipulation | 冗余系统、宏—微操作 | 6、7 |
+| Inverse Kinematik | 逆运动学 | 6 |
+| Aufgaben-Priorisierung: kartesische und in Nullraum-Koordinaten | 任务优先级：笛卡尔坐标和零空间坐标 | 7 |
+| Bewegungssteuerung paralleler Roboter: Zweiarmsysteme, Anthropomorphe Hände, Humanoide Manipulatoren, Laufroboter | 并联机器人的运动控制：双臂、仿人手、仿人操作臂、步行机器人 | 9、10 |
+| Greifplanung | 抓取规划 | 8 |
+| Mobile Manipulation | 移动操作 | 11、12 |
+| Visual Servoing | 视觉伺服 | 12 |
+| Mobile nichtholonome Robotersysteme | 非完整约束的移动机器人 | 11 |
+
+官方条目之外：官方条目没有逐字列出的两处：第 1 章的自由度计数和接触力算身体加速度，是后面各章的共同起点；第 8 章的摩擦锥和力封闭，是"抓取规划"里绕不开的工具。
+
 ## IN2138 机器人运动规划
 
 14 章。来源：[TUMonline 模块描述 IN2138](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=473874)
@@ -286,6 +308,27 @@
 
 官方条目之外：庞特里亚金极小值原理（第 7 章）、高斯过程 MPC（第 12 章）、经验回放（第 14 章）、深度强化学习、离线强化学习、安全学习（第 15 章）不在现行模块描述里，出现在本课前身 CIT4330014（Control for Robotics: from Optimal Control to Reinforcement Learning）的官方描述中，教席页写明那门课已改为本课。
 
+## IN2375 计算机视觉 III：检测、分割与跟踪
+
+14 章。来源：[TUMonline 模块描述 IN2375（2026-12-31 查）](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=1733754)
+
+| 官方条目 | 中文 | 章 |
+|---|---|---|
+| Proposal-based object detection (Faster-RCNN) | 基于候选区域的目标检测 | 1、2 |
+| One-stage detectors (YOLO, SSD, RetinaNet) | 一阶段检测器 | 3 |
+| Point-based detection | 基于点的检测 | 4 |
+| Instance segmentation (Mask-RCNN) | 实例分割 | 7 |
+| Semantic segmentation | 语义分割 | 6 |
+| Panoptic segmentation | 全景分割 | 8 |
+| Video object segmentation (OSVOS) | 视频物体分割 | 12 |
+| Visual object tracking | 视觉单目标跟踪 | 9 |
+| Multiple object tracking | 多目标跟踪 | 10、11 |
+| Graph neural networks for object tracking | 用图神经网络做跟踪 | 11 |
+| 3D object tracking | 三维目标跟踪 | 13 |
+| Trajectory prediction | 轨迹预测 | 14 |
+
+官方条目之外：第 1 章先把任务、框的重合度、去重和评分讲清，后面每一章都要用。第 5 章（用 Transformer 检测）不在模块描述的条目里，2022 年夏季学期公开讲课表的第 6 讲讲 Transformer 及其在视觉里的用法，所以单独成章。
+
 ## IN2346 深度学习入门
 
 14 章。来源：[TUMonline 模块描述 IN2346](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=1334293)
@@ -306,3 +349,25 @@
 | Overview of research and introduction to advanced deep learning lectures | 研究概览，引向进阶深度学习课程 | 14 |
 
 官方条目之外：第 1 章的最近邻、训练/验证/测试划分，第 13 章的 Transformer 细节，官方条目没有逐字列出：前两个是后面所有训练步骤的起点，后一个是"新进展"里现在用得最多的结构。
+
+## IN2361 自然语言处理
+
+15 章。来源：[TUMonline 模块描述 IN2361（2026-12-31 查阅）](https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=1493755)
+
+| 官方条目 | 中文 | 章 |
+|---|---|---|
+| Text Normalization, Tokenization, N-Grams | 文本归一化、切词、N 元语法 | 1、2 |
+| Part-of-Speech-Tagging | 词性标注 | 4 |
+| Formal grammars for English and related approaches | 英语的形式文法和相关方法 | 6 |
+| Syntactic, Statistical and Dependency Parsing | 句法、统计与依存分析 | 7、8 |
+| Word Embeddings (Word2Vec, GloVe etc.) | 词向量（Word2Vec、GloVe 等） | 9 |
+| Word Sense Disambiguation | 词义消歧 | 10 |
+| Sentiment Analysis | 情感分析 | 3 |
+| Information Extraction | 信息抽取 | 12 |
+| Semantic Role Labelling | 语义角色标注 | 12 |
+| Co-Reference Resolution | 指代消解 | 13 |
+| Named Entity Recognition and Classification | 命名实体识别与分类 | 5 |
+| Machine Translation | 机器翻译 | 14 |
+| Modern Neural Network approaches | 现代神经网络方法 | 11、15 |
+
+官方条目之外：第 1 章的编辑距离、第 1 章对中文没有空格的简单处理、第 15 章的综合任务（把一句话变成机器人的步骤），官方条目没有逐字列出：前两个是归一化和切词里绕不开的工具，后一个把全课串到机器人身上。

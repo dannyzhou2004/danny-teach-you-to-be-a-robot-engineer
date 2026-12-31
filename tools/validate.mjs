@@ -3,7 +3,7 @@
    检查：结构字段、TeX、测验/猜测下标、每一步在多个时刻和旋钮极值下能否正常绘制（含 NaN）、
    文字是否越出安全区或互相重叠、手机宽度下字压字 / 出屏 / 冲出框、课标条目是否都有章节覆盖。 */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), args = process.argv.slice(2);
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), args = process.argv.slice(2).flatMap(a => a.split(',')).filter(Boolean);
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const COURSES = args[0] ? [args[0]] : fs.readdirSync(path.join(ROOT, 'courses')).filter(d => d[0] !== '_' && fs.existsSync(path.join(ROOT, 'courses', d, 'course.js')));
 let E = 0, WN = 0;
@@ -48,7 +48,7 @@ for (const id of COURSES) {
   { const seen = {}; RCI.terms.forEach(t => (t.k || []).forEach(k => { if (seen[k]) warns.push(`术语重复：${k}`); seen[k] = 1; })); }
   if (!C.syllabus || !C.syllabus.length) errs.push('course.js 缺 syllabus'); (C.syllabus || []).forEach(x => { if (!x.ch || !x.ch.length) errs.push(`课标条目没有章节覆盖：${x.off}`); x.ch.forEach(n => { if (n < 1 || n > C.chapters.length) errs.push(`课标条目 ${x.off} 指向不存在的第 ${n} 章`); }); });
   const W = 1440, Hh = 860, safe = { x: 14 + 518 + 20, y: 100, w: W - 552 - 34, h: Hh - 100 - 78 };
-  const sel = args.slice(1).map(Number), list = C.chapters.map((_, i) => i + 1).filter(n => !sel.length || sel.includes(n)); let nSteps = 0, nQ = 0, nD = 0;
+  const sel = args.slice(1).map(Number), list = C.chapters.map((_, i) => i + 1).filter(n => !sel.length || sel.includes(n)); for (const n of sel) if (!list.includes(n)) { console.log(`✗ 没有第 ${n} 章，这次什么都没查`); process.exit(1); } let nSteps = 0, nQ = 0, nD = 0;
   for (const n of list) {
     const f = `${dir}/ch${String(n).padStart(2, '0')}.js`, P = s => `第${n}章${s}`; if (!fs.existsSync(path.join(ROOT, f))) { errs.push(P('') + ' 文件不存在 ' + f); continue; }
     try { run(f); } catch (e) { errs.push(P(' 语法/加载错误：') + e.message); continue; } const ch = RCI.chapters[n]; if (!ch) { errs.push(P(' 没有调用 RCI.chapter(' + n + ')')); continue; }
@@ -67,11 +67,11 @@ for (const id of COURSES) {
       if (st.body && st.body.replace(/\\[\[(][\s\S]*?\\[\])]/g, '').replace(/<[^>]+>/g, '').length > 420) warns.push(`${w} 硬核正文偏长（>420 字），考虑拆成两步`);
       if (st.knobs || st.drag) inter++; if (!['2d', '3d'].includes(st.scene)) { errs.push(`${w} scene 必须是 '2d' 或 '3d'`); return; } if (st.scene === '2d' && !st.draw) { errs.push(`${w} 缺 draw`); return; } if (st.scene === '3d' && !st.build) { errs.push(`${w} 缺 build`); return; }
       const kn = (st.knobs || []).filter(k => k.k), sets = [{}]; kn.forEach(k => { if (k.val === undefined) errs.push(`${w} 旋钮 ${k.k} 缺 val`); if (['t', 'lvl', 'locked', 'dragged'].includes(k.k)) errs.push(`${w} 旋钮的键名不能叫 ${k.k}，引擎自己在用`); if (k.type === 'chips') k.opts.forEach(o => sets.push({ [k.k]: o[0] })); else sets.push({ [k.k]: k.min }, { [k.k]: k.max }); });
-      const issues = new Set();
+      const issues = new Set(), used = new Set();   // used：真被 draw / info 读过的键。IN2375 第 8 章把 s.th 写成 s.t，滑块拖了没反应，画面却照样在动
       for (const lvl of ['easy', 'phys']) for (const [si, set] of sets.entries()) {
-        rep.nan = null; const s = { lvl, t: 0 }; kn.forEach(k => { s[k.k] = k.val; }); Object.assign(s, set); const tag = si ? `（旋钮 ${JSON.stringify(set)}）` : '';
+        rep.nan = null; const s = new Proxy({ lvl, t: 0 }, { get: (o, k) => (used.add(k), o[k]) }); kn.forEach(k => { s[k.k] = k.val; }); Object.assign(s, set); const tag = si ? `（旋钮 ${JSON.stringify(set)}）` : '';
         try {
-          if (st.init) st.init(s); kn.forEach(k => { if (k.on && k.k in set) k.on(s[k.k], s); });
+          if (st.init) st.init(s); kn.forEach(k => { if (k.on) used.add(k.k); if (k.on && k.k in set) k.on(set[k.k], s); });
           const host = doc.createElement('div'); let g2, w3; if (st.scene === '2d') { g2 = G2.create(host); g2.resize(W, Hh, 1); g2.S.safe = safe; } else { w3 = G3.create(host); w3.resize(W, Hh); w3.S.safe = safe; w3.S.boxes = []; w3.view(st.cam || {}, true); st.build(w3, s); }
           let t = 0; const marks = si ? [0, 3] : [0, 1.5, 4, 9]; for (const m of marks) {
             for (; t < m; t += 1 / 20) { s.locked = false; s.t = t; if (g2) { const v = g2.begin(st.view, t); st.draw(v, s, t, 1 / 20); g2.end(); } else if (st.tick) st.tick(w3, s, t, 1 / 20); }
@@ -81,6 +81,8 @@ for (const id of COURSES) {
           if (rep.nan) errs.push(`${w}${tag} 画出了 NaN/Infinity（${rep.nan}）`); if (st.info) { s.locked = false; const h = st.info(s); tex(`${w}.info${tag}`, h || ''); if (/NaN|undefined|Infinity/.test(h || '')) errs.push(`${w}.info${tag} 输出 NaN/undefined：${h.slice(0, 80)}`); }
         } catch (e) { errs.push(`${w}${tag} 运行出错：${e.message}  ${(e.stack || '').split('\n').find(l => /ch\d\d\.js/.test(l))?.trim() || ''}`); break; }
       }
+      const btn = (st.knobs || []).filter(k => !k.k && k.on).map(k => String(k.on)).join(' ');   // 只给按钮用的旋钮（学习率配「走 10 步」）也算有用
+      kn.filter(k => !used.has(k.k) && !new RegExp(`\\.${k.k}\\b`).test(btn)).forEach(k => errs.push(`${w} 旋钮 ${k.k}（${k.label || ''}）没有任何代码读它，拖了没反应：检查 draw / info 里的名字`));
       if (!errs.length) try { phone(st, G2, G3, doc).forEach(x => issues.add(x)); } catch (e) { errs.push(`${w} 手机宽度下运行出错：${e.message}`); }
       issues.forEach(x => warns.push(`${w} ${x}`));
     });

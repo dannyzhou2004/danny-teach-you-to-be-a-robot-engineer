@@ -2,7 +2,7 @@
 
 本文件由 `node tools/curriculum.mjs` 生成，不要手改；数据在 `assets/js/catalog.js`。
 
-共 181 门，已做 3 门，其余在首页显示为灰色。来源：[TUMonline 课程树 2026/27](https://campus.tum.de/tumonline/wbstpcs.showSpoTree?pStpStpNr=5271)（2026-12-23 查）和[规章附件 1](https://www.tum.de/fileadmin/user_upload_87/gi32rab/Robotics_Cognition_Intelligence_MA_Neufassung_30012024.pdf)。目录每学期会变，选课前以官方为准。
+共 181 门，已做 6 门，其余在首页显示为灰色。来源：[TUMonline 课程树 2026/27](https://campus.tum.de/tumonline/wbstpcs.showSpoTree?pStpStpNr=5271)（2026-12-23 查）和[规章附件 1](https://www.tum.de/fileadmin/user_upload_87/gi32rab/Robotics_Cognition_Intelligence_MA_Neufassung_30012024.pdf)。目录每学期会变，选课前以官方为准。
 
 - 学分要求：G、H、I 三区合计至少 41 学分，每区至少 5；J 区至少 6。
 - G、H、I 三区是全的，只去掉了学分认定用的占位条目。J 区官方有 431 个模块，多为语言课和软技能课，这里只列贴近本专业的，全部见 [ELECTIVES-J.md](ELECTIVES-J.md)。
@@ -21,7 +21,7 @@
 | CIT4330014 | 机器人控制：从最优控制到强化学习 | Control for Robotics: from Optimal Control to Reinforcement Learning | 6 | I | 官方有效期到 2027 夏季学期，接替它的是 EI70140 |
 | MW0538 | 现代控制方法 1 | Moderne Methoden der Regelungstechnik 1 | 5 | I | 学完 PID 之后，再往上走一门控制 |
 | EI70140 | 最优控制与决策 | Optimal Control and Decision Making | 5 | I | **已做**；把控制和强化学习接在一起 |
-| IN2375 | 计算机视觉 III：检测、分割与跟踪 | Computer Vision III: Detection, Segmentation, and Tracking | 6 | G | 让机器人认出东西、跟住东西，补上必修没有的识别部分 |
+| IN2375 | 计算机视觉 III：检测、分割与跟踪 | Computer Vision III: Detection, Segmentation, and Tracking | 6 | G | **已做**；让机器人认出东西、跟住东西，补上必修没有的识别部分 |
 | IN2346 | 深度学习入门 | Introduction to Deep Learning | 6 | G | **已做**；接着机器学习里的神经网络往下讲 |
 | ED150017 | 自动驾驶车辆基础 | Grundlagen Autonomer Fahrzeuge | 5 | H | 把对象从机械臂换成车，H 区里和必修接得最紧 |
 | ED150039 | 自动驾驶车辆：运动规划与决策 | Autonomous Vehicles: Motion Planning & Decision Making | 5 | H | 接着运动学和决策两门课，讲车怎么选路 |
@@ -35,7 +35,7 @@
 | 编号 | 课程 | 官方名 | 学分 | 区 | 说明 |
 |---|---|---|---|---|---|
 | CIT433058 | 多机器人探索中的机器学习 | Machine Learning for Multi-Robot Exploration | 3 | G |  |
-| IN2068 | 基于传感器的机器人操作与行走 | Sensorgeführte Robotische Manipulation und Lokomotion | 3 | G、H |  |
+| IN2068 | 基于传感器的机器人操作与行走 | Sensorgeführte Robotische Manipulation und Lokomotion | 3 | G、H | **已做** |
 | IN2355 | 机器人三维视觉 | Robotic 3D Vision | 5 | G | 把多视图几何直接用到机器人上 |
 
 ### 视觉与三维
@@ -47,7 +47,7 @@
 | IN2018 | 增强现实 | Augmented Reality | 6 | G |  |
 | IN2124 | 成像与可视化的基础数学方法 | Basic Mathematical Methods for Imaging and Visualization | 5 | G |  |
 | IN2246 | 计算机视觉 I：变分方法 | Computer Vision I: Variational Methods | 8 | G |  |
-| IN2375 | 计算机视觉 III：检测、分割与跟踪 | Computer Vision III: Detection, Segmentation, and Tracking | 6 | G | 让机器人认出东西、跟住东西，补上必修没有的识别部分 |
+| IN2375 | 计算机视觉 III：检测、分割与跟踪 | Computer Vision III: Detection, Segmentation, and Tracking | 6 | G | **已做**；让机器人认出东西、跟住东西，补上必修没有的识别部分 |
 | IN2133 | 计算机视觉基础 | Grundlagen von Computer Vision | 4 | G |  |
 | IN2369 | 工业图像处理 | Industrielle Bildverarbeitung | 6 | G |  |
 | IN2245 | 计算机视觉中的组合优化 | Kombinatorische Optimierung in Computer Vision | 8 | G |  |
@@ -67,7 +67,7 @@
 | CIT323007 | 数据科学实践入门 | A Practical Introduction to Data Science | 6 | G |  |
 | CIT4230003 | 高级机器学习：深度生成模型 | Advanced Machine Learning: Deep Generative Models | 3 | G |  |
 | CIT4230002 | 高级自然语言处理 | Advanced Natural Language Processing | 5 | G |  |
-| IN2361 | 自然语言处理 | Natural Language Processing | 6 | G |  |
+| IN2361 | 自然语言处理 | Natural Language Processing | 6 | G | **已做** |
 | IN2058 | 基于知识的方法及其应用 | Anwendungen Wissenbasierter Methoden | 5 | G |  |
 | EI7649 | 近似动态规划与强化学习 | Approximate Dynamic Programming and Reinforcement Learning | 6 | G |  |
 | IN2028 | 商业分析与机器学习 | Business Analytics and Machine Learning | 5 | G |  |

@@ -11,9 +11,9 @@
   const link = n => `<a href="courses/${id}/index.html#ch${n}">第 ${n} 章 ${esc(C.chapters[n - 1].title)}</a>`;
 
   function sheet() {
-    $('lead').innerHTML = `全部 ${chs.length} 章的要点和公式汇成一页。考试允许带什么，以当年公告为准。`;
+    $('lead').innerHTML = `${chs.length < C.chapters.length ? '下面' : '全部'} ${chs.length} 章的要点和公式汇成一页。考试允许带什么，以当年公告为准。`;
     const B = C.books || {}, book = r => { const b = B[r.b]; if (!b) return ''; const t = `${esc(b.a)}《${esc(b.t)}》`; return `<li>${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${t}</a>` : t}${b.e ? `（${esc(b.e)}）` : ''}，${esc(r.s)}：${H(r.t)}</li>`; };
-    $('box').innerHTML = `<div class="np row2"><button class="go" type="button" data-print><span>打印，或存成 PDF</span></button></div>` + chs.map((c, i) => `<section class="sh"><h2><a href="courses/${id}/index.html#ch${i + 1}">${i + 1}　${esc(c.title)}</a><small>${esc(c.en || '')}</small></h2><div class="sg">${c.summary.map(f => `<div><h3>${H(f.t)}</h3><p>${H(f.d)}</p>${f.f ? H('\\[' + f.f + '\\]') : ''}</div>`).join('')}</div>${c.read ? `<ul class="rd">${c.read.map(book).join('')}</ul>` : ''}</section>`).join('');
+    $('box').innerHTML = `<div class="np row2"><button class="go" type="button" data-print><span>打印，或存成 PDF</span></button></div>` + chs.map(c => `<section class="sh"><h2><a href="courses/${id}/index.html#ch${c.no}">${c.no}　${esc(c.title)}</a><small>${esc(c.en || '')}</small></h2><div class="sg">${c.summary.map(f => `<div><h3>${H(f.t)}</h3><p>${H(f.d)}</p>${f.f ? H('\\[' + f.f + '\\]') : ''}</div>`).join('')}</div>${c.read ? `<ul class="rd">${c.read.map(book).join('')}</ul>` : ''}</section>`).join('');
   }
 
   /* ---------- 模拟考 ---------- */
@@ -49,12 +49,15 @@
     draw(); clearInterval(tick); let last = Date.now(); if (!s.done) tick = setInterval(() => { const now = Date.now(), dt = (now - last) / 1000; last = now; if (stop) return; s.left = Math.max(0, s.left - dt); save(); const c = $('clk'); if (!c) return clearInterval(tick); c.textContent = s.left > 0 ? mm(s.left) : '时间到'; c.classList.toggle('late', s.left < 600); }, 1000);
   }
   const click = e => { const b = e.target.closest('button'); if (!b) return; if ('print' in b.dataset) print(); else if (b.dataset.go) { paper(+b.dataset.go); scrollTo(0, 0); } else if (b.dataset.new) { store.set(key(+b.dataset.new), null); paper(+b.dataset.new); scrollTo(0, 0); } };
-  function show() { clearInterval(tick); const t = location.hash === '#mock' ? 'mock' : 'sheet'; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); $('box').onclick = click; t === 'mock' ? mock() : sheet(); }
+  function show() { clearInterval(tick); const t = location.hash === '#mock' ? 'mock' : 'sheet'; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); $('box').onclick = click; t === 'mock' ? mock() : (sheet(), fit()); }
+  /* 公式比卡片宽：宽屏让卡片占两格，窄屏缩一点字号；缩到八成还放不下就保持原样，左右滑着看 */
+  const fit = () => { for (const g of document.querySelectorAll('.sg')) { const two = getComputedStyle(g).gridTemplateColumns.split(' ').length > 1; for (const d of g.children) { d.classList.remove('wide'); const e = d.querySelector('.eq'); if (!e) continue; e.style.fontSize = ''; const over = () => e.scrollWidth - e.clientWidth > 1; if (over() && two) d.classList.add('wide'); for (let k = 95; over() && k >= 80; k -= 5) e.style.fontSize = k + '%'; if (over()) e.style.fontSize = ''; } } };
+  document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
   $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { if (location.hash === '#' + b.dataset.t) show(); else location.hash = b.dataset.t; } }; addEventListener('hashchange', show);
 
   (async () => {
     if (!await load(`courses/${id}/course.js`)) { $('lead').textContent = '课程没有加载出来，请从课程总览重新进入。'; return; }
-    C = RCI.courseData; const ok = await Promise.all(C.chapters.map((_, i) => load(`courses/${id}/ch${two(i + 1)}.js`))); chs = C.chapters.map((_, i) => RCI.chapters[i + 1]).filter(Boolean);
+    C = RCI.courseData; const ok = await Promise.all(C.chapters.map((_, i) => (async f => await load(f) || (await new Promise(r => setTimeout(r, 800)), load(f + '?again')))(`courses/${id}/ch${two(i + 1)}.js`))); chs = C.chapters.map((_, i) => RCI.chapters[i + 1] && { ...RCI.chapters[i + 1], no: i + 1 }).filter(Boolean);
     if (/笔试/.test(C.exam)) await load(`courses/${id}/mock.js`);
     document.title = `考前 · ${C.title} ${C.code}`; $('h').textContent = C.title; $('h').style.setProperty('--c', C.color); document.documentElement.style.setProperty('--c', C.color); show(); if (ok.includes(false)) $('lead').textContent += ' 有章节没加载出来，请刷新。'; document.body.dataset.ready = 1;
   })();
