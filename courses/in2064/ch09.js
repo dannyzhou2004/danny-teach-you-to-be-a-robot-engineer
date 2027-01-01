@@ -32,7 +32,7 @@
         why: ['SVM 和逻辑回归只会画直线，现实边界常常是弯的。', '特征可以自己加工，加工方式决定直线算法能画出什么边界。', '日常：同一堆东西换个角度看，样子可能不一样｜工业现场：合格件的尺寸在中间，过大过小都不行'],
         q: '圆圈套圆点，直线怎么分？',
         body: R`给每个点配上新特征 \(\boldsymbol\phi(\mathbf x)=(x_1,\ x_2,\ x_1^2+x_2^2)\)。在三维里，平面 \(x_1^2+x_2^2=c\) 就能把两类隔开。切回原来的二维，平面与曲面的交线投影下来是一个<b>圆</b>：<ul><li>特征空间里：直的（线性分类器）</li><li>原空间里：弯的</li></ul>第 5 章用 \(x^2,x^3\) 拟合曲线，是同一个办法。麻烦在于：特征一多，维数爆炸。100 维输入取全部二次项，就要 5050 个新特征。`,
-        bodyS: '一张桌布上撒着黄豆和红豆，黄豆在中间，红豆在外圈。用一把直尺怎么摆都分不开。<br>现在把桌布<b>往下按成一只碗</b>：中间低，四周高。拿一块平板水平插进去，板下面全是蓝点，板上面全是红点。再把桌布摊平，刚才板切过的地方，就是一个圆圈。',
+        bodyS: '一张桌布上撒着黄豆和红豆，黄豆在中间，红豆在外圈。用一把直尺怎么摆都分不开。<br>现在把桌布<b>往下按成一只碗</b>：中间低，四周高。拿一块平板水平插进去，高度合适时，板下面全是蓝点，板上面全是红点。再把桌布摊平，刚才板切过的地方，就是一个圆圈。',
         one: '换到更高维的特征里，直的边界投回来就是弯的。', next: '新特征太多，算不过来怎么办？',
         scene: '3d', cam: { target: [0, 0, .9], r: 9.2, th: -1.05, ph: .42 }, knobs: [{ k: 'c', label: '平板高度 \\(c\\)', min: .2, max: 5, step: .1, val: 3.4 }, { type: 'button', label: '压平 / 升起', on(s) { s.up = !s.up; } }],
         init(s) { s.up = true; s.u = 0; s.h = .42; },
@@ -87,7 +87,7 @@
         ex: { q: R`一维 RBF-SVM：支持向量 \(x_1=0\)（\(y=+1\)）和 \(x_2=2\)（\(y=-1\)），\(\alpha_1=\alpha_2=1\)，\(b=0\)，\(k=e^{-(x-z)^2}\)。判断 \(x=0.5\) 的类别，并求边界。`, s: [R`\(k(0,0.5)=e^{-0.25}=0.7788\)`, R`\(k(2,0.5)=e^{-2.25}=0.1054\)`, R`\(f=0.7788-0.1054=0.673\gt0\)`], a: R`判为 \(+1\)。两项相等时 \(|x-0|=|x-2|\)，边界在 \(x=1\)` },
         scene: '2d', view: { x: BX, y: BY }, knobs: [{ type: 'chips', k: 'm', label: '数据', opts: [['r', '圆环'], ['m', '月牙']], val: 'm' }, { k: 'll', label: '\\(\\log_{10}\\ell\\)', min: -1, max: .7, step: .1, val: 0 }, { k: 'lc', label: '\\(\\log_{10}C\\)', min: -1, max: 3, step: .5, val: 1 }],
         draw(g, s) {
-          const [A, B] = s.m === 'r' ? [RING, RING2] : [MOON, MOON2], l = 10 ** s.ll, C = 10 ** s.lc, q = L.memo(s, 'm', [s.m, s.ll, s.lc], () => { const m = L.svm(A.X, sg(A.y), C, L.rbf(l), { it: 6000, tol: 1e-3 }); return { m, G: L.grid((x, y) => m.f([x, y]), BX, BY, 52), a: err(m.f, A), b: err(m.f, B) }; }); L.heat(g, q.G, { lo: -1.6, hi: 1.6, cm: L.pcm(g) }, 'rb'); L.contour(g, q.G, [-1], { c: 'blue', w: 2, dash: true }); L.contour(g, q.G, [1], { c: 'red', w: 2, dash: true }); L.contour(g, q.G, 0, { c: 'ink', w: 4 }); L.dots(g, A.X, A.y, { r: 5 }); q.m.sv.forEach(i => g.circle(...A.X[i], .13, { c: 'gold', w: 2.5 })); s.r = q; g.text(-3.25, 2.45, '黑线 f = 0，虚线 f = ±1，金圈是支持向量', { align: 'left', bold: 1, fs: 13, tag: true });
+          const [A, B] = s.m === 'r' ? [RING, RING2] : [MOON, MOON2], l = 10 ** s.ll, C = 10 ** s.lc, q = L.memo(s, 'm', [s.m, s.ll, s.lc], () => { const m = L.svm(A.X, sg(A.y), C, L.rbf(l), { it: 6000, tol: 1e-3 }); return { m, G: L.grid((x, y) => m.f([x, y]), BX, BY, 52), a: err(m.f, A), b: err(m.f, B) }; }); L.heat(g, q.G, { lo: -1.6, hi: 1.6, cm: L.pcm(g) }, 'rb'); L.contour(g, q.G, [-1], { c: 'blue', w: 2, dash: true }); L.contour(g, q.G, [1], { c: 'red', w: 2, dash: true }); L.contour(g, q.G, 0, { c: 'ink', w: 4 }); L.dots(g, A.X, A.y, { r: 5 }); q.m.sv.forEach(i => g.circle(...A.X[i], .13, { c: 'gold', w: 2.5 })); s.r = q; g.text(-3.25, 2.45, '实线 f = 0，虚线 f = ±1，金圈是支持向量', { align: 'left', bold: 1, fs: 13, tag: true });
         },
         info: s => s.r ? `\\(\\ell\\) = ${fmt(10 ** s.ll)}，C = ${(10 ** s.lc).toPrecision(2)}：支持向量 <b>${s.r.m.sv.length}</b>/80，训练错误 ${fmt(s.r.a * 100, 1)}%，新数据错误 <b class="no">${fmt(s.r.b * 100, 1)}%</b>` : ''
       },
@@ -142,12 +142,12 @@
         g: { q: '14 个带噪声的测量值。如果告诉 GP"测量没有误差"，曲线会怎样？', o: ['更准，因为更信任手上的数据', '为了穿过每个点来回猛拐，两点之间还可能冲过头', '变成一条直线，抹掉起伏'], a: 1, why: '它把噪声也当成真实起伏去解释，和第 5 章的高次多项式犯同一个毛病。' },
         q: '测量有误差时怎么改公式？',
         body: R`观测值 \(y=f(x)+\varepsilon\)，\(\varepsilon\sim\mathcal N(0,\sigma_n^2)\)。只有训练点自己的方差多了 \(\sigma_n^2\)，所以对角线上加一项：\[\mu_*=\mathbf k_*^\top(\mathbf K+\sigma_n^2\mathbf I)^{-1}\mathbf y\]\[\sigma_*^2=k_{**}-\mathbf k_*^\top(\mathbf K+\sigma_n^2\mathbf I)^{-1}\mathbf k_*\]和核岭回归一比：均值完全相同，\(\lambda=\sigma_n^2\)。GP 多给了误差带。注意两种不确定：\(\sigma_*^2\) 是<b>函数值</b>的，会随数据减少；预测<b>下一次测量</b>还要再加 \(\sigma_n^2\)，那一份永远减不掉。`,
-        bodyS: '用一把<b>抖动的尺子</b>量了 14 次。要是硬说尺子绝对准，画出来的线就得上蹿下跳去迁就每个点。承认尺子会抖，线就从点群中间平稳穿过。<br>深色带：真实曲线大概在哪，量得越多越窄。浅色带：下一次量出来的数会落在哪，尺子抖多少，它至少就有多宽。',
+        bodyS: '用一把<b>抖动的尺子</b>量了 14 次。要是硬说尺子绝对准，画出来的线就得上蹿下跳去迁就每个点。承认尺子会抖，线就从点群中间平稳穿过。<br>颜色浓的带子：真实曲线大概在哪，量得越多越窄。颜色淡的带子：下一次量出来的数会落在哪，尺子抖多少，它至少就有多宽。',
         one: '噪声只加在对角线：K + σₙ²I，等价于岭回归的 λ。', next: 'ℓ 和 σₙ 该取多少？能让数据自己说话吗？',
         ex: { q: R`上一步的例子加上噪声 \(\sigma_n^2=0.25\)。求 \(x_*=1\) 处函数值的均值、方差，以及下一次测量的方差。`, s: [R`\(\mathbf K+\sigma_n^2=1.25\)`, R`\(\mu_*=0.607/1.25=0.485\)`, R`\(\sigma_*^2=1-0.368/1.25=0.706\)`, R`测量：\(0.706+0.25=0.956\)`], a: R`均值 0.485，函数方差 0.706，测量方差 0.956。比无噪声时更保守` },
         scene: '2d', view: VG, knobs: [{ k: 'sn', label: '噪声 \\(\\sigma_n\\)', min: .02, max: 1.2, step: .02, val: .3 }, { k: 'n', label: '用几个数据点', min: 2, max: 14, step: 1, val: 14 }],
         draw(g, s) {
-          const n = s.locked ? 14 : s.n, id = range(n, i => (i * 5) % 14), X = id.map(i => ND.X[i]), Y = id.map(i => ND.Y[i]); g.axes({ at: [-4.2, 0], xt: [-4, -2, 0, 2, 4], yt: [-2, -1, 0, 1, 2], xl: 'x' }); if (!s.locked) { const q = L.memo(s, 'q', [s.sn, n], () => post(X, Y, L.rbf(.95), s.sn)); band(g, q, { sn: s.sn, fa: .1, mean: false }); band(g, q, { fa: .24 }); g.clip(() => g.plot(x => 1.3 * Math.sin(1.5 * x) * Math.exp(-.02 * x * x), -4, 4, { c: 'green', w: 2, dash: true })); g.text(-4.05, 2.85, '深带：函数 f；浅带：下一次测量 y；绿虚线：真实函数', { align: 'left', bold: 1, fs: 13, tag: true }); s.r = q; } X.forEach((x, i) => g.dot(x, Y[i], { r: 6, c: 'red', ring: 'white' }));
+          const n = s.locked ? 14 : s.n, id = range(n, i => (i * 5) % 14), X = id.map(i => ND.X[i]), Y = id.map(i => ND.Y[i]); g.axes({ at: [-4.2, 0], xt: [-4, -2, 0, 2, 4], yt: [-2, -1, 0, 1, 2], xl: 'x' }); if (!s.locked) { const q = L.memo(s, 'q', [s.sn, n], () => post(X, Y, L.rbf(.95), s.sn)); band(g, q, { sn: s.sn, fa: .1, mean: false }); band(g, q, { fa: .24 }); g.clip(() => g.plot(x => 1.3 * Math.sin(1.5 * x) * Math.exp(-.02 * x * x), -4, 4, { c: 'green', w: 2, dash: true })); g.text(-4.05, 2.85, '浓带：函数 f；淡带：下一次测量 y；绿虚线：真实函数', { align: 'left', bold: 1, fs: 13, tag: true }); s.r = q; } X.forEach((x, i) => g.dot(x, Y[i], { r: 6, c: 'red', ring: 'white' }));
         },
         info: s => s.r ? `曲线离数据点的平均距离 ${fmt(mean(range(s.n, i => (i * 5) % 14).map(i => Math.abs(s.r.m.mu(ND.X[i]) - ND.Y[i]))))}，中间处函数 σ = <b class="no">${fmt(s.r.sd[48], 3)}</b>` : '',
         note: '造数据时用的真实噪声是 σₙ = 0.3，ℓ 固定为 0.95。'

@@ -122,7 +122,7 @@
         why: ['相机连续运动，就是变换一个接一个地乘。', '"群"保证：乘完还是同一类，而且总能撤销。', '日常：魔方的转法，连着转还是一种转法，每一步都能倒回去｜工程里：优化旋转时必须留在这个集合里，否则物体会变形'],
         q: '旋转、镜像、拉伸这些矩阵，怎么分类？',
         body: $`<b>群</b>：带一种运算的集合，满足①封闭 ②结合律 ③有单位元 ④每个元素有逆。\(n\times n\) 矩阵的乘法群：<table><tr><th>群</th><th>条件</th><th>保持什么</th></tr><tr><td>\(GL(n)\)</td><td>可逆</td><td>直线仍是直线</td></tr><tr><td>\(SL(n)\)</td><td>\(\det=1\)</td><td>面积 / 体积</td></tr><tr><td>\(O(n)\)</td><td>\(\mathbf R^{\top}\mathbf R=\mathbf I\)</td><td>长度、角度</td></tr><tr><td>\(SO(n)\)</td><td>\(\mathbf R^{\top}\mathbf R=\mathbf I,\ \det=1\)</td><td>长度、角度、左右手</td></tr></table>字母含义：GL 一般线性群（general linear），SL 特殊线性群，O 正交群（orthogonal），SO 特殊正交群。<br>包含关系：\(SO(n)\subset O(n)\subset GL(n)\)，\(SO(n)=O(n)\cap SL(n)\)。`,
-        bodyS: '四个俱乐部，门槛越来越高：<br><b>GL</b>：只要没被拍扁就能进；<b>SL</b>：面积不许变；<b>O</b>：形状大小都不许变，但可以照镜子；<b>SO</b>：连镜子也不许照，只能转。<br>切换矩阵，看小旗子变成什么样，亮起的圈就是它能进的俱乐部。',
+        bodyS: '四个俱乐部，各有各的门槛：<br><b>GL</b>：只要没被拍扁就能进；<b>SL</b>：面积不许变；<b>O</b>：形状大小都不许变，但可以照镜子；<b>SO</b>：连镜子也不许照，只能转。<br>切换矩阵，看小旗子变成什么样，亮起的圈就是它能进的俱乐部。',
         one: $`\(SO(n)\)：不变形、不翻面的线性变换，也就是纯旋转。`, next: '这些都固定了原点。加上平移之后呢？',
         ex: { q: $`证明 \(O(n)\) 对乘法封闭，且含逆元。`, s: [$`取 \(\mathbf R_1,\mathbf R_2\in O(n)\)：\((\mathbf R_1\mathbf R_2)^{\top}(\mathbf R_1\mathbf R_2)=\mathbf R_2^{\top}\mathbf R_1^{\top}\mathbf R_1\mathbf R_2=\mathbf R_2^{\top}\mathbf R_2=\mathbf I\)`, $`逆元是 \(\mathbf R^{\top}\)：\((\mathbf R^{\top})^{\top}\mathbf R^{\top}=\mathbf R\mathbf R^{\top}=\mathbf I\)，它也在 \(O(n)\) 里`], a: '封闭且有逆；单位矩阵显然满足条件，结合律来自矩阵乘法，所以是群' },
         scene: '2d', view: { x: [0, 10], y: [0, 7.8] },

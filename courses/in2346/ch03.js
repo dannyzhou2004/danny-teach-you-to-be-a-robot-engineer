@@ -95,7 +95,7 @@
         sec: 'B 加层', title: '激活函数：中间折一下',
         why: ['线性叠线性没有用。', '在层与层之间放一个弯的函数，合并就做不成了。', '日常：开关过了某个值才起作用｜工业现场：很多执行器有死区和饱和，本身就不是线性的'],
         q: '什么操作能打破"合并成一层"？',
-        body: '在每层加权和之后，对每个数单独套一个非线性函数，叫<b>激活函数</b>（activation function）。最常用的是 <b>ReLU</b>：\\[\\mathrm{ReLU}(z)=\\max(0,z)\\]负数归零，正数原样通过。也有 sigmoid 和 tanh（S 形，输出 −1 到 1）。拖输入看三种输出。<br>两层网络写成 \\(\\mathbf s=\\mathbf W_2\\,\\mathrm{ReLU}(\\mathbf W_1\\mathbf x+\\mathbf b_1)+\\mathbf b_2\\)。',
+        body: '在每层加权和之后，对每个数单独套一个非线性函数，叫<b>激活函数</b>（activation function）。最常用的是 <b>ReLU</b>：\\[\\mathrm{ReLU}(z)=\\max(0,z)\\]负数归零，正数原样通过。也有两种 S 形函数：sigmoid 输出 0 到 1，tanh 输出 −1 到 1。拖输入看三种输出。<br>两层网络写成 \\(\\mathbf s=\\mathbf W_2\\,\\mathrm{ReLU}(\\mathbf W_1\\mathbf x+\\mathbf b_1)+\\mathbf b_2\\)。',
         bodyS: 'ReLU 像一扇单向门：正的放行，负的挡在门外记成 0。就这么一挡，直直的分界就能在门口拐弯。<br>拖滑块看三种门的脾气。',
         one: '激活函数让多层网络不能被合并，才有了曲线边界。', next: '这一挡，空间里发生了什么？',
         note: '不同激活的优劣，第 7 章比较。',

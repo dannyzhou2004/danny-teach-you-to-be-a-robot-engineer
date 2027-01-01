@@ -95,7 +95,7 @@ RCI.gloss([
   { k: ['依存分析', '依存树', '依存文法'], t: '依存分析', en: 'dependency parsing', de: 'Dependenzparsing', d: '直接标出词与词之间支配关系的句法分析。' },
   { k: ['支配词'], t: '支配词', en: 'head', de: 'Regens (Kopf)', d: '一个词所依靠的那个词。' },
   { k: ['从属词'], t: '从属词', en: 'dependent', de: 'Dependens', d: '依靠支配词的那个词。' },
-  { k: ['主语'], t: '主语', en: 'subject', de: 'Subjekt', d: '做动作的一方。' },
+  { k: ['主语'], t: '主语', en: 'subject', de: 'Subjekt', d: '和句子的主要动词配对的那个成分，英语里通常放在动词前面。主动句里常是做动作的，被动句里常是承受动作的。' },
   { k: ['宾语'], t: '宾语', en: 'object', de: 'Objekt', d: '动作作用到的东西。' },
   { k: ['间接宾语'], t: '间接宾语', en: 'indirect object', de: 'indirektes Objekt', d: '动作给谁或为谁，如 bring me 里的 me。' },
   { k: ['投射性', '投射'], t: '投射性', en: 'projectivity', de: 'Projektivität', d: '词排成一行时依存弧互不交叉。' },

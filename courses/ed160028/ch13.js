@@ -147,7 +147,7 @@
       },
       {
         sec: 'C 用上模型', title: '计算力矩控制',
-        g: { q: '手臂伸直时惯量是折起时的好几倍。用计算力矩控制，不同姿势下的响应快慢会差多少？', o: ['差好几倍', '差一点', '完全一样'], a: 2, why: '控制律先乘了当前姿势的惯量矩阵，力矩自动随姿势变大变小，正好抵消差别。每个关节都像同一个单位质量的滑块。' },
+        g: { q: '手臂伸直时惯量是折起时的好几倍。假设模型没有误差，用计算力矩控制，不同姿势下的响应快慢会差多少？', o: ['差好几倍', '差一点', '完全一样'], a: 2, why: '控制律先乘了当前姿势的惯量矩阵，力矩自动随姿势变大变小，正好抵消差别。每个关节都像同一个单位质量的滑块。模型有误差时只能接近这个效果。' },
         why: ['PD 的增益是按某个姿势调的，换个姿势响应就变了，关节还互相干扰。', '办法是在控制律里直接用上实时的动力学模型。', '日常：助力车按路况自动调整出力｜工业现场：高速 Delta 机器人、协作臂都用这类基于模型的控制'],
         q: '姿势变化对控制效果的影响，该怎么处理？',
         body: R`<b>计算力矩控制</b>（Computed-Torque-Regelung，也叫逆动力学控制）。先定想要的加速度 \(\mathbf v\)，再用<b>实际</b>状态算力矩：\[\mathbf v=\ddot{\mathbf q}_d+\mathbf K_d\dot{\mathbf e}+\mathbf K_p\mathbf e\]\[\boldsymbol\tau=\mathbf M(\mathbf q)\,\mathbf v+\mathbf h(\mathbf q,\dot{\mathbf q})\]代回运动方程，\(\mathbf h\) 抵消，\(\mathbf M\) 可逆，剩下 \(\ddot{\mathbf q}=\mathbf v\)，即\[\ddot{\mathbf e}+\mathbf K_d\dot{\mathbf e}+\mathbf K_p\mathbf e=\mathbf0\]每个关节<b>各自独立、线性</b>，增益直接取 \(\omega_n^2\) 和 \(2D\omega_n\)，单位变成 1/s² 和 1/s。需要全部关节的状态和模型，所以是<b>集中式控制</b>（zentrale Regelung, centralized control），每毫秒算一遍逆动力学。`,

@@ -107,10 +107,11 @@
       },
       {
         sec: 'B 最大间隔', title: 'SVM 的对偶：每个点一个 α',
+        noterm: ['外推'],
         why: ['原问题有 N 个约束，直接解不直观。', '对偶把问题变成"每个点有多重要"，而且数据只以内积的形式出现。', '日常：投票时每个人的票权不同｜工业现场：只需保存几十个关键样本就能做判断；第 9 章的核技巧就靠内积这一点'],
         q: '每个点一个约束，怎么用乘子解它？',
         body: R`每个约束配一个 \(\alpha_n\ge0\)：\[\mathcal L=\tfrac12\|\mathbf w\|^2-\sum_n\alpha_n\big[y_n(\mathbf w^\top\mathbf x_n+b)-1\big]\]对 \(\mathbf w\) 和 \(b\) 求导令零：\[\mathbf w=\sum_n\alpha_ny_n\mathbf x_n,\qquad\sum_n\alpha_ny_n=0\]代回去，\(\mathbf w\) 和 \(b\) 都消失，得到<b>对偶问题</b>：\[\max_{\boldsymbol\alpha\ge0}\ \sum_n\alpha_n-\tfrac12\sum_{n,m}\alpha_n\alpha_my_ny_m\,\mathbf x_n^\top\mathbf x_m\]画面真的在解它（序列最小优化 SMO 算法）：每步挑两个违反 KKT 最厉害的 \(\alpha\) 一起调，保持 \(\sum\alpha_ny_n=0\)。圆的大小就是 \(\alpha_n\)。`,
-        bodyS: '每个点手里有一根弹簧，抵着街道边往外推，力气是 \\(\\alpha\\)。红队和蓝队的<b>总力气必须相等</b>，否则街道会被推跑。<br>一开始大家都没用力。每一步挑一红一蓝两个最不服气的点，同时加力或减力，街道随之转动。最后只剩街边的两三个点还在使劲，其余全都松手。',
+        bodyS: '每个点手里有一根弹簧，抵着街道边往外推，力气是 \\(\\alpha\\)。红队和蓝队的<b>总力气必须相等</b>，否则街道会被推跑。<br>一开始大家都没用力。每一步挑两个最不服气的点，一起调力气（红蓝总力气始终保持相等），街道随之转动。最后只剩街边的两三个点还在使劲，其余全都松手。',
         one: 'w 是样本的加权和，权重 α 由对偶问题求出。', next: '训练完以后，各个点的 α 有什么讲究？',
         hard: R`代回：第一项 \(\frac12\|\mathbf w\|^2=\frac12\sum_{n,m}\alpha_n\alpha_my_ny_m\mathbf x_n^\top\mathbf x_m\)。第二项里 \(\sum_n\alpha_ny_n\mathbf w^\top\mathbf x_n=\mathbf w^\top\mathbf w\)，是它的两倍；\(b\sum_n\alpha_ny_n=0\)；剩下 \(+\sum_n\alpha_n\)。合起来：\[d(\boldsymbol\alpha)=\sum_n\alpha_n-\frac12\|\mathbf w\|^2\]强对偶时 \(\frac12\|\mathbf w\|^2=\sum\alpha_n-\frac12\|\mathbf w\|^2\)，所以最优处 \(\sum_n\alpha_n=\|\mathbf w\|^2\)，这是手算时很好用的检查。`,
         ex: { q: R`\((1,1)\) 标 \(+1\)，\((-1,-1)\) 标 \(-1\)。解对偶问题。`, s: [R`\(\sum\alpha_ny_n=0\Rightarrow\alpha_1=\alpha_2=\alpha\)`, R`内积：\(\mathbf x_1^\top\mathbf x_1=\mathbf x_2^\top\mathbf x_2=2\)，\(\mathbf x_1^\top\mathbf x_2=-2\)，乘上 \(y_1y_2=-1\) 得 \(+2\)`, R`\(d=2\alpha-\frac12\alpha^2(2+2+2+2)=2\alpha-4\alpha^2\)`, R`\(d'=2-8\alpha=0\Rightarrow\alpha=0.25\)，\(\mathbf w=0.25(1,1)-0.25(-1,-1)\)`], a: R`\(\alpha_1=\alpha_2=0.25,\ \mathbf w=(0.5,0.5)^\top,\ b=0\)。检查：\(\sum\alpha_n=0.5=\|\mathbf w\|^2\) ✓` },

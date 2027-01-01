@@ -180,7 +180,7 @@
         draw(g, s) {
           if (s.locked) { g.rect(2, 3, 2.4, 4, { fill: 'blue', fa: .5, c: 'blue', r: 3 }); g.text(3.2, 1.8, '第 1 条', { bold: 1 }); g.text(10, 6, '还要补 3 条', { bold: 1, fs: 18 }); return; }
           const all = CAND.map(ade), use = all.slice(0, +s.k); s.v = Math.min(...use);
-          all.forEach((v, i) => { const on = i < s.k, best = on && v === s.v, x = 2 + i * 3.6; g.rect(x, 2, 2.4, v * 2.8, { fill: best ? 'green' : 'blue', fa: on ? .65 : .12, c: best ? 'green' : 'line', w: best ? 4 : 1, r: 3 }); g.text(x + 1.2, 2 + v * 2.8, fmt(v, 2), { bold: 1, dy: -12 }); g.text(x + 1.2, 1.2, `第 ${i + 1} 条`, { c: on ? 'text' : 'mut' }); });
+          all.forEach((v, i) => { const on = i < s.k, best = on && v === s.v, x = 2 + i * 3.6; g.rect(x, 2, 2.4, v * 2.8, { fill: best ? 'green' : 'blue', fa: on ? .65 : .12, c: best ? 'green' : 'line', w: best ? 4 : 1, r: 3 }); g.text(x + 1.2, 2 + v * 2.8, fmt(v, 2), { bold: 1, dy: -12 }); g.text(x + 1.2, 1.2, `第 ${i + 1} 条`, { c: on ? 'ink' : 'mut' }); });
         },
         info: s => s.locked || s.v == null ? '' : `minADE = <b>${fmt(s.v, 3)}</b>`
       },

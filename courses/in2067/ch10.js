@@ -25,11 +25,11 @@
         knobs: [{ k: 'b', label: R`黏性 \(b\)`, min: 0, max: 2, step: .05, val: .25 }, { k: 'fc', label: R`库仑 \(f_c\)（N·m）`, min: 0, max: 4, step: .1, val: 1 }],
         draw(g, s, t) {
           const I = .48, K = 11.772, h = .004, Tm = 8, key = s.b + '|' + s.fc; if (s.key !== key) { s.key = key; const sim = (b, fc) => { let q = .3, w = 0; const P = []; for (let i = 0; i <= Tm / h; i++) { if (i % 5 === 0) P.push([i * h, q, w]); w += (-K * c(q) - b * w) / I * h; const dv = fc / I * h; w = Math.abs(w) <= dv ? 0 : w - Math.sign(w) * dv; q += w * h; } return P; }; s.S = sim(s.b, s.fc); s.Z = s.Z || sim(0, 0); }
-          const u = t % Tm, i = Math.min(s.S.length - 1, Math.floor(u / (h * 5))), [, q, w] = s.S[i], z0 = s.Z[i], a = g.panel(0, 0, .5, .56, { x: [-.85, .85], y: [-.75, .45], free: false, frame: false }), tf = s.b * w + (w ? s.fc * Math.sign(w) : 0); L.arm(a, [z0[1]], [.6], { w: 11, c: 'gray', a: .3 }); L.arm(a, [q], [.6], { w: 15, base: false }); s.r = [q, w, tf]; const M = Math.max(2, s.b * 8 + s.fc) * 1.15;
+          const u = t % Tm, i = Math.min(s.S.length - 1, Math.floor(u / (h * 5))), [, q, w] = s.S[i], z0 = s.Z[i], a = g.panel(0, 0, .5, .56, { x: [-.85, .85], y: [-.75, .45], free: false, frame: false }), tf = w ? s.b * w + s.fc * Math.sign(w) : clamp(-K * c(q), -s.fc, s.fc); L.arm(a, [z0[1]], [.6], { w: 11, c: 'gray', a: .3 }); L.arm(a, [q], [.6], { w: 15, base: false }); s.r = [q, w, tf, Math.abs(K * c(q)) <= s.fc]; const M = Math.max(2, s.b * 8 + s.fc) * 1.15;
           const f = L.scope(g, .53, .02, 1, .54, { title: '摩擦力矩（横轴：角速度）', x: [-8, 8], y: [-M, M], xt: [-4, 4], yt: [-nice(M * .7), nice(M * .7)], cs: [{ P: LA.linspace(-8, -.001, 9).map(x => [x, s.b * x - s.fc]), c: 'red', w: 3 }, { P: LA.linspace(.001, 8, 9).map(x => [x, s.b * x + s.fc]), c: 'red', w: 3 }, { P: [[0, -s.fc], [0, s.fc]], c: 'red', w: 3 }] }); f.dot(clamp(w, -8, 8), clamp(tf, -M, M), { r: 6, c: 'orange' });
           const z = L.scope(g, 0, .6, 1, 1, { title: '角度（°）；蓝：有摩擦，灰：没有摩擦', x: [0, Tm], y: [-215, 40], xt: [2, 4, 6], yt: [-180, -90], xl: 't', cs: [{ P: s.Z.map(p => [p[0], D(p[1])]), c: 'gray', a: .6, w: 2 }, { P: s.S.map(p => [p[0], D(p[1])]), c: 'blue', w: 3 }], refs: [{ y: -90, c: 'green', label: '最低点' }] }); z.dot(u, D(q), { r: 5, c: 'blue' });
         },
-        info: s => s.r ? `θ = ${fmt(D(s.r[0]), 0)}°　角速度 ${fmt(s.r[1])} rad/s　摩擦 <b>${fmt(s.r[2])}</b> N·m${s.r[1] === 0 && Math.abs(D(s.r[0]) + 90) > 1.5 ? '（卡住了）' : ''}` : ''
+        info: s => s.r ? `θ = ${fmt(D(s.r[0]), 0)}°　角速度 ${fmt(s.r[1])} rad/s　摩擦 <b>${fmt(s.r[2])}</b> N·m${s.r[1] === 0 && s.r[3] && Math.abs(D(s.r[0]) + 90) > 1.5 ? '（卡住了）' : ''}` : ''
       },
       {
         sec: 'A 模型性质', title: 'M 永远对称、正定',
@@ -181,7 +181,7 @@
         why: ['焊缝、涂胶要求手走直线，关节插值做不到。', '让手走直线，要在每一刻解一次逆运动学。', '日常：伸手拿杯子走弧线，用尺子画线才走直｜工业现场：指令 MoveJ 走关节插值，MoveL 走直线'],
         q: '只规定关节怎么动，手在空间里走什么路线？',
         body: R`<b>关节空间</b>：起止点各解一次逆运动学，每个关节用多项式插值。手的路线是<b>弧线</b>，但一定可行，不怕奇异，计算少。<br><b>笛卡尔空间</b>：让手的位置沿直线插值，每个控制周期解一次逆运动学。路线直观，却有三个隐患：<br>① 中间点<b>够不着</b>；<br>② 路过<b>奇异附近</b>，关节速度暴涨；<br>③ 起点和终点的<b>手肘构型不同</b>，中途无法切换。<br>习惯做法：大范围移动用关节空间，贴近工件时用直线，并在执行前先检查整条路线。`,
-        bodyS: '<b>蓝线</b>是每个关节各自匀匀地转，手划出一道弧；<b>橙线</b>是命令手走笔直的线，关节就得忙着配合，时快时慢。<br>把终点拖到底座另一侧，让直线擦过中间的圆洞：下面橙色的关节速度猛地冲高；穿进洞里，那一段直接走不了。',
+        bodyS: '<b>蓝线</b>是每个关节各自匀匀地转，手划出一道弧；<b>橙线</b>是命令手走笔直的线，关节就得忙着配合，时快时慢。<br>把起点或终点再往下拖，让直线更贴近中间的圆洞：下面橙色的关节速度猛地冲高；穿进洞里，那一段直接走不了。',
         one: '关节插值稳妥，手走弧线；直线好看，但要防三个隐患。', next: '目标曲线有了，怎样让真实的手臂紧紧跟住它？',
         mis: '以为走直线的命令总比关节命令精确——两者终点一样准，差别只在中途的路线和关节速度。',
         scene: '2d', view: { x: [0, 1], y: [0, 1], free: true }, drag: '拖动起点或终点',

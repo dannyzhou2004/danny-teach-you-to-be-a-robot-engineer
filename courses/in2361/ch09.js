@@ -87,7 +87,7 @@
             const m = neigh(w, s.k); g.text(1.6, 6.3 - i * 1.3, w, { bold: 1, fs: 17 });
             cols.forEach((c, j) => { const v = m[c] || 0; g.rect(2.9 + j * 1.7, 5.75 - i * 1.3, 1.4, 1.1, { fill: 'blue', fa: .08 + v * .2, c: 'line', r: 4 }); g.text(3.6 + j * 1.7, 6.3 - i * 1.3, String(v), { bold: 1, fs: 18, bg: false }); });
           });
-          g.text(6, .7, '越亮表示一起出现得越多', { c: 'mut', fs: 14 });
+          g.text(6, .7, '颜色越浓表示一起出现得越多', { c: 'mut', fs: 14 });
         },
         info: s => `窗口左右 ${s.k} 个词`
       },

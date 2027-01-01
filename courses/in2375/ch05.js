@@ -69,7 +69,7 @@
         info: s => `有物体 <b>5</b> 个，无物体 <b>${s.N - 5}</b> 个`
       },
       {
-        sec: 'A 集合', title: '查询：N 个提问者',
+        sec: 'A 集合', title: '查询：N 个提问者', noterm: ['分数'],
         why: ['N 个结果要各看图的不同部分。', '每个查询带一个学出来的向量，用注意力到整张特征图上取信息。', '日常：几位调查员各带着自己的问题翻同一本档案｜工业现场：多个监控任务读同一路传感数据'],
         q: '一个查询怎么从图里取到信息？',
         body: '结构：主干出特征图 → <b>编码器</b>让位置之间互相交换信息 → <b>解码器</b>里 \\(N\\) 个<b>查询</b>（object query）读特征图，各自输出一个结果。读的方式是<b>注意力</b>：查询和每个位置打分，分数 \\(s_i\\) 过 softmax 变成和为 1 的权重 \\(w_i\\)，再对各位置的取值 \\(v_i\\) 加权求和：\\[w_i=\\frac{e^{s_i}}{\\sum_j e^{s_j}},\\qquad \\text{取回}=\\sum_i w_iv_i\\]例如分数 \\(\\ln 3\\) 和 0：\\(e\\) 的次方是 3 和 1，权重 0.75、0.25；取值 8、4 时取回 7。<br>画面是三个位置的一步，拖分数。',
@@ -98,7 +98,7 @@
         knobs: [{ type: 'chips', k: 'm', label: '配法', opts: [[0, '按序号硬配'], [1, '按最像的配']], val: 0 }],
         draw(g, s) {
           const px = b => [(b[0] - b[2] / 2) * 640, (b[1] - b[3] / 2) * 480, (b[0] + b[2] / 2) * 640, (b[1] + b[3] / 2) * 480];
-          GT.forEach(t => { L.cup(g, px(t.b), t.n === '红杯' ? 'red' : 'blue'); });
+          GT.forEach(t => { L.cup(g, px(t.b), t.n === '红杯' ? 'red' : 'teal'); });
           PRED.forEach((p, i) => { L.rect(g, px(p.b), { c: 'yellow', w: 2, r: 0 }); g.text(px(p.b)[0], Y(px(p.b)[1]), `预测${i + 1}`, { bold: 1, fs: 12, align: 'left', dy: -9, tag: true }); });
           const map = s.m ? [2, 1] : [0, 1]; let sum = 0;
           map.forEach((pi, gi) => { const a = GT[gi].b, b = PRED[pi].b; sum += l1(a, b); g.line(a[0] * 640, Y(a[1] * 480), b[0] * 640, Y(b[1] * 480), { c: s.m ? 'green' : 'red', w: 4 }); }); s.sum = sum;
@@ -119,7 +119,7 @@
           g.text(9, 11.3, '代价表（行 = 真框，列 = 预测）', { bold: 1 });
           const M = GT.map(t => PRED.map(p => cost(p, t, s.lam)));
           PRED.forEach((p, j) => g.text(5.9 + j * 3.3, 9.9, `预测${j + 1}\np=${p.p}`, { bold: 1, fs: 13 }));
-          GT.forEach((t, i) => g.text(2.4, 7.4 - i * 2.8, t.n, { bold: 1, c: i ? 'blue' : 'red' }));
+          GT.forEach((t, i) => g.text(2.4, 7.4 - i * 2.8, t.n, { bold: 1, c: i ? 'teal' : 'red' }));
           M.forEach((r, i) => r.forEach((v, j) => { const min = v === Math.min(...r); g.box(5.9 + j * 3.3, 7.4 - i * 2.8, 3, 2.2, d2(v), { fill: min ? 'green' : 'panel', fa: min ? .3 : 1, c: min ? 'green' : 'line' }); }));
           g.text(8, 1.6, '绿 = 这一行最小', { c: 'mut' });
         }
@@ -201,7 +201,7 @@
         info: s => `重复者损失 −ln(1−${fmt(s.p, 2)}) = <b>${fmt(s.b || 0, 2)}</b>`
       },
       {
-        sec: 'D 代价', title: '全图两两打分',
+        sec: 'D 代价', title: '全图两两打分', noterm: ['分数'],
         g: { q: '编码器让特征图的每个位置和所有位置打分。特征图宽、高都变成 2 倍，打分次数约变成几倍？', o: ['16 倍', '4 倍', '2 倍'], a: 0, why: '位置数变 4 倍，两两配对数按平方涨：4² = 16。' },
         why: ['小物体需要大的特征图。', '编码器让位置之间两两打分，特征图变大要付出什么得算清楚。', '日常：聚会人数变多，互相打招呼的事也跟着变｜工业现场：节点变多后的布线'],
         q: '贵在哪里？',

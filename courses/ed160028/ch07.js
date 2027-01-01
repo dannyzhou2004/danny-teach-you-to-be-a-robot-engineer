@@ -32,12 +32,12 @@
         why: ['上一步：杆让小球只能待在圆上。把这句话写成方程，就能数出还剩几个自由度。', '选对变量后，约束自动满足，再也不用操心。', '日常：火车说"开了多少公里"就知道在哪，不用报经纬度｜工业现场：机器人直接用关节角当变量，就是这个道理'],
         q: '怎么用最少的数描述被约束的物体？',
         body: R`只涉及位置（和时间）的约束叫<b>完整约束</b>（holonome Bindung）：\[\Phi(\mathbf r,t)=0,\qquad\text{例：}x^2+y^2-l^2=0\]\(N\) 个质点在平面里有 \(2N\) 个坐标，每个独立约束减 1，剩下 \(f\) 个自由度。用 \(f\) 个独立的数 \(\mathbf q\) 就够了，叫<b>广义坐标</b>（Minimalkoordinaten）：\[\mathbf r_i=\mathbf r_i(\mathbf q,t)\]单摆：\(\mathbf r=(l\sin q,\ -l\cos q)\)，无论 \(q\) 取多少，约束都自动成立。串联机器人的广义坐标就是关节变量。`,
-        bodyS: '珠子串在弯弯的钢丝上。报"东 3 步、北 2 步"很啰嗦，而且乱报会报到钢丝外面去。只要说"从头数第几厘米"，<b>一个数</b>就够，还永远不会报错。<br>拖动珠子：左上角两个数一起变，但它们被钢丝绑着，真正自由的只有一个。',
+        bodyS: '珠子串在弯弯的钢丝上。报"东 3 步、北 2 步"很啰嗦，而且乱报会报到钢丝外面去。只要说"从头数第几厘米"，<b>一个数</b>就够，还永远不会报错。<br>拖动珠子：下方两个数一起变，但它们被钢丝绑着，真正自由的只有一个。',
         one: '选独立的广义坐标 q，约束自动满足。', next: '钢丝推珠子的力，朝哪个方向？',
         ex: { q: '平面双摆：两个质点，两根定长轻杆。自由度是多少？写出第二个质点的位置（角度都从竖直向下量，且各自对竖直线量）。', s: [R`坐标 \(2\times2=4\)，约束 2 个（两根杆长），\(f=2\)`, R`\(\mathbf r_1=(l_1\sin q_1,\ -l_1\cos q_1)\)`, R`\(\mathbf r_2=\mathbf r_1+(l_2\sin q_2,\ -l_2\cos q_2)\)`], a: R`\(f=2\)，\(\mathbf q=(q_1,q_2)\)` },
         scene: '2d', view: { x: [-2.6, 2.6], y: [-1.9, 1.9] }, drag: '沿钢丝拖动珠子',
         init(s) { s.p = [-1.2, wire(-1.2)]; },
-        draw(g, s, t) { s.p[1] = wire(s.p[0]); const [x, y] = s.p; g.grid(1); g.axes({ at: [-2.4, -1.7], xl: 'x', yl: 'y' }); g.plot(wire, -2.4, 2.4, { c: 'blue', w: 6 }); g.line(x, -1.7, x, y, { c: 'red', dash: true }); g.line(-2.4, y, x, y, { c: 'green', dash: true }); range(9, i => { const u = -2.4 + i * .6; g.dot(u, wire(u), { r: 3, c: 'ink' }); g.text(u, wire(u), '' + i, { fs: 12, dy: 14, c: 'mut' }); }); g.handle('b', s.p, { c: 'purple', r: 12, label: '珠子', min: [-2.35, -5], max: [2.35, 5] }); g.text(.2, 1.7, `x = ${fmt(x)}　y = ${fmt(y)}　⟵ 两个数被钢丝绑在一起`, { fs: 14, tag: true }); g.text(.2, 1.4, `q = ${fmt((x + 2.4) / .6)}　⟵ 一个数就够`, { fs: 15, bold: 1, tag: true, c: 'purple' }); }
+        draw(g, s, t) { s.p[1] = wire(s.p[0]); const [x, y] = s.p; g.grid(1); g.axes({ at: [0, 0], xl: 'x', yl: 'y' }); g.plot(wire, -2.4, 2.4, { c: 'blue', w: 6 }); g.line(x, 0, x, y, { c: 'red', dash: true }); g.line(0, y, x, y, { c: 'green', dash: true }); range(9, i => { const u = -2.4 + i * .6; g.dot(u, wire(u), { r: 3, c: 'ink' }); g.text(u, wire(u), '' + i, { fs: 12, dy: 14, c: 'mut' }); }); g.handle('b', s.p, { c: 'purple', r: 12, label: '珠子', min: [-2.35, -5], max: [2.35, 5] }); g.text(.2, -1.45, `x = ${fmt(x)}　y = ${fmt(y)}　⟵ 两个数被钢丝绑在一起`, { fs: 14, tag: true }); g.text(.2, -1.75, `q = ${fmt((x + 2.4) / .6)}　⟵ 一个数就够`, { fs: 15, bold: 1, tag: true, c: 'purple' }); }
       },
       {
         sec: 'A 约束', title: '理想约束力：它朝哪个方向',

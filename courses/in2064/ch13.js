@@ -94,7 +94,7 @@
         g: { q: '180 张 10×10 的小图案（100 维），有圈、竖线、折线三种，位置和倾斜各不同。留多少个主成分能保住 90% 的方差？', o: ['大约 3 个', '大约 17 个', '大约 90 个'], a: 1, why: '真算出来是 17 个：真正变化的是形状、位置、倾斜和大小，远少于 100 个像素。' },
         q: '高维数据该留几个主成分？',
         body: R`每个主成分解释的方差占比是 \(\lambda_k/\sum_j\lambda_j\)。留 M 个，累计<b>解释方差比</b>：\[\frac{\sum_{k=1}^{M}\lambda_k}{\sum_{k=1}^{D}\lambda_k}\]常见取法：达到 90% 或 95%；或看特征值曲线的拐弯；若后面接监督任务，就用交叉验证选 M。<br>重建：\(\hat{\mathbf x}=\bar{\mathbf x}+\sum_{k=1}^{M}z_k\mathbf u_k\)。每个主成分本身也是一张 100 维的"图"，画面下排就是前 6 张：红色加、蓝色减。每张图案 = 平均图 + 几张主成分图的加权和。`,
-        bodyS: '每张小图都用同一套<b>印章</b>叠出来：先盖平均图，再盖第一枚印章，力度可轻可重，还可以反着盖；再盖第二枚……<br>拖动印章的数量，右上的图从一团模糊渐渐变清楚。十几枚就很像原图了，剩下的八十多枚，主要在描噪点。',
+        bodyS: '每张小图都用同一套<b>印章</b>叠出来：先盖平均图，再盖第一枚印章，力度可轻可重，还可以反着盖；再盖第二枚……<br>拖动印章的数量，上排中间的图从一团模糊渐渐变清楚。十几枚就很像原图了，剩下的八十多枚，主要在描噪点。',
         one: '累计解释方差比达到 90%–95% 就够；重建 = 均值 + 加权主成分。', next: '大矩阵先算协方差再分解太慢，有没有更直接的算法？',
         scene: '2d', view: V, knobs: [{ k: 'M', label: '保留 \\(M\\) 个主成分', min: 0, max: 40, step: 1, val: 5 }, { k: 'n', label: '第几张图', min: 1, max: 30, step: 1, val: 3 }],
         draw(g, s) {
@@ -134,12 +134,12 @@
         sec: 'B 换个角度', title: '概率 PCA：给 PCA 一个生成故事',
         q: 'PCA 能不能写成概率模型？',
         body: R`假设数据这样生成：先抽低维的 \(\mathbf z\sim\mathcal N(\mathbf 0,\mathbf I)\)，再 \[\mathbf x=\mathbf W\mathbf z+\boldsymbol\mu+\boldsymbol\varepsilon,\quad\boldsymbol\varepsilon\sim\mathcal N(\mathbf 0,\sigma^2\mathbf I)\]高斯的线性变换还是高斯（第 4 章）：\(\mathbf x\sim\mathcal N(\boldsymbol\mu,\mathbf C)\)，\(\mathbf C=\mathbf W\mathbf W^\top+\sigma^2\mathbf I\)。最大似然有<b>闭式解</b>：\[\sigma^2=\frac{1}{D-M}\sum_{k\gt M}\lambda_k,\quad\mathbf W=\mathbf U_M(\boldsymbol\Lambda_M-\sigma^2\mathbf I)^{1/2}\]\(\sigma^2\) 是扔掉的特征值的平均。好处：有似然，能比较模型，能处理缺失值，能用 EM 求解。\(\sigma^2\to0\) 时就是普通 PCA。`,
-        bodyS: '一根笔直的铁丝，珠子先随机<b>串到铁丝上</b>某个位置，再被风随便吹歪一点点。落在地上的珠子，就是我们看到的数据。<br>反过来，从珠子的分布可以推出：铁丝朝哪、珠子在铁丝上散多开、风有多大。拖动两个旋钮，让黑椭圆和蓝椭圆重合。',
+        bodyS: '一根笔直的铁丝，珠子先随机<b>串到铁丝上</b>某个位置，再被风随便吹歪一点点。落在地上的珠子，就是我们看到的数据。<br>反过来，从珠子的分布可以推出：铁丝朝哪、珠子在铁丝上散多开、风有多大。拖动两个旋钮，让模型的实线椭圆和数据的蓝色虚线椭圆重合。',
         one: 'x = Wz + μ + ε，C = WWᵀ + σ²I，有闭式最大似然解。', next: '铁丝如果是弯的呢？',
         hard: R`\(\mathbf W\) 右乘任意旋转 \(\mathbf R\)，\(\mathbf W\mathbf R\mathbf R^\top\mathbf W^\top=\mathbf W\mathbf W^\top\) 不变，所以 \(\mathbf W\) 只确定到一个旋转，张成的平面才是确定的。把 \(\sigma^2\mathbf I\) 换成任意对角矩阵，就是因子分析，那时没有闭式解，要用 EM。`,
         ex: { q: R`\(\mathbf S=\begin{bmatrix}2&1.8\\1.8&2\end{bmatrix}\)，M = 1。求概率 PCA 的 \(\sigma^2\)、\(\mathbf W\)，并验证 \(\mathbf C\)。`, s: [R`\(\lambda=(3.8,\,0.2)\)，\(\sigma^2=0.2\)`, R`\(\mathbf W=\sqrt{3.8-0.2}\,(1,1)^\top/\sqrt2=(1.342,\,1.342)^\top\)`, R`\(\mathbf W\mathbf W^\top=\begin{bmatrix}1.8&1.8\\1.8&1.8\end{bmatrix}\)，加 \(0.2\mathbf I\)`], a: R`\(\mathbf C=\mathbf S\)，这里完全吻合（D = 2，M = 1 时总是如此）` },
         scene: '2d', view: { x: BX, y: BY }, knobs: [{ k: 'w', label: '\\(\\|\\mathbf W\\|\\)', min: .1, max: 2.2, step: .02, val: .6 }, { k: 's2', label: '\\(\\sigma^2\\)', min: .02, max: 1.2, step: .02, val: .6 }, { type: 'button', label: '用闭式解', on(s) { s.s2 = Math.round(P2.w[1] * 50) / 50; s.w = Math.round(Math.sqrt(P2.w[0] - P2.w[1]) * 50) / 50; } }],
-        draw(g, s, t) { const u = P2.U[0][0] < 0 ? P2.U[0].map(v => -v) : P2.U[0], W = LA.scale(u, s.w), q = LIK(P2.S, W, s.s2); g.grid(1); D2.forEach(x => g.dot(...x, { r: 4.5, c: 'blue', a: .6, ring: 'white' })); g.clip(() => { g.line(-5 * u[0], -5 * u[1], 5 * u[0], 5 * u[1], { c: 'orange', w: 2.5 }); g.cov([0, 0], P2.S, 2, { c: 'blue', w: 2.5, dash: true }); g.cov([0, 0], q.C, 2, { c: 'ink', w: 3.5 }); }); const r = s.R || (s.R = (() => { const r = rng(9); return range(40, () => [r.n(), r.n(), r.n()]); })()), k = Math.floor(t / 1.6) % 40, f = (t % 1.6) / 1.6, z = r[k], a = LA.scale(W, z[0]), b = LA.add(a, [z[1] * Math.sqrt(s.s2), z[2] * Math.sqrt(s.s2)]), e = clamp((f - .35) / .3, 0, 1), c = [lerp(a[0], b[0], e), lerp(a[1], b[1], e)]; g.clip(() => { g.line(...a, ...c, { c: 'red', w: 2.5 }); g.dot(...a, { r: 6, c: 'orange', ring: 'ink' }); g.dot(...c, { r: 8, c: 'gold', ring: 'ink' }); }); g.text(-3.2, 2.45, '蓝虚线：数据的 2σ　黑线：模型 C 的 2σ', { align: 'left', bold: 1, tag: true }); s.r = [q.l, LIK(P2.S, LA.scale(u, Math.sqrt(P2.w[0] - P2.w[1])), P2.w[1]).l]; },
+        draw(g, s, t) { const u = P2.U[0][0] < 0 ? P2.U[0].map(v => -v) : P2.U[0], W = LA.scale(u, s.w), q = LIK(P2.S, W, s.s2); g.grid(1); D2.forEach(x => g.dot(...x, { r: 4.5, c: 'blue', a: .6, ring: 'white' })); g.clip(() => { g.line(-5 * u[0], -5 * u[1], 5 * u[0], 5 * u[1], { c: 'orange', w: 2.5 }); g.cov([0, 0], P2.S, 2, { c: 'blue', w: 2.5, dash: true }); g.cov([0, 0], q.C, 2, { c: 'ink', w: 3.5 }); }); const r = s.R || (s.R = (() => { const r = rng(9); return range(40, () => [r.n(), r.n(), r.n()]); })()), k = Math.floor(t / 1.6) % 40, f = (t % 1.6) / 1.6, z = r[k], a = LA.scale(W, z[0]), b = LA.add(a, [z[1] * Math.sqrt(s.s2), z[2] * Math.sqrt(s.s2)]), e = clamp((f - .35) / .3, 0, 1), c = [lerp(a[0], b[0], e), lerp(a[1], b[1], e)]; g.clip(() => { g.line(...a, ...c, { c: 'red', w: 2.5 }); g.dot(...a, { r: 6, c: 'orange', ring: 'ink' }); g.dot(...c, { r: 8, c: 'gold', ring: 'ink' }); }); g.text(-3.2, 2.45, '蓝虚线：数据的 2σ　实线：模型 C 的 2σ', { align: 'left', bold: 1, tag: true }); s.r = [q.l, LIK(P2.S, LA.scale(u, Math.sqrt(P2.w[0] - P2.w[1])), P2.w[1]).l]; },
         info: s => s.r ? `每个点的平均对数似然 <b class="no">${fmt(s.r[0], 3)}</b>，最大 ${fmt(s.r[1], 3)}` : ''
       },
       {
@@ -156,6 +156,7 @@
       },
       {
         sec: 'C 非线性', title: 't-SNE',
+        noterm: ['间隔'],
         g: { q: '一张 t-SNE 图上，A 团离 B 团很近，离 C 团很远。能说原数据里 A 和 B 更像吗？', o: ['能，图上的距离就代表相似度', '数据量足够大的时候才能', '不能，团与团的距离和团的大小基本不可靠'], a: 2, why: 't-SNE 只尽力保住近邻关系。团间距离、团的大小会随参数和随机起点改变。' },
         q: '只想看看高维数据有没有分团，怎么画？',
         body: R`<b>t-SNE</b>：把"距离"变成"互为邻居的概率"。高维用高斯算 \(p_{ij}\)，二维用尾巴更长的 t 分布算 \(q_{ij}\)，再用梯度下降移动二维的点，让 \(\mathrm{KL}(P\|Q)\) 最小。困惑度约等于"每个点看几个邻居"。<br>只用来<b>看图</b>：距离和大小没有意义，每次结果不同，也不能直接处理新点。<table><tr><th>想要</th><th>用</th></tr><tr><td>压缩、去噪、可解释</td><td>PCA</td></tr><tr><td>似然、缺失值</td><td>概率 PCA</td></tr><tr><td>弯的结构、可用于新点</td><td>自编码器</td></tr><tr><td>画图找团</td><td>t-SNE</td></tr></table>`,

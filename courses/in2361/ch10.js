@@ -87,7 +87,7 @@
         sec: 'B 词典法', title: '数一数重合的词',
         why: ['没有标好的训练数据时也要能干活。', '词典释义本身就是线索。', '日常：读说明书时拿场景和每条释义对照｜工业现场：用零件手册里的描述匹配故障工单'],
         q: '只有词典，怎样选义项？',
-        body: R`<b>简化 Lesk 算法</b>：对每个义项，数"句子里的实词"和"它释义、例句里的实词"有几个相同；选重合最多的。the、of 这类虚词先去掉，歧义词本身也不算。\[\text{选}\ \arg\max_{s}\ |\,\text{上下文}\cap\text{签名}(s)\,|\]签名就是释义（加例句）里的词。\(\arg\max\) 是"取让这个数最大的那个"。点按钮换句子。`,
+        body: R`<b>简化 Lesk 算法</b>：对每个义项，数"句子里的实词"和"它释义、例句里的实词"有几个相同；选重合最多的。the、of 这类虚词先去掉，歧义词本身也不算。\[\text{选}\ \arg\max_{s}\ |\,\text{上下文}\cap\text{签名}(s)\,|\]签名就是释义（加例句）里的词。\(\arg\max\) 是"取让这个数最大的那个"。两张卡：老鼠的释义是 small animal with a long tail that eats food，例句 the mouse ran under the table；鼠标的释义是 small device you move by hand to control a computer screen，例句 click the left button of the mouse。按词形比，ate 和 eats 不算撞上。点按钮换句子。`,
         bodyS: '手里拿着两张说明卡，看你这句话和哪张卡撞词多，就选哪张。',
         one: 'Lesk：和释义重合最多的义项胜出。', next: '重合为零怎么办？',
         ex: { q: '释义 A 含 {hot, drink, leaf}，释义 B 含 {plant, green, field}。句子实词 {pour, hot, drink}。选哪个？', s: ['A 重合 hot、drink，共 2', 'B 重合 0'], a: 'A' },

@@ -119,7 +119,7 @@
         sec: 'C 曲线', title: '岭回归：给权重套上缰绳',
         q: '能不能留着高次数，又不让它乱扭？',
         body: R`曲线乱扭时，权重都大得离谱（一正一负互相抵消）。那就在损失里加一项，嫌弃大的权重：\[E(\mathbf w)=\frac12\|\boldsymbol\Phi\mathbf w-\mathbf y\|^2+\frac\lambda2\|\mathbf w\|^2\]同样求导令零：\(\boldsymbol\Phi^\top\boldsymbol\Phi\mathbf w-\boldsymbol\Phi^\top\mathbf y+\lambda\mathbf w=\mathbf 0\)，得到<b>岭回归</b>（ridge）：\[\hat{\mathbf w}=(\boldsymbol\Phi^\top\boldsymbol\Phi+\lambda\mathbf I)^{-1}\boldsymbol\Phi^\top\mathbf y\]\(\lambda\) 越大越平。\(\lambda>0\) 时括号里总可逆。这里的 \(\lambda\) 是超参数，和特征值无关，用验证集挑。`,
-        bodyS: '给每个权重拴一根<b>橡皮筋</b>，另一头钉在 0。数据拉着权重往外跑，橡皮筋往回拽。\\(\\lambda\\) 是橡皮筋的硬度。<br>太软，等于没拴，曲线照样乱扭；太硬，权重全被拽到 0，曲线变成一条趴着的线。中间某处最好，下排柱子高矮适中，新数据误差落到谷底。',
+        bodyS: '给每个权重拴一根<b>橡皮筋</b>，另一头钉在 0。数据拉着权重往外跑，橡皮筋往回拽。\\(\\lambda\\) 是橡皮筋的硬度。<br>太软，等于没拴，曲线照样乱扭；太硬，权重都被拽得很小，曲线快要趴平了。中间某处最好，下排柱子高矮适中，新数据误差落到谷底。',
         one: '岭回归在 ΦᵀΦ 上加 λI，压住权重，减轻过拟合。', next: '平方误差和平方惩罚看着像拍脑袋定的，有概率上的理由吗？',
         ex: { q: R`只有一个权重：\(\hat y=wx\)，数据 \((1,2),(2,3)\)。求 \(\lambda=0\) 和 \(\lambda=3\) 的解。`, s: [R`\(\boldsymbol\Phi^\top\boldsymbol\Phi=1+4=5\)，\(\boldsymbol\Phi^\top\mathbf y=2+6=8\)`, R`\(\lambda=0\)：\(8/5=1.6\)；\(\lambda=3\)：\(8/(5+3)=1\)`], a: R`1.6 被拉小到 1` },
         note: R`实际使用时通常不惩罚截距 \(w_0\)。把惩罚换成 \(\sum|w_j|\) 叫 Lasso，会让一部分权重正好变成 0，但没有闭式解。`,

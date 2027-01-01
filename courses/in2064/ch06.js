@@ -26,7 +26,7 @@
         why: ['上一章预测数值，现在要预测类别。', '最简单的分法是一条直线：算一个分数，看正负。', '日常：体检分数过线就复查｜工业现场：流水线上按两个尺寸判合格或报废，几纳秒就能算完'],
         q: '怎么用直线把平面分成两类？',
         body: R`给每个输入算一个分数，叫<b>判别函数</b>：\[a(\mathbf x)=\mathbf w^\top\mathbf x+b\]\(a\gt0\) 判为类 1（红），\(a\lt0\) 判为类 0（蓝），\(a=0\) 就是决策边界。两个几何事实：<ul><li>\(\mathbf w\) 垂直于边界，指向类 1 那一侧，叫<b>法向量</b>；</li><li>点到边界的<b>有符号距离</b>是 \(\dfrac{\mathbf w^\top\mathbf x+b}{\|\mathbf w\|}\)。</li></ul>\(b\) 管边界的平移。把 \(\mathbf w,b\) 同乘 2，分数翻倍，边界不动。`,
-        bodyS: '地上画一条白线，再插一支箭头，箭头垂直于白线、指向红区。来一个人，看他<b>顺着箭头方向走了多远</b>：过了线就是红队，没过就是蓝队。<br>拖动箭头，白线跟着转；拖动 \\(b\\)，白线平移。金色的点旁边写着它离线多远，过线时符号翻转。',
+        bodyS: '地上画一条线，再插一支箭头，箭头垂直于这条线、指向红区。来一个人，看他<b>顺着箭头方向走了多远</b>：过了线就是红队，没过就是蓝队。<br>拖动箭头，线跟着转；拖动 \\(b\\)，线平移。金色的点旁边写着它离线多远，过线时符号翻转。',
         one: '分数的正负定类别，w 垂直于边界。', next: '怎么从数据找到这条线？直接用上一章的最小二乘行不行？',
         hard: R`边界上任取两点 \(\mathbf x_a,\mathbf x_b\)：\(\mathbf w^\top\mathbf x_a+b=0=\mathbf w^\top\mathbf x_b+b\)，相减得 \(\mathbf w^\top(\mathbf x_a-\mathbf x_b)=0\)，所以 \(\mathbf w\) 垂直于边界。任意点写成 \(\mathbf x=\mathbf x_\perp+r\frac{\mathbf w}{\|\mathbf w\|}\)，\(\mathbf x_\perp\) 是垂足，\(r\) 是有符号距离。两边左乘 \(\mathbf w^\top\) 再加 \(b\)：\(a(\mathbf x)=0+r\|\mathbf w\|\)，即 \(r=a(\mathbf x)/\|\mathbf w\|\)。`,
         ex: { q: R`\(\mathbf w=(3,4)^\top,\ b=-10\)。点 \((2,3)\) 和 \((1,1)\) 分别判成哪类？离边界多远？`, s: [R`\(\|\mathbf w\|=\sqrt{9+16}=5\)`, R`\((2,3)\)：\(6+12-10=8\gt0\)，距离 \(8/5\)`, R`\((1,1)\)：\(3+4-10=-3\lt0\)，距离 \(-3/5\)`], a: R`\((2,3)\) 是类 1，距离 1.6；\((1,1)\) 是类 0，在另一侧 0.6 处` },
@@ -48,12 +48,13 @@
         init(s) { const r = rng(8), S = [[.18, .12], [.12, .7]]; s.D = L.blobs(3, [[[-1, 0], S, 30], [[1, 0], S, 30]]); s.O = range(14, () => [1.6 + r.n(0, .3), -1 + r.n(0, .3)]); s.c = {}; },
         draw(g, s) {
           const d = s.locked ? 0 : s.d, key = fmt(d, 1), X = [...s.D.X, ...s.O.map(p => [p[0] + d, p[1] - d * .9])], y = [...s.D.y, ...s.O.map(() => 1)]; if (!s.c[key]) { const w = L.ridge(X.map(x => [...x, 1]), y.map(v => v - .5), 1e-9), a = { w: w.slice(0, 2), b: w[2] }, b = lr(X, y, 1e-3, 400); s.c[key] = { a, b, ea: Math.round(err(a, X, y) * X.length), eb: Math.round(err(b, X, y) * X.length) }; } const m = s.c[key]; s.m = m; g.grid(1); L.dots(g, X, y, { r: 5.5 }); if (s.locked) { L.hline(g, m.a.w, m.a.b, { c: 'orange', w: 4, dash: true }); return; }
-          L.hline(g, m.b.w, m.b.b, { c: 'ink', w: 4 }); L.hline(g, m.a.w, m.a.b, { c: 'orange', w: 4, dash: true }); X.forEach((x, i) => { if ((dot(m.a.w, x) + m.a.b > 0 ? 1 : 0) !== y[i]) g.circle(x[0], x[1], .2, { c: 'orange', w: 2.5 }); }); g.text(-3.2, -4.1, '橙虚线：最小二乘（橙圈 = 它分错的）', { align: 'left', c: 'orange', bold: 1 }); g.text(-3.2, -4.6, '黑实线：逻辑回归', { align: 'left', bold: 1 });
+          L.hline(g, m.b.w, m.b.b, { c: 'ink', w: 4 }); L.hline(g, m.a.w, m.a.b, { c: 'orange', w: 4, dash: true }); X.forEach((x, i) => { if ((dot(m.a.w, x) + m.a.b > 0 ? 1 : 0) !== y[i]) g.circle(x[0], x[1], .2, { c: 'orange', w: 2.5 }); }); g.text(-3.2, -4.1, '橙虚线：最小二乘（橙圈 = 它分错的）', { align: 'left', c: 'orange', bold: 1 }); g.text(-3.2, -4.6, '实线：逻辑回归', { align: 'left', bold: 1 });
         },
         info: s => s.m ? `分错的点：最小二乘 <b style="color:#e07a1f">${s.m.ea}</b> 个，逻辑回归 <b>${s.m.eb}</b> 个` : ''
       },
       {
         sec: 'B 生成式', title: 'LDA：每类一个高斯，边界自然是直线',
+        noterm: ['假设类'],
         why: ['先学会"每一类长什么样"，再判断新来的像谁，很自然。', '两类共用一个协方差时，边界正好是直线，而且有现成公式。', '日常：见过很多猫和狗，看新照片更像哪边｜工业现场：每种故障各记一团特征，新读数落在谁那边'],
         q: '先弄清每一类长什么样，能推出边界吗？',
         body: R`<b>线性判别分析</b>（LDA）：假设类 \(k\) 的数据来自 \(\mathcal N(\boldsymbol\mu_k,\boldsymbol\Sigma)\)，两类<b>共用</b>同一个 \(\boldsymbol\Sigma\)，先验 \(\pi_k=p(y=k)\)。用贝叶斯公式算两类后验之比，取对数：\[\ln\frac{p(y{=}1\mid\mathbf x)}{p(y{=}0\mid\mathbf x)}=\mathbf w^\top\mathbf x+b\]\[\mathbf w=\boldsymbol\Sigma^{-1}(\boldsymbol\mu_1-\boldsymbol\mu_0)\]\[b=-\tfrac12\boldsymbol\mu_1^\top\boldsymbol\Sigma^{-1}\boldsymbol\mu_1+\tfrac12\boldsymbol\mu_0^\top\boldsymbol\Sigma^{-1}\boldsymbol\mu_0+\ln\tfrac{\pi_1}{\pi_0}\]平方项相消，只剩一次项，所以边界是直线。训练只需算各类均值、合并的协方差和占比。`,
@@ -101,7 +102,7 @@
         why: ['分数可以是任何实数，概率只能在 0 到 1 之间。', '需要一个把整条数轴压进 (0,1) 的函数，还得和前面的推导吻合。', '日常：天气预报说"80% 会下雨"，不只说"会"｜工业现场：故障概率 55% 和 99%，处理方式完全不同'],
         q: '能不能跳过"每类长什么样"，直接学边界？',
         body: R`LDA 已经告诉我们：对数后验比是直线。记 \(p=p(y{=}1\mid\mathbf x)\)，由 \(\ln\frac p{1-p}=a\) 解出 \(p\)：\[p=\sigma(a)=\frac1{1+e^{-a}},\qquad a=\mathbf w^\top\mathbf x+b\]\(\sigma(\cdot)\) 叫 <b>sigmoid</b>（和标准差撞了字母，后面带括号的是函数）。<b>逻辑回归</b>就是直接假设这个形式，让数据来定 \(\mathbf w,b\)，不再管每类的分布。\(\sigma(0)=0.5\)，即边界；\(1-\sigma(a)=\sigma(-a)\)；\(\|\mathbf w\|\) 越大，过渡越陡。名字叫回归，做的是分类。`,
-        bodyS: '一个<b>调光旋钮</b>：往左拧到底是全暗（0），往右拧到底是全亮（1），中间一段平滑过渡。分数就是拧的角度，亮度就是概率。<br>拖动 \\(w\\)，过渡段变陡，像开关一样干脆；\\(w\\) 小，过渡平缓，犹豫的区域很宽。拖动 \\(b\\)，半亮的位置左右平移。',
+        bodyS: '一个<b>调光旋钮</b>：往左拧到底是全暗（0），往右拧到底是全亮（1），中间一段平滑过渡。分数就是拧的角度，亮度就是概率。<br>把 \\(w\\) 往大拖，过渡段变陡，像开关一样干脆；\\(w\\) 接近 0，过渡平缓，犹豫的区域很宽。拖动"边界位置"，半亮的位置左右平移。',
         one: 'σ(a) 把任意分数压成 0 到 1 的概率，a = 0 处是 0.5。', next: '有了模型，怎么给一组 w、b 打分？',
         ex: { q: R`\(a=2x-3\)。求 \(x=1,\ 1.5,\ 2\) 处的概率。`, s: [R`\(x=1\)：\(a=-1\)，\(\sigma(-1)=\frac1{1+e}=0.269\)`, R`\(x=1.5\)：\(a=0\)，\(p=0.5\)，就是决策边界`, R`\(x=2\)：\(a=1\)，\(\sigma(1)=0.731\)`], a: R`0.269、0.5、0.731。首尾相加为 1，因为 \(\sigma(-a)=1-\sigma(a)\)` },
         scene: '2d', view: V, knobs: [{ k: 'w', label: '\\(w\\)', min: -3, max: 5, step: .1, val: 1.4 }, { k: 'c', label: '边界位置 \\(-b/w\\)', min: -2, max: 2, step: .1, val: .3 }],
@@ -161,11 +162,11 @@
         sec: 'D 多类', title: 'softmax：把一排分数变成一排概率',
         q: '类别不止两个时，sigmoid 换成什么？',
         body: R`\(K\) 个类各有一组权重，各算一个分数 \(a_k=\mathbf w_k^\top\mathbf x+b_k\)，再用 <b>softmax</b> 变成概率：\[p_k=\frac{e^{a_k}}{\sum_{j=1}^Ke^{a_j}}\]先取指数保证为正，再除以总和保证加起来是 1。损失仍是 \(-\ln p_{\text{正确类}}\)，梯度仍是"预测减真实"：\[\frac{\partial E}{\partial a_k}=p_k-y_k\]\(y_k\) 在正确类处为 1，其余为 0（one-hot 编码）。两类的交界处 \(a_j=a_k\)，还是直线。所有分数同加一个常数，概率不变。`,
-        bodyS: '三个候选人各得一个评分，评分先"放大差距"（取指数），再<b>按比例切一块饼</b>。分数最高的拿走大头，但别人也能分到一点。<br>拖动白点：走到蓝区深处，蓝色几乎独占整张饼；走到三区交界，三块差不多大。只看谁最大，就是最终判断。',
+        bodyS: '三个候选人各得一个评分，评分先"放大差距"（取指数），再<b>按比例切一块饼</b>。分数最高的拿走大头，但别人也能分到一点。<br>拖动"新点"：走到蓝区深处，蓝色几乎独占整张饼；走到三区交界，三块差不多大。只看谁最大，就是最终判断。',
         one: 'softmax：取指数，再除以总和。', next: '手里有这么多线性分类器，到底选哪个？',
         ex: { q: R`分数 \(\mathbf a=(2,1,0)\)，正确类是第 2 类。求概率、损失和 \(\partial E/\partial\mathbf a\)。`, s: [R`\(e^2=7.389,\ e^1=2.718,\ e^0=1\)，和为 11.107`, R`\(\mathbf p=(0.665,\ 0.245,\ 0.090)\)`, R`损失 \(-\ln0.245=1.408\)`, R`\(\mathbf p-\mathbf y=(0.665,\ 0.245-1,\ 0.090)\)`], a: R`损失 1.408，梯度 \((0.665,-0.755,0.090)\)，三个数加起来为 0` },
         mis: '把 softmax 当成 K 个独立的 sigmoid。softmax 的概率之和必为 1，类别互斥；如果一张图可以同时有多个标签，才用多个 sigmoid。',
-        drag: '拖动白点', scene: '2d', view: V, init(s) { s.p = [.25, .1]; s.G = L.grid((x, y) => { const a = lg3([x, y]); return a.indexOf(Math.max(...a)); }, BX, BY, 60); },
+        drag: '拖动"新点"', scene: '2d', view: V, init(s) { s.p = [.25, .1]; s.G = L.grid((x, y) => { const a = lg3([x, y]); return a.indexOf(Math.max(...a)); }, BX, BY, 60); },
         draw(g, s) {
           const p = g.panel(0, 0, .62, 1, { title: '真训练出来的三类边界', x: BX, y: BY, free: true }); L.che(p, s.G, 3); L.dots(p, T3.X, T3.y, { r: 5.5 }); const a = lg3(s.p), q = softmax(a); p.handle('p', s.p, { c: 'ink', label: '新点' }); s.r = { a, q };
           const b = g.panel(.65, 0, 1, .48, { title: '分数 a', x: [0, 3], y: [-9, 9] }); b.line(0, 0, 3, 0, { c: 'mut', w: 1.2 }); a.forEach((v, k) => { const h = clamp(v, -8, 8); b.rect(k + .2, Math.min(0, h), .6, Math.abs(h), { fill: L.CC[k], fa: .8, c: null, r: 2 }); b.text(k + .5, h, fmt(v, 1), { bold: 1, dy: h >= 0 ? -11 : 12 }); }); const c = g.panel(.65, .52, 1, 1, { title: 'softmax 后的概率', x: [0, 3], y: [0, 1.15] }); c.line(0, 0, 3, 0, { c: 'mut', w: 1.2 }); q.forEach((v, k) => { c.rect(k + .2, 0, .6, Math.max(.004, v), { fill: L.CC[k], fa: .8, c: null, r: 2 }); c.text(k + .5, v, fmt(v, 3), { bold: 1, dy: -11 }); });

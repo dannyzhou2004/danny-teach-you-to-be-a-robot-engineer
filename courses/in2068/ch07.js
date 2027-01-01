@@ -192,7 +192,7 @@
         why: ['两个任务各自查过没问题，放在一起呢？', '上线前要想清楚这一点。', '日常：两个安排放在同一时间｜工业现场：给轨迹加姿态约束'],
         q: '两个任务合起来还会有新的奇异吗？',
         body: '低层任务实际能用的是 \\(\\mathbf J_2\\mathbf N_1\\)。即使 \\(\\mathbf J_1,\\mathbf J_2\\) 各自满秩，它们的行也可能"重合"，使 \\(\\mathbf J_2\\mathbf N_1=\\mathbf 0\\)，这叫<b>算法奇异</b>。三连杆里任务 2 的 \\(\\mathbf J_2=[1,1,1]\\)。当前三个关节轴心共线时，它落进 \\(\\mathbf J_1\\) 的行里。拖关节 2。',
-        bodyS: '本来还有一点余地，偏偏这个姿势下，第二件事想要的动作正好被第一件事占着。',
+        bodyS: '本来还有一点余地，偏偏这个姿势下，第二件事想要的动作正好被第一件事占着。越靠近这个姿势，办同样一点事，关节就得转得越猛。',
         hard: '\\(\\mathbf J_2\\mathbf N_1\\) 的长度趋于零时，\\((\\mathbf J_2\\mathbf N_1)^{+}\\) 按它的倒数放大。实际控制里对 \\(\\mathbf A_k\\) 用阻尼伪逆。',
         one: '算法奇异：J₂N₁ 掉秩，单看任务看不出。', next: '有没有别的写法让第二层更清楚？',
         ex: { q: '\\(\\mathbf J_1=[1,1]\\)，\\(\\mathbf J_2=[2,2]\\)。\\(\\mathbf J_2\\mathbf N_1\\)？', s: ['\\(\\mathbf N_1=\\tfrac12\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}\\)', '\\([2,2]\\mathbf N_1=[0,0]\\)'], a: '零向量：任务 2 完全使不上劲' },
@@ -202,7 +202,7 @@
           const q = s.locked ? algQ(30) : algQ(s.q2); base(g); arm(g, L3, q); const P = L.pts(L3, q);
           if (s.locked) { g.text(.3, .8, '手位置 + 手朝向', { bold: 1, fs: 18 }); return; }
           const w = nrm(algRow(s.q2)); g.line(...P[0], ...P[2], { c: 'gold', w: 2, dash: true });
-          g.text(.3, .83, w < 1e-6 ? '朝向任务使不上劲' : `放大倍数 1 / |J₂N₁| = ${n2(1 / w, 1)}`, { bold: 1, fs: 18 });
+          g.text(.3, .83, w < 1e-6 ? '朝向任务使不上劲' : `关节速度放大倍数 1 / |J₂N₁| = ${n2(1 / w, 1)}`, { bold: 1, fs: 18 });
         },
         info: s => s.locked ? '' : `|J₂N₁| = <b>${n2(nrm(algRow(s.q2)), 3)}</b>（0 表示算法奇异）`
       },
@@ -290,7 +290,7 @@
           g.path(ell(A).map(p => add(O, scale(p, k))), { c: 'purple', w: 3 }); g.path(ell(B).map(p => add(O, scale(p, k))), { c: 'gold', w: 3 }); g.dot(...O, { r: 4, c: 'red' });
           g.text(.5, 1.2, `整体 ${n2(eig2(A).l[0])}～${n2(eig2(A).l[1])} kg　小手单独 ${n2(eig2(B).l[0])}～${n2(eig2(B).l[1])} kg`, { bold: 1, fs: 15 }); g.text(1.05, -.15, '手尖速度椭圆\n紫：整体　金：小手单独', { c: 'mut', fs: 13 });
         },
-        info: s => { const q = D([30, s.a, -60, s.b]), e = eig2(sub(microOnly(q), combined(q))); return `"小手的矩阵减整体的矩阵"两个特征值 <b>${n2(Math.max(0, e.l[0]), 3)}</b>、${n2(e.l[1], 3)}：都不小于零`; }
+        info: s => { const q = D([30, s.a, -60, s.b]), e = eig2(sub(microOnly(q), combined(q))); return `"小手的矩阵减整体的矩阵"两个特征值 <b>${n2(Math.max(0, e.l[0]), 3)}</b>、${n2(e.l[1], 3)}：都不小于零，就是说哪个手速方向上都有 \\(\\mathbf v^\\top\\boldsymbol\\Lambda_{全}\\mathbf v\\le\\mathbf v^\\top\\boldsymbol\\Lambda_{小}\\mathbf v\\)`; }
       },
       {
         sec: 'D 大带小', title: '小手追，大臂跟',

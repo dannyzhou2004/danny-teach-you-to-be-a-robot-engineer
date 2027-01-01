@@ -34,7 +34,7 @@
         sec: 'A 为什么', title: '拍一个尺寸已知的东西',
         q: '不拆镜头，怎么从照片里反推镜头参数？',
         body: $`准备一个<b>标定物</b>：上面每个标记点的三维坐标 \(\mathbf X_i\) 都事先量好，把它自己当作世界坐标系。拍一张照片，读出每个标记点的像素 \(\mathbf x'_i\)。于是有许多对已知的"输入 → 输出"：\[\lambda_i\,\mathbf x'_i=\Pi\,\mathbf X_i,\qquad i=1,\dots,n\]\(\Pi\) 是未知的 3×4 矩阵。前几章是"已知相机求像"，现在反过来：<b>已知点和像，求相机</b>。先解出 \(\Pi\)，再从里面拆出 \(\mathbf K,\mathbf R,\mathbf T\)。`,
-        bodyS: '想知道一台陌生的秤准不准，就放几个<b>重量已知的砝码</b>上去，看它读多少。<br>标定架就是砝码：每个黑点的真实位置都量过；照片就是读数。把"真实"和"读数"一对照，秤（相机）的脾气就摸清了。',
+        bodyS: '想知道一台陌生的秤准不准，就放几个<b>重量已知的砝码</b>上去，看它读多少。<br>标定架就是砝码：每个标记点的真实位置都量过；照片就是读数。把"真实"和"读数"一对照，秤（相机）的脾气就摸清了。',
         one: '用已知的三维点和它们的像素，反求投影矩阵。', next: '一对点能给几条方程？总共要几个点？',
         scene: '3d', cam: { target: [1.5, 1.4, .8], r: 6.6, th: -.35, ph: .42 },
         build(w, s) { if (w.S.W < 760) { const c = { target: [1.5, 1.4, .8], r: 6.6, th: -.35, ph: .42 }; w.view(Object.assign({}, c, { r: c.r * 1.3 }), true); } w.ground({ size: 8, step: .5 }); w.poly([[0, 0, 0], [0, 1.7, 0], [0, 1.7, 1.8], [0, 0, 1.8]], { c: 'white', op: .55 }); w.poly([[0, 0, 0], [1.7, 0, 0], [1.7, 0, 1.8], [0, 0, 1.8]], { c: 'white', op: .55 }); w.points(RIG, { r: .045, c: 'pink' }); w.frame(I(4), .5, { label: '世界坐标系' }); w.camera3(CAM, { d: .9, w: .9, h: .68, label: '待标定的相机' }); s.x = RIG.map(p => L.on(CAM, L.proj(CAM, p), .9)); s.im = w.points([s.x[0]], { r: .016, c: 'red', max: RIG.length }); s.ray = w.line([RIG[0], s.x[0]], { c: 'yellow', r: .008 }); w.label('r', '标定架：点的位置已量好', [.6, .6, 1.95], 'dark'); },
@@ -52,7 +52,7 @@
         ex: { q: $`\(\mathbf X=(1,2,3)\)，像素 (520, 440)。写出它的两行。`, s: [$`\(\mathbf X\) 的齐次写法 (1, 2, 3, 1)`, $`第 1 行：\((1,2,3,1,\ 0,0,0,0,\ -520,-1040,-1560,-520)\)`, $`第 2 行：\((0,0,0,0,\ 1,2,3,1,\ -440,-880,-1320,-440)\)`], a: '两行 12 列，未知数是 Π 的 12 个元素（按行排）' },
         scene: '2d', view: { x: [0, 10], y: [0, 7.8] },
         knobs: [{ k: 'n', label: '点的个数 n', min: 1, max: 8, step: 1, val: 3 }],
-        init(s) { const id = [0, 5, 10, 18, 23, 29, 3, 26]; s.X = id.map(i => RIG[i]); s.u = s.X.map(p => pix(P0, p)); s.N = L.nrmT(s.u); s.M = rows(s.X, s.u.map(p => L.dh(mul(s.N, L.h(p))))); },
+        init(s) { const id = [0, 5, 6, 18, 23, 29, 3, 26]; s.X = id.map(i => RIG[i]); s.u = s.X.map(p => pix(P0, p)); s.N = L.nrmT(s.u); s.M = rows(s.X, s.u.map(p => L.dh(mul(s.N, L.h(p))))); },
         draw(g, s) { const n = Math.round(s.n), M = s.M.slice(0, 2 * n), rh = .36, top = 6.9; g.heat(M, { x: [.7, 7.9], y: [top - rh * 2 * n, top], cm: 'div', lo: -1.8, hi: 1.8 }); range(17, i => i <= 2 * n && g.line(.7, top - rh * i, 7.9, top - rh * i, { c: 'line', w: i % 2 ? .5 : 2 })); range(4, i => g.line(.7 + 2.4 * i, top, .7 + 2.4 * i, top - rh * 2 * n, { c: 'ink', w: 1.5 })); ['π₁ 的 4 个数', 'π₂ 的 4 个数', 'π₃ 的 4 个数'].forEach((x, i) => g.text(1.9 + 2.4 * i, top, x, { bold: 1, dy: -13, fs: 13 })); range(n, i => g.text(.6, top - rh * (2 * i + 1), '点' + (i + 1), { align: 'right', fs: 12, c: 'mut' })); s.r = LA.rank(M, 1e-7); g.text(8.95, top - .8, '方程\n' + 2 * n, { bold: 1, fs: 20 }); g.text(8.95, top - 2.3, '秩\n' + s.r, { bold: 1, fs: 20, c: s.r >= 11 ? 'green' : 'red' }); g.text(8.95, top - 3.8, '需要\n11', { bold: 1, fs: 20, c: 'mut' }); },
         info: s => `\\(\\mathbf M\\) 是 ${2 * Math.round(s.n)} × 12，秩 ${s.r}　${s.r >= 11 ? '<span class="ok">核是 1 维：Π 唯一（差一个倍数）</span>' : `<span class="no">核有 ${12 - s.r} 维：Π 还不唯一</span>`}`
       },

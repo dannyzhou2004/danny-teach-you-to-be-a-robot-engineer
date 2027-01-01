@@ -173,7 +173,7 @@
         draw(g, s) {
           const F = [['代码提交号', 'a1b2c3', 12, '那几周的 12 次提交'], ['配置文件', 'r1.yaml @ a1b2c3', 5, '改过 5 版'], ['环境', 'my_robot:0.4', 3, '3 个镜像'], ['数据 / 地图', 'corridor_v3', 4, '4 版地图'], ['随机种子', '7', 10, '通常用 1 到 10']]; let N = 1;
           F.forEach(([n, v, k, why], i) => { const y = 7.35 - i * 1.02 - .45, off = s.o[i]; if (off) N *= k; g.rect(.3, y - .42, 9.4, .86, { fill: off ? 'red' : 'panel', fa: off ? .1 : 1, c: off ? 'red' : 'green', w: off ? 2.5 : 1.5, r: 10 }); g.text(.6, y, n, { align: 'left', bold: 1, fs: 15, bg: false }); g.text(3.4, y, off ? '？ 没记' : v, { align: 'left', mono: 1, fs: 15, c: off ? 'red' : 'green', bg: false }); g.text(9.4, y, off ? `× ${k}（${why}）` : '已记录', { align: 'right', fs: 13.5, c: off ? 'red' : 'mut', bg: false, bold: off }); });
-          g.text(5, 1.55, N === 1 ? '可以直接重放' : `要试 ${N} 种组合`, { bold: 1, fs: 26, c: N === 1 ? 'green' : 'red' }); g.text(5, .75, N > 1 ? `每次 10 分钟，共 ${fmt(N / 6, 0)} 小时` : 'run_042.json：由程序自动写入', { fs: 14, c: 'mut' });
+          g.text(5, 1.55, N === 1 ? '可以直接重放' : `要试 ${N} 种组合`, { bold: 1, fs: 26, c: N === 1 ? 'green' : 'red' }); g.text(5, .75, N > 1 ? `每次 10 分钟，共 ${N < 6 ? N * 10 + ' 分钟' : fmt(N / 6, N % 6 ? 1 : 0) + ' 小时'}` : 'run_042.json：由程序自动写入', { fs: 14, c: 'mut' });
         }
       }
     ],

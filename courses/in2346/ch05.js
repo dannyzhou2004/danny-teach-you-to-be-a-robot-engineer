@@ -165,20 +165,20 @@
         sec: 'B 动量', title: '给更新加惯性',
         why: ['来回折返的分量正负相消，一直同向的分量应当累积。', '动量几乎不增加计算，用得非常广。', '日常：推秋千每次顺势加一把｜工业现场：低通滤波保留趋势、压掉抖动'],
         q: '动量更新怎么算？',
-        body: '<b>动量</b>（momentum）多存一个量 \\(v\\)（速度）：\\[v\\leftarrow\\beta v+\\nabla E,\\qquad w\\leftarrow w-\\eta v\\]\\(\\nabla E\\) 读作"E 的梯度"，\\(\\beta\\) 常取 0.9。梯度一直朝一个方向时，\\(v\\) 越攒越大，最多放大到 \\(1/(1-\\beta)\\) 倍；来回变号的部分互相抵消。切换 \\(\\beta\\) 比较。',
-        bodyS: '像一个有分量的球：下坡越滚越快；左右乱推的力互相抵掉，球不怎么晃。\\(\\beta\\) 就是"记得多少刚才的速度"。',
+        body: '<b>动量</b>（momentum）多存一个量 \\(v\\)（速度）：\\[v\\leftarrow\\beta v+\\nabla E,\\qquad w\\leftarrow w-\\eta v\\]\\(\\nabla E\\) 读作"E 的梯度"，\\(\\beta\\) 常取 0.9（学习率要配着调小）。梯度一直朝一个方向时，\\(v\\) 越攒越大，最多放大到 \\(1/(1-\\beta)\\) 倍；来回变号的部分互相抵消。图里学习率取得偏大，\\(\\beta=0\\) 时左右来回跳。切换 \\(\\beta\\) 比较。',
+        bodyS: '像一个有分量的球：一直朝一边的下坡越滚越快，一左一右的推力抵掉一部分。\\(\\beta\\) 是"记得多少刚才的速度"：0 时球在两壁间来回跳，0.5 时很快稳下来；0.9 记得太多，球收不住，照样大幅摆动。',
         one: '动量：速度是梯度的指数累积。', next: '球冲得快了容易过头，能不能先往前看一眼？',
         ex: { q: '一个权重，两步梯度都是 4，\\(\\beta=0.9,\\ \\eta=0.1\\)，\\(v\\) 从 0 开始。两步各挪多少？', s: ['第一步：\\(v=4\\)，挪 \\(-0.4\\)', '第二步：\\(v=0.9\\times4+4=7.6\\)，挪 \\(-0.76\\)'], a: '−0.4 和 −0.76' },
         scene: '2d', view: VIEW,
-        knobs: [{ type: 'chips', k: 'beta', label: 'β', opts: [[0, '0'], [.5, '0.5'], [.9, '0.9']], val: .9 }],
-        draw(g, s, t) { const P = valley(g); trail(P, descend('sgd', .02, s.beta, 40), 'orange', Math.min(40, Math.floor(t * 10))); },
-        info: s => `学习率 0.02，40 步后损失 <b>${fmt(loss(descend('sgd', .02, s.beta, 40)[40]), 3)}</b>`
+        knobs: [{ type: 'chips', k: 'beta', label: 'β', opts: [[0, '0'], [.5, '0.5'], [.9, '0.9']], val: .5 }],
+        draw(g, s, t) { const P = valley(g); trail(P, descend('sgd', .095, s.beta, 40), 'orange', Math.min(40, Math.floor(t * 10))); },
+        info: s => `学习率 0.095，40 步后损失 <b>${fmt(loss(descend('sgd', .095, s.beta, 40)[40]), 3)}</b>`
       },
       {
         sec: 'B 动量', title: '先看一步再算梯度',
         why: ['动量会带着球冲过谷底。', '在"即将到达的位置"算梯度，可以提早刹车。', '日常：骑车看前方路面，不只看车轮下｜工业现场：前馈控制提前补偿'],
         q: 'Nesterov 动量和普通动量差在哪？',
-        body: '<b>Nesterov 动量</b>只改一处：梯度不在当前位置算，而在按惯性先走到的位置算。\\[v\\leftarrow\\beta v+\\nabla E(w-\\eta\\beta v),\\quad w\\leftarrow w-\\eta v\\]快冲过头时，前方的梯度已经反向，刹车更早。下图橙色是普通动量，绿色是 Nesterov。PyTorch 的 <code>SGD(..., momentum=0.9, nesterov=True)</code> 用的是一个等价改写的形式。',
+        body: '<b>Nesterov 动量</b>只改一处：梯度不在当前位置算，而在按惯性先走到的位置算。\\[v\\leftarrow\\beta v+\\nabla E(w-\\eta\\beta v),\\quad w\\leftarrow w-\\eta v\\]快冲过头时，前方的梯度已经反向，刹车更早。图里橙色是普通动量，绿色是 Nesterov。PyTorch 的 <code>SGD(..., momentum=0.9, nesterov=True)</code> 用的是一个等价改写的形式。',
         bodyS: '开车时盯着前面十几米：看到要拐弯就先松油门，而不是到了弯心才反应。',
         one: 'Nesterov：在惯性落点处取梯度，提早修正。', next: '动量解决方向问题；陡缓差异还能怎样直接处理？',
         note: 'PyTorch 文档写明它的 Nesterov 公式依据 Sutskever 等人 2013 年的论文，写法和上式不完全相同。本课没有运行这段代码。',
@@ -220,7 +220,7 @@
         body: '<b>Adam</b> 记两个滑动平均：\\[m\\leftarrow\\beta_1m+(1-\\beta_1)g,\\quad v\\leftarrow\\beta_2v+(1-\\beta_2)g^2\\]两者从 0 开始，头几步明显偏小，所以除回去（\\(t\\) 是步数）：\\[\\hat m=\\frac{m}{1-\\beta_1^t},\\ \\hat v=\\frac{v}{1-\\beta_2^t},\\ w\\leftarrow w-\\eta\\frac{\\hat m}{\\sqrt{\\hat v}+\\varepsilon}\\]默认 \\(\\beta_1=0.9,\\ \\beta_2=0.999\\)。切换 \\(g\\) 看第一步每个量。',
         bodyS: '记账本从空白开始：第一天的"近期平均"被一大片空白拉低了。修正就是只按实际记过的天数来平均。',
         one: 'Adam 第一步的大小约等于学习率。', next: '想让权重别长太大，衰减该加在哪里？',
-        hard: '不做修正时，第一步是 \\(\\eta\\cdot0.1g/\\sqrt{0.001g^2}\\approx3.16\\eta\\)：分子、分母偏小的程度不同，步长反而偏大。',
+        hard: '不做修正时，第一步是 \\(\\eta\\cdot0.1g/\\sqrt{0.001g^2}\\approx3.16\\eta\\)：分母里的 \\(\\sqrt v\\) 缩得比分子 \\(m\\) 更多（约 0.032 倍对 0.1 倍），步长反而偏大。',
         ex: { q: '\\(g=4,\\ \\eta=0.001,\\ t=1\\)。求 \\(\\hat m,\\hat v\\) 和更新量。', s: ['\\(m=0.4,\\ v=0.016\\)', '\\(\\hat m=0.4/0.1=4,\\ \\hat v=0.016/0.001=16\\)', '\\(0.001\\times4/\\sqrt{16}\\)'], a: '约 0.001' },
         scene: '2d', view: VIEW,
         knobs: [{ type: 'chips', k: 'gr', label: '第一步的梯度 g', opts: [[200, '200'], [4, '4'], [.02, '0.02']], val: 4 }],
@@ -234,13 +234,13 @@
             g.text(9.9, y, hide ? '？' : String(+val.toPrecision(3)), { bold: 1, fs: 16, bg: false, c: i === 4 ? 'gold' : 'ink' });
           });
         },
-        info: s => s.locked ? '' : `不做修正的话，第一步会是 ${String(+first(s.gr).raw.toPrecision(3))}（约 3.16 倍学习率）`
+        info: s => s.locked ? '' : `不做修正的话，第一步会是 ${String(+first(s.gr).raw.toPrecision(3))}（约 3.16 倍学习率：分母 √v 比分子 m 缩得更多）`
       },
       {
         sec: 'C 自适应', title: '权重衰减放哪里',
         why: ['让权重不要无故变大，是常用的防过拟合手段。', 'Adam 里加法的位置不同，效果很不一样。', '日常：每人按比例缴会费，和按发言音量打折缴不一样｜工业现场：补偿项应放在归一化之前还是之后'],
         q: 'AdamW 改了什么？',
-        body: '<b>权重衰减</b>（weight decay）：每步把权重往 0 缩一点。老办法是把 \\(\\lambda w\\) 加进梯度，它会跟着被 \\(\\sqrt{\\hat v}\\) 除，各参数缩得不一样。<b>AdamW</b> 把它拿出来单独做：\\[w\\leftarrow w-\\eta\\lambda w,\\ \\text{再做 Adam 步}\\]下图两个权重都从 1 出发：蓝色常收到带噪声的数据梯度，橙色收不到。<br><code>opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)<br>opt.zero_grad(); loss.backward(); opt.step()</code>',
+        body: '<b>权重衰减</b>（weight decay）：每步把权重往 0 缩一点。老办法是把 \\(\\lambda w\\) 加进梯度，它会跟着被 \\(\\sqrt{\\hat v}\\) 除，各参数缩得不一样。<b>AdamW</b> 把它拿出来单独做：\\[w\\leftarrow w-\\eta\\lambda w,\\ \\text{再做 Adam 步}\\]图里两个权重都从 1 出发：蓝色常收到带噪声的数据梯度，橙色收不到。<br><code>opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)<br>opt.zero_grad(); loss.backward(); opt.step()</code>',
         bodyS: '想让大家都慢慢"减重"。老办法把减重掺进了各人的运动计划里，结果有人瘦得快有人几乎不瘦；新办法单独规定：人人按同一比例。',
         one: 'AdamW：权重衰减和梯度缩放分开做。', next: '梯度只说坡度。用上"弯曲程度"会不会更好？',
         note: 'AdamW 的更新顺序和 PyTorch 官方文档的算法框一致；本课没有运行这段代码。画面是本页自己算的 100 步。',

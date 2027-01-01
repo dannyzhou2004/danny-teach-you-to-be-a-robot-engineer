@@ -65,7 +65,7 @@
           g.box(8, 10.8, 8, 1.6, '主干 + RPN → 候选', { fill: 'blue', fa: .25, c: 'blue' }); g.arrow(8, 10, 8, 8.9, { c: 'mut', w: 2 }); g.box(8, 8, 8, 1.6, '区域特征（RoIAlign）', { fill: 'gold', fa: .25, c: 'gold' });
           [['类别', 3], ['框修正', 8], ['m×m 掩码', 13]].forEach(([n, x], k) => { g.arrow(8, 7.2, x, 5.1, { c: k === +s.m ? 'yellow' : 'mut', w: k === +s.m ? 4 : 2 }); g.box(x, 4.2, 4.4, 1.8, n, { fill: 'purple', fa: k === +s.m ? .55 : .15, c: k === +s.m ? 'yellow' : 'purple', w: k === +s.m ? 4 : 1.5 }); });
         },
-        info: s => ['每个候选一组类别分数', '每个候选 4 个修正量', '每个候选 K 张 m×m'][s.m]
+        info: s => ['每个候选一组类别分数', '每个候选 4 个修正量', '每个候选 K 张 m×m（K = 类别数，每类一张）'][s.m]
       },
       {
         sec: 'A 个体', title: '掩码头为什么每类一张',
@@ -161,7 +161,7 @@
           g.arrow(6.3, 7, 7.3, 7, { c: 'mut', w: 3 }); g.text(11.7, 10.6, '放大到 16×16 后过门槛', { bold: 1 });
           let n = 0; range(16, j => range(16, i => { const on = at((i + .5) / 4 - .5, (j + .5) / 4 - .5) > s.th; if (on) n++; g.rect(7.8 + i * .49, 9.8 - (j + 1) * .49, .47, .47, { fill: on ? 'green' : 'panel', fa: on ? .9 : 1, c: 'line', w: .5, r: 0 }); })); s.n = n;
         },
-        info: s => s.n == null ? '' : `涂黑 <b>${s.n}</b> / 256 个像素`
+        info: s => s.n == null ? '' : `记为 1 的像素 <b>${s.n}</b> / 256`
       },
       {
         sec: 'C 打分', title: '框 IoU 和掩码 IoU',

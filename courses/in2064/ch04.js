@@ -70,7 +70,7 @@
         draw(g, s, t) {
           const S = S2({ s1: 1.4, s2: 1, rho: s.rho }), e = eigSym(S), th = LA.rad(s.a), v = [Math.cos(th), Math.sin(th)], w = mul(S, v), c = Math.abs(dot(v, w)) / LA.norm(w); s.r = { e, c, k: dot(v, w) }; g.grid(1); [0, 1].forEach(i => { const u = [e.V[0][i], e.V[1][i]], q = Math.sqrt(e.w[i]); g.line(-u[0] * 3.4, -u[1] * 3.4, u[0] * 3.4, u[1] * 3.4, { c: 'line', dash: true }); if (c > .9995) g.line(0, 0, u[0] * q, u[1] * q, { c: 'purple', w: 5, a: .8 }); }); g.cov([0, 0], S, 1, { c: 'purple', w: 3.5, fill: 'purple', fa: .07 }); g.arrow(0, 0, w[0], w[1], { c: 'red', w: 5, label: 'Σv' }); g.arrow(0, 0, v[0], v[1], { c: 'blue', w: 4, label: 'v' }); g.text(0, -2.95, c > .9995 ? '同方向了：这就是一个特征向量' : '两个箭头不在一条线上', { bold: 1, fs: 17, c: c > .9995 ? 'green' : 'mut' });
         },
-        info: s => { if (!s.r) return ''; const e = s.r.e, a = i => { const d = LA.deg(Math.atan2(e.V[1][i], e.V[0][i])); return fmt((d + 360) % 180, 0); }; return `两箭头夹角 <b>${fmt(LA.deg(Math.acos(clamp(s.r.c, 0, 1))), 1)}°</b><br>特征值 ${fmt(e.w[0])}（方向 ${a(0)}°）和 ${fmt(e.w[1])}（方向 ${a(1)}°），半轴 ${fmt(Math.sqrt(e.w[0]))}、${fmt(Math.sqrt(e.w[1]))}`; }
+        info: s => { if (!s.r) return ''; const e = s.r.e, a = i => { const d = LA.deg(Math.atan2(e.V[1][i], e.V[0][i])); return fmt((d + 360) % 180, 0); }; return `\\(\\boldsymbol\\Sigma=${LA.tex(S2({ s1: 1.4, s2: 1, rho: s.rho }))}\\)<br>两箭头夹角 <b>${fmt(LA.deg(Math.acos(clamp(s.r.c, 0, 1))), 1)}°</b><br>特征值 ${fmt(e.w[0])}（方向 ${a(0)}°）和 ${fmt(e.w[1])}（方向 ${a(1)}°），半轴 ${fmt(Math.sqrt(e.w[0]))}、${fmt(Math.sqrt(e.w[1]))}`; }
       },
       {
         sec: 'B 变换', title: '高斯经过线性变换还是高斯',
@@ -93,7 +93,7 @@
         body: R`按求和规则，把 \(x_2\) 积分掉：\(p(x_1)=\int p(x_1,x_2)\,dx_2\)。对高斯不用真的积分，结果直接从 \(\boldsymbol\mu,\boldsymbol\Sigma\) 里<b>抄出对应的格子</b>：\[p(x_1)=\mathcal N(x_1\mid\mu_1,\ \Sigma_{11})\]维数更高也一样：想留哪几个变量，就保留均值里对应的数、协方差矩阵里对应的行和列，其余划掉。画面里，每个点垂直落到横轴上，堆出来的直方图就是边缘分布。`,
         bodyS: '全班的身高体重画成一团点。只想看身高？把每个点<b>垂直拍到横轴上</b>，堆成一排小柱子就行，体重是多少已经不重要。<br>点云怎么倾斜，拍下去的那排柱子都一样宽。拖动 \\(\\rho\\)，上面的点云歪来歪去，下面的柱子几乎不动。',
         one: '高斯的边缘：抄出对应的均值和协方差格子。', next: '如果 x₁ 的值已经知道了，对 x₂ 的判断会怎样？',
-        ex: { q: R`\(\boldsymbol\mu=(1,2,3)^\top\)，\(\boldsymbol\Sigma=\begin{bmatrix}4&1&0\\1&2&1\\0&1&5\end{bmatrix}\)。求 \((x_1,x_3)\) 的分布。`, s: ['保留第 1、3 个分量，划掉第 2 行第 2 列'], a: R`\(\mathcal N\left(\begin{bmatrix}1\\3\end{bmatrix},\begin{bmatrix}4&0\\0&5\end{bmatrix}\right)\)，两者独立` },
+        ex: { q: R`\(\boldsymbol\mu=(1,2,3)^\top\)，\(\boldsymbol\Sigma=\begin{bmatrix}4&1&0\\1&2&1\\0&1&5\end{bmatrix}\)。求 \((x_1,x_3)\) 的分布。`, s: ['保留第 1、3 个分量，划掉第 2 行第 2 列'], a: R`\(\mathcal N\left(\begin{bmatrix}1\\3\end{bmatrix},\begin{bmatrix}4&0\\0&5\end{bmatrix}\right)\)；因为是联合高斯，协方差为 0，所以两者独立` },
         scene: '2d', view: V, knobs: [RHO],
         draw(g, s, t) {
           const S = S2({ s1: 1.2, s2: 1, rho: s.locked ? 0 : s.rho }), C = chol(S), p = g.panel(0, 0, 1, .64, { x: [-4, 4], y: [-3, 3], free: true }), q = L.P(g, [0, .66, 1, 1], { title: '只看 x₁：柱子是样本，红线是 N(μ₁, Σ₁₁)', x: [-4, 4], y: [0, .46], xt: [-4, -2, 0, 2, 4], xl: 'x₁', pad: { l: 8, r: 8 } }), k = seg(t, .6, 2.2), h = Array(32).fill(0), P = Z.map(z => mul(C, z)); P.forEach(v => { const i = Math.floor((v[0] + 4) / .25); if (i >= 0 && i < 32) h[i]++; });
@@ -156,7 +156,7 @@
         why: ['机器人很少只靠一个传感器。', '两个高斯密度相乘，仍然是高斯的形状，有现成公式可算。', '日常：两个目击者各说一个大概位置，要合成一个判断｜工业现场：摄像头和激光雷达各报一个位置，要合成一个'],
         q: '两个来源各给一个高斯，怎么合成一个？',
         body: R`先验 \(\mathcal N(\boldsymbol\mu_1,\boldsymbol\Sigma_1)\)，另一个独立来源给出 \(\mathcal N(\boldsymbol\mu_2,\boldsymbol\Sigma_2)\)。按贝叶斯公式，后验正比于两者之积，精度矩阵（协方差的逆）相加：\[\boldsymbol\Sigma^{-1}=\boldsymbol\Sigma_1^{-1}+\boldsymbol\Sigma_2^{-1}\]\[\boldsymbol\mu=\boldsymbol\Sigma\left(\boldsymbol\Sigma_1^{-1}\boldsymbol\mu_1+\boldsymbol\Sigma_2^{-1}\boldsymbol\mu_2\right)\]这就是第 3 章"两股力量拔河"的多维版，也是卡尔曼滤波更新一步的核心。`,
-        bodyS: '甲说："东西准确在这条横线附近，左右不好说。"乙说："左右我很确定，前后不好说。"把两人的话<b>叠起来</b>，重合的那一小块就是答案。<br>蓝椭圆和绿椭圆是两个人的说法，红椭圆是合并后的结论。拖动两个中心、转动绿椭圆，看红椭圆落在哪里、有多小。',
+        bodyS: '甲说："东西准确在这条横线附近，左右不好说。"乙说："左右我很确定，前后不好说。"把两人的话<b>叠起来</b>看，答案落在两人都觉得较可能的地方；谁在某个方向上更有把握，那个方向就更听谁的。<br>蓝椭圆和绿椭圆是两个人的说法，红椭圆是合并后的结论。拖动两个中心、转动绿椭圆，看红椭圆落在哪里、有多小。',
         one: '融合：精度相加，均值按精度加权，椭圆只会更小。', next: '高斯备齐了。下一章用它给"拟合一条直线"找到概率上的解释。',
         ex: { q: R`\(\mathcal N\left(\begin{bmatrix}0\\0\end{bmatrix},\begin{bmatrix}4&0\\0&1\end{bmatrix}\right)\) 和 \(\mathcal N\left(\begin{bmatrix}2\\2\end{bmatrix},\begin{bmatrix}1&0\\0&4\end{bmatrix}\right)\) 融合。`, s: [R`对角矩阵，逐维算。第 1 维精度 \(0.25+1=1.25\)，方差 0.8；第 2 维 \(1+0.25=1.25\)，方差 0.8`, R`第 1 维均值：\(0.8(0.25\times0+1\times2)=1.6\)`, R`第 2 维均值：\(0.8(1\times0+0.25\times2)=0.4\)`], a: R`\(\mathcal N\left((1.6,\ 0.4)^\top,\ 0.8\,\mathbf I\right)\)，每一维都更相信更准的那个来源` },
         drag: '拖动两个中心', scene: '2d', view: { x: [-4.4, 4.4], y: [-3.5, 3.5] }, knobs: [{ k: 'a', label: '绿椭圆方向', min: 0, max: 180, step: 5, val: 90, fmt: v => v + '°' }], init(s) { s.A = [-.9, -.6]; s.B = [.9, .7]; },
