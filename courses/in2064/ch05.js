@@ -137,7 +137,7 @@
         q: '平方误差是拍脑袋定的吗？',
         body: R`假设 \(y=\mathbf w^\top\boldsymbol\phi(x)+\varepsilon\)，噪声 \(\varepsilon\sim\mathcal N(0,\sigma^2)\)。也就是说，每个 \(x\) 处竖着一条钟形曲线，中心在直线上。各点独立，负对数似然为：\[-\ln p(\mathbf y\mid\mathbf w)=\frac1{2\sigma^2}\sum_n(y_n-\mathbf w^\top\boldsymbol\phi_n)^2+\frac N2\ln(2\pi\sigma^2)\]第二项和 \(\mathbf w\) 无关，所以 <b>MLE 就是最小二乘</b>。再加先验 \(\mathbf w\sim\mathcal N(\mathbf 0,\tau^2\mathbf I)\)，多出 \(\frac{1}{2\tau^2}\|\mathbf w\|^2\)，<b>MAP 就是岭回归</b>，且 \(\lambda=\sigma^2/\tau^2\)。`,
         bodyS: '直线像一根晾衣绳，每个位置上都挂着一座<b>侧躺的小钟形山</b>。数据点落在山顶附近，说明这条线解释得好；落在山脚，说明"按这条线，几乎不可能看到这个点"。<br>让所有点都尽量站在高处，等于让竖直偏差的平方和最小。两种说法，同一条线。',
-        one: '平方误差来自高斯噪声，平方惩罚来自高斯先验。', next: '只挑一条最好的线，等于装作毫无疑问。不确定性去哪了？',
+        one: '平方误差来自高斯噪声，平方惩罚来自高斯先验。', next: '只有很少几个点时，结果有多可信？',
         hard: R`MAP 的推导：\[\begin{aligned}-\ln p(\mathbf w\mid\mathbf y)&=\frac1{2\sigma^2}\|\boldsymbol\Phi\mathbf w-\mathbf y\|^2+\frac1{2\tau^2}\|\mathbf w\|^2+c\\&=\frac1{\sigma^2}\Big(\frac12\|\boldsymbol\Phi\mathbf w-\mathbf y\|^2+\frac{\sigma^2}{2\tau^2}\|\mathbf w\|^2\Big)+c\end{aligned}\]括号里正是岭回归的损失。噪声方差的 MLE：对 \(\sigma^2\) 求导令零，得 \(\hat\sigma^2=\frac1N\sum_n(y_n-\hat{\mathbf w}^\top\boldsymbol\phi_n)^2\)，即残差平方的平均。`,
         scene: '2d', view: { x: [-1.4, 7.8], y: [-.9, 6.5] }, knobs: [...KW(2.2, .3), { k: 'sg', label: '噪声 \\(\\sigma\\)', min: .2, max: 1.6, step: .05, val: .7 }],
         draw(g, s, t) {
@@ -149,7 +149,7 @@
       {
         sec: 'D 概率误差', title: '贝叶斯线性回归',
         g: { q: '只看到 1 个数据点时，贝叶斯线性回归给出的直线会是什么样？', o: ['算不出来，起码要有 2 个点', '一条，正好过这个点', '很多条，大多从这个点附近穿过，方向各异'], a: 2, why: '一个点能定住"经过哪里"，定不住方向。先验补上了缺的信息，所以照样能算，只是方向上还很不确定。' },
-        q: '不确定性去哪了？',
+        q: '只有很少几个点时，结果有多可信？',
         body: R`先验和似然都是高斯，后验仍是高斯。按第 4 章"精度相加"：\[p(\mathbf w\mid\mathbf y)=\mathcal N(\mathbf w\mid\mathbf m_N,\mathbf S_N)\]\[\mathbf S_N^{-1}=\frac1{\tau^2}\mathbf I+\frac1{\sigma^2}\boldsymbol\Phi^\top\boldsymbol\Phi,\qquad\mathbf m_N=\frac1{\sigma^2}\mathbf S_N\boldsymbol\Phi^\top\mathbf y\]左图是权重空间，一个点就是一条直线；右图画出从后验里随机抽的 12 条直线。数据每多一个，左边的椭圆缩一圈，右边的线束收紧一点。\(\mathbf m_N\) 就是岭回归的解。`,
         bodyS: '一开始什么都没见过，心里装着<b>一大把乱糟糟的直线</b>。来一个数据点，不经过它附近的线都被淘汰；再来一个，方向也定下来大半。<br>左边的椭圆是"还剩哪些候选"的地图。点按钮一个一个喂数据，看椭圆缩小，右边那把线越收越紧，但永远不会只剩一条。',
         one: '后验是一整族直线，数据越多越集中。', next: '用这一族线去预测，误差范围怎么给？',

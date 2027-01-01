@@ -50,7 +50,7 @@
         q: '为什么 M 步恰好是加权平均？',
         body: R`责任固定后，M 步最大化<b>期望完全对数似然</b>（对数终于能直接作用在每个高斯上）：\[Q=\sum_n\sum_k\gamma_{nk}\big[\ln\pi_k+\ln\mathcal N(\mathbf x_n\mid\boldsymbol\mu_k,\boldsymbol\Sigma_k)\big]\]<ul><li>\(\boldsymbol\mu_k\)：\(\sum_n\gamma_{nk}(\mathbf x_n-\boldsymbol\mu_k)=\mathbf 0\)，得加权平均。左图：平衡时力矩为 0</li><li>\(\pi_k\)：有约束 \(\sum_k\pi_k=1\)，用拉格朗日乘子（第 8 章）：\[\frac{N_k}{\pi_k}+\lambda=0,\ \ \lambda=-N\ \Rightarrow\ \pi_k=\frac{N_k}N\]</li></ul>就是第 4 章的最大似然，只是每个点带上了权重。`,
         bodyS: '左图是一根<b>跷跷板</b>：三个砝码放在 0、1、3 处，重量就是第 1 组的责任。支点放哪里才平？拖动支点，偏了就往一边倒，平的那个位置正是加权平均。<br>右图是"分人数"的得分：第 1 组分得太多太少都不好，最高点恰好是它的有效人数占比。',
-        one: 'M 步 = 带权重的最大似然；πₖ 用拉格朗日乘子得 Nₖ/N。', next: '为什么这样来回做，似然就一定会上升？',
+        one: 'M 步 = 带权重的最大似然；πₖ 用拉格朗日乘子得 Nₖ/N。', next: '这样来回做，似然会怎么走？',
         hard: R`\(\boldsymbol\Sigma_k\)：\(Q\) 中相关的部分是 \(-\frac12\sum_n\gamma_{nk}\big[\ln|\boldsymbol\Sigma_k|+(\mathbf x_n-\boldsymbol\mu_k)^\top\boldsymbol\Sigma_k^{-1}(\mathbf x_n-\boldsymbol\mu_k)\big]\)。对 \(\boldsymbol\Sigma_k^{-1}\) 求导令零（与第 4 章完全相同，只多了权重）：\[\boldsymbol\Sigma_k=\frac1{N_k}\sum_n\gamma_{nk}(\mathbf x_n-\boldsymbol\mu_k)(\mathbf x_n-\boldsymbol\mu_k)^\top\]\(\lambda=-N\) 的由来：\(\pi_k=-N_k/\lambda\)，对 k 求和 \(1=-N/\lambda\)。`,
         ex: { q: R`责任 \(\gamma_{\cdot1}=(0.881,0.5,0.018)\)，\(N=3\)。用拉格朗日乘子求 \(\pi_1,\pi_2\)。`, s: [R`\(N_1=1.399,\ N_2=3-1.399=1.601\)`, R`最大化 \(1.399\ln\pi_1+1.601\ln\pi_2+\lambda(\pi_1+\pi_2-1)\)`, R`\(\pi_k=-N_k/\lambda\)，相加得 \(\lambda=-3\)`], a: R`\(\pi_1=0.466,\ \pi_2=0.534\)` },
         scene: '2d', view: V, knobs: [{ k: 'm', label: '支点 \\(\\mu_1\\)', min: -.5, max: 3, step: .05, val: 1.6 }, { k: 'p', label: '\\(\\pi_1\\)', min: .05, max: .95, step: .01, val: .8 }],

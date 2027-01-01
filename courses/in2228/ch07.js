@@ -86,7 +86,7 @@
         q: '给一个点，怎么直接画出它的极线？',
         body: $`第 4 章：图像直线写成 \(\boldsymbol\ell^{\top}\mathbf x=0\)。把约束 \(\mathbf x_2^{\top}(\mathbf E\mathbf x_1)=0\) 对照着看，括号里就是直线的系数：\[\boldsymbol\ell_2\sim\mathbf E\mathbf x_1,\qquad \boldsymbol\ell_1\sim\mathbf E^{\top}\mathbf x_2\]拖动图 1 的点，图 2 的绿线是现算的 \(\mathbf E\mathbf x_1\)。把点拖到房子的角上：对应的角正好压在线上。反过来，图 2 的极线上每一点，在图 1 里的极线都是同一条，它们两两配成一对。`,
         bodyS: '在左边照片上点一下，右边照片就出现一条线，意思是："你要找的东西，只会在这条线上。"<br>试着点房顶的尖角，看右边房顶的尖角是不是正好压在线上。',
-        one: $`\(\boldsymbol\ell_2=\mathbf E\mathbf x_1\)，\(\boldsymbol\ell_1=\mathbf E^{\top}\mathbf x_2\)。`, next: '所有极线都过极点。极点能不能也从 E 里读出来？',
+        one: $`\(\boldsymbol\ell_2=\mathbf E\mathbf x_1\)，\(\boldsymbol\ell_1=\mathbf E^{\top}\mathbf x_2\)。`, next: '极点能不能也从 E 里读出来？',
         ex: { q: $`用上一步的 \(\mathbf E\)，求 \(\mathbf x_1=(-1,1,1)\) 在图 2 的极线。`, s: [$`\(\mathbf E\mathbf x_1=(-2\cdot1,\ -1+2,\ 1)=(-2,1,1)\)`, $`直线方程 \(-2x+y+1=0\)，即 \(y=2x-1\)`, $`检查 \(\mathbf x_2=(\tfrac23,\tfrac13)\)：\(2\cdot\tfrac23-1=\tfrac13\) ✓`], a: $`\(y=2x-1\)` },
         drag: '拖动图 1 的红点', scene: '2d', view: { x: [0, 10], y: [0, 7.4] },
         init(s) { s.p = [2.35 + H1[8][0] * 2.25 / .62, 3.9 - H1[8][1] * 2.25 / .62]; },
@@ -99,7 +99,7 @@
         g: { q: '相机笔直往前走一步，又拍一张。图 2 里的极线是什么样子？', o: ['一组互相平行的水平线', '一组竖直的平行线', '从画面中心向外散开'], a: 2, why: '极点是另一个光心的像。笔直往前走，上一个位置就在正后方，它的像落在画面中心，所有极线都从那里散开。' },
         body: $`每条 \(\boldsymbol\ell_2=\mathbf E\mathbf x_1\) 都过 \(\mathbf e_2\)：\(\mathbf e_2^{\top}\mathbf E\mathbf x_1=0\) 对所有 \(\mathbf x_1\) 成立，所以\[\mathbf E\mathbf e_1=\mathbf 0,\qquad \mathbf e_2^{\top}\mathbf E=\mathbf 0^{\top}\]\(\mathbf e_1\) 在 \(\mathbf E\) 的核里，\(\mathbf e_2\) 在 \(\mathbf E^{\top}\) 的核里。代入 \(\mathbf E=\hat{\mathbf T}\mathbf R\)：\[\mathbf e_1\sim\mathbf R^{\top}\mathbf T,\qquad \mathbf e_2\sim\mathbf T\]极点告诉我们<b>平移的方向</b>。横着走：\(\mathbf T=(1,0,0)\)，极点在无穷远，极线平行；往前走：极点在中心。`,
         bodyS: '开车时盯着前挡风玻璃：远处的东西都从正前方那一点<b>向四周散开</b>，那一点就是极点，也是你前进的方向。<br>换成坐火车看侧窗：所有东西都沿水平线往后退，线与线平行，极点跑到了无穷远。',
-        one: $`\(\mathbf E\mathbf e_1=\mathbf 0\)，\(\mathbf e_2\sim\mathbf T\)：极点就是运动的方向。`, next: 'E 的核是 1 维，所以秩是 2。那另外两个奇异值有什么讲究？',
+        one: $`\(\mathbf E\mathbf e_1=\mathbf 0\)，\(\mathbf e_2\sim\mathbf T\)：极点就是运动的方向。`, next: 'E 的核找到了。另外两个奇异值有什么讲究？',
         ex: { q: $`求 \(\mathbf E=\begin{bmatrix}0&-2&0\\1&0&2\\0&1&0\end{bmatrix}\) 的两个极点。`, s: [$`\(\mathbf E\mathbf e_1=\mathbf 0\)：\(y=0,\ x+2z=0\)，取 \(z=1\)：\(\mathbf e_1=(-2,0,1)\)`, $`\(\mathbf E^{\top}\mathbf e_2=\mathbf 0\)：\(y=0\)，\(-2x+z=0\)：\(\mathbf e_2=(1,0,2)\sim(\tfrac12,0,1)\)`, $`检查：\(\mathbf T=(1,0,2)\) ✓，\(\mathbf R^{\top}\mathbf T=(-2,0,1)\) ✓`], a: $`图 1 极点 (−2, 0)，图 2 极点 (0.5, 0)` },
         scene: '2d', view: { x: [0, 10], y: [0, 7.4] },
         knobs: [{ type: 'chips', k: 'm', label: '相机怎么动', opts: [['f', '往前走'], ['s', '横着走'], ['d', '斜着走并转头']], val: 'f' }],
@@ -145,7 +145,7 @@
         q: '只在一条线上搜，具体怎么做？',
         body: $`从图 1 的小窗口出发，沿图 2 的极线一格一格滑，每格算一次 NCC（第 6 章），取最高的。搜索次数从"整张图的像素数"降到"一条线的像素数"：640×480 的图，从约 30 万次降到几百次，而且误匹配的机会少得多。<br>画面里的墙是按真实几何渲染的两张照片，下面的曲线是现算的 NCC。<br>如果把两张照片先做一次变换，让所有极线都变成<b>水平线、行号相同</b>，搜索就更快，这一步叫<b>校正</b>（rectification），第 13 章的双目匹配都从它开始。`,
         bodyS: '在图书馆找一本书。不知道在哪层，就得一层层翻；有人告诉你"在三楼靠窗那一排"，你只要<b>沿那一排</b>走一遍。<br>绿线就是那一排，红框沿着它走，下面的曲线说"现在这本有多像"。最高的地方就是要找的书。',
-        one: '沿极线滑动窗口、比 NCC，取最高。', next: '线上可能有几个地方都很像。满足对极约束就一定配对了吗？',
+        one: '沿极线滑动窗口、比 NCC，取最高。', next: '对极约束成立，就能收工了吗？',
         drag: '拖动图 1 的方框', scene: '2d', view: { x: [0, 10], y: [0, 8] },
         init(s) {
           const I = L.tex2(31, 40, 1.9), T1 = L.look([-.55, 0, 0], [0, 3, 0]), T2 = L.look([.6, .25, .12], [.05, 3, 0]), N = unit([.25, -1, .1]), d = dot(N, [0, 3, 0]); s.h = .62; const ren = T => (x, y) => { const C = LA.t(T), r = mul(LA.R(T), [x, y, 1]), k = (d - dot(N, C)) / dot(N, r), X = add(C, r, k); return I(X[0], X[2]); }; s.I1 = ren(T1); s.I2 = ren(T2); s.T1 = T1; s.T2 = T2; s.N = N; s.dd = d; s.E = Eof(T1, T2); s.p = [2.7, 6.2];

@@ -88,7 +88,7 @@
         info: s => !s.q ? '' : s.q.bad ? '<span class="no">这个起点不行</span>' : `t = <b>${fmt(s.q.t, 4)}</b>　r = (${s.q.r.map(v => fmt(v, 4)).join(', ')})　J = (${s.q.J.map(v => fmt(v, 4)).join(', ')})<br>JᵀJ = ${fmt(s.q.H, 4)}，Jᵀr = ${fmt(s.q.b, 4)}　⇒　Δ = <b>${fmt(s.q.d, 4)}</b>，E = ${fmt(E1(s.q.t), 4)}`
       },
       {
-        sec: 'B 怎么下山', title: 'LM：大胆与谨慎自动切换',
+        sec: 'B 怎么下山', title: 'LM：怎样既快又稳',
         why: ['高斯–牛顿在谷底附近极快，但离得远时会乱跳。', '梯度下降稳，但慢。能不能要两者的好处？', '日常：开车，高速路上大胆踩，看不清路就慢慢挪｜工程里：Ceres、g2o、GTSAM 这些优化库默认就提供 LM'],
         g: { q: $`在 \(\mathbf J^{\top}\mathbf J\) 上加一个很大的 \(\lambda\mathbf I\)，算出的一步会变成？`, o: ['更长的高斯–牛顿步', '一小步梯度下降', '方向完全随机'], a: 1, why: $`\(\lambda\) 很大时 \(\mathbf J^{\top}\mathbf J\) 可以忽略，\(\boldsymbol\Delta\approx-\tfrac1\lambda\mathbf J^{\top}\mathbf r\)，正是沿负梯度走一小步。` },
         q: '怎样既快又不乱跳？',
